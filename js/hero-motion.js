@@ -4,9 +4,11 @@
  *   screenX = OX + (x - y) * cos30,  screenY = OY + (x + y) * sin30 - z
  * Meshes are created once; each frame only their attributes (points/fill/
  * display/opacity) are updated, and only when the value actually changed.
- * One requestAnimationFrame loop drives the ACTIVE scene only and stops when
- * the page is hidden or the stage is offscreen. No CSS keyframes, no
- * animation-play-state, no transform-box: these are what failed on iOS.
+ * One requestAnimationFrame loop drives the ACTIVE scene only and stops only
+ * when the page is hidden. No CSS keyframes, no animation-play-state, no
+ * transform-box, no prefers-reduced-motion / IntersectionObserver gates:
+ * those are what left the scene static on the owner's iPhone. A watchdog
+ * restarts the loop if the clock ever stalls while the page is visible.
  *
  * Scene switching is driven by the `data-motion` attribute on .hero-motion
  * (set by site.js#setHeroMotion), or window.HeroMotion.setScene(name).
@@ -878,9 +880,8 @@
   };
 
   /* ======================= controller ======================= */
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var scenes = {}, active = null, activeName = '';
-  var clock = 0, last = 0, raf = 0, inView = true, pageVisible = !document.hidden;
+  var clock = 0, last = 0, raf = 0, pageVisible = !document.hidden;
 
   function build(name) {
     if (scenes[name]) return scenes[name];
@@ -895,7 +896,7 @@
     scenes[name] = sc;
     return sc;
   }
-  function frameTime(sc) { return reduce.matches ? sc.richT : clock; }
+  function frameTime() { return clock; }
   function activate(name) {
     if (!BUILD[name]) name = 'default';
     if (name === activeName && active) return;
@@ -904,7 +905,7 @@
     if (active) active.draw(frameTime(active));
     sync();
   }
-  function running() { return !!active && !reduce.matches && pageVisible && inView; }
+  function running() { return !!active && pageVisible; }
   function tick(now) {
     raf = 0;
     if (!running()) return;
@@ -940,15 +941,34 @@
     new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   }
   document.addEventListener('visibilitychange', function () { pageVisible = !document.hidden; sync(); });
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (entries) {
-      inView = entries[entries.length - 1].isIntersecting;
-      sync();
-    }, { rootMargin: '80px' }).observe(stage);
+
+  /* Startup hardening (iOS Safari): re-sync on every lifecycle signal that
+   * can follow a frozen or restored page, and on first interaction. */
+  function kick() {
+    pageVisible = !document.hidden;
+    if (active) active.draw(clock);
+    sync();
   }
-  var onReduce = function () { if (active) active.draw(frameTime(active)); sync(); };
-  if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
-  else if (reduce.addListener) reduce.addListener(onReduce);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kick);
+  window.addEventListener('pageshow', kick); // includes bfcache restores
+  window.addEventListener('focus', kick);
+  document.addEventListener('touchstart', kick, { once: true, passive: true });
+  document.addEventListener('click', kick, { once: true });
+
+  /* Watchdog: if the clock has not advanced for a full second while the page
+   * is visible, the rAF loop is dead (dropped callback, bfcache, throttling)
+   * — force-restart it. */
+  var wdClock = -1;
+  window.setInterval(function () {
+    if (!active || document.hidden) { wdClock = clock; return; }
+    pageVisible = true;
+    if (clock === wdClock) {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0; last = 0;
+      sync();
+    }
+    wdClock = clock;
+  }, 1000);
 
   window.HeroMotion = {
     setScene: function (name) {
