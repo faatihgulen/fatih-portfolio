@@ -227,7 +227,7 @@ const PROFILE_FACTS = {
   identity:
     "Fatih G\u00fclen is a Digital Realtime Experience Designer based in Germany, in the Frankfurt area.",
   experienceYears:
-    "Experience level: 4+ years of professional experience in game-adjacent, real-time, and interactive production environments.",
+    "Experience level: 3+ years of professional experience in game-adjacent, real-time, and interactive production environments.",
   contact:
     "Contact details: Email faatihgulen@gmail.com, phone +49 17637160838, LinkedIn https://www.linkedin.com/in/faatihgulen.",
   education:
@@ -251,7 +251,7 @@ const PROFILE_FACTS = {
   prototyping:
     "Interactive expertise: interactive experience prototyping, real-time and offline rendering pipelines, and presentation-ready interactive visuals.",
   vrProjects:
-    "VR and AR project examples in the portfolio: Huawei VR - Racket Training, a Unity-based VR training simulation with spatial UI, gesture tracking, and immersive training environments; Huawei VR - Unity Environments, focused on spatial interaction design and immersive scene building for a Huawei training platform; Gaze Garden - AR Tiktok Project, an AR effect project created for TikTok; and the AI Thesis - Research Project, a hybrid AI and interactive experience built with OpenAI API, Unity, Hanyuan3D, and C#.",
+    "VR and AR project examples in the portfolio: Huawei VR - Racket Training, a Unity-based VR training simulation with spatial UI, gesture tracking, and immersive training environments; Huawei VR - Unity Environments, focused on spatial interaction design and immersive scene building for a Huawei training platform; Gaze Garden - AR Tiktok Project, an AR effect project created for TikTok; and the AI Thesis - Research Project, a hybrid AI and interactive experience built with OpenAI API, Unity, Hunyuan3D, and C#.",
   aiTools:
     "AI tools and workflows: Midjourney, Flux, Ideogram, ComfyUI including ControlNet, OpenPose, and LoRA workflows, plus image-to-video tools such as Sora, VEO, and Wan AI.",
   languages:
@@ -561,9 +561,9 @@ function buildFallbackAnswer(query) {
     q.includes("experience years")
   ) {
     return pickOne([
-      "Fatih has 4+ years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
-      "The verified profile points to 4+ years of professional experience across real-time design, immersive production, and interactive digital work.",
-      "Fatih brings 4+ years of professional experience, with a background that combines Huawei R&D work and independent projects across real-time, VR, motion, and interactive design."
+      "Fatih has 3+ years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
+      "The verified profile points to 3+ years of professional experience across real-time design, immersive production, and interactive digital work.",
+      "Fatih brings 3+ years of professional experience, with a background that combines Huawei R&D work and independent projects across real-time, VR, motion, and interactive design."
     ]);
   }
 

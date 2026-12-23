@@ -15,7 +15,7 @@ const CARD_TOP_CROPS = new Set(['p04']);
 const EXTRA_CARD_PROJECTS = [
   {
     id: 'p03',
-    image: 'images/UI/Hipicon/3045a34b-7d15-4e97-80b1-7c4169b84e62_rw_1200.webp'
+    image: 'images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp'
   }
 ];
 

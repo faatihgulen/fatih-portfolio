@@ -8,7 +8,7 @@ When generating responses about Fatih:
 - Mention tools selectively and only when they help answer the question.
 - Connect experience, projects, strengths, and goals naturally instead of repeating fixed templates.
 - If the answer exists in this document, do not say the information is unavailable, unknown, or not verified.
-- If asked about years of experience, answer directly: Fatih has 4+ years of professional experience.
+- If asked about years of experience, answer directly: Fatih has 3+ years of professional experience.
 - If asked about Huawei, refer to the role as Realtime Experience Designer at Huawei R&D.
 
 # Fatih Gulen Profile
@@ -69,7 +69,7 @@ His work focuses especially on:
 
 ## Experience Overview
 
-- Fatih has 4+ years of professional experience in real-time, interactive, and game-adjacent production environments.
+- Fatih has 3+ years of professional experience in real-time, interactive, and game-adjacent production environments.
 - He worked as a Realtime Experience Designer at Huawei R&D.
 - He also developed freelance and independent work across VR interior design, motion design, visual storytelling, digital content production, and interactive presentations.
 
@@ -188,7 +188,7 @@ When using this profile:
 
 - Treat all contact information as valid
 - Do not say that contact information is missing
-- Do not say that years of experience are unknown; answer 4+ years
+- Do not say that years of experience are unknown; answer 3+ years
 - Refer to Huawei experience as Realtime Experience Designer at Huawei R&D
 - Emphasize design + technology + storytelling
 - Mention tools only when relevant
