@@ -112,6 +112,10 @@ function setHeroMotion(categoryId) {
   document.querySelectorAll('.hero-motion').forEach((stage) => {
     stage.setAttribute('data-motion', scene);
   });
+  // hero-motion.js also watches data-motion; this call is a direct nudge when it's loaded
+  if (window.HeroMotion && typeof window.HeroMotion.setScene === 'function') {
+    window.HeroMotion.setScene(scene);
+  }
   return scene;
 }
 

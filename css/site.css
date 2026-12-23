@@ -2482,102 +2482,43 @@ html[data-theme="light"] .hero-motion{--hm-ink:#22301c;--hm-ink-soft:rgba(34,48,
 .hero-motion[data-motion="ai"] .hm-scene[data-scene="ai"],
 .hero-motion[data-motion="vr-ar"] .hm-scene[data-scene="vr-ar"],
 .hero-motion[data-motion="architecture"] .hm-scene[data-scene="architecture"]{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.hm-scene svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--hm-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hm-scene svg *{transform-box:fill-box;transform-origin:50% 50%;animation-play-state:paused}
-.hero-motion[data-motion="default"] [data-scene="default"] *,
-.hero-motion[data-motion="ui-ux"] [data-scene="ui-ux"] *,
-.hero-motion[data-motion="3d"] [data-scene="3d"] *,
-.hero-motion[data-motion="ai"] [data-scene="ai"] *,
-.hero-motion[data-motion="vr-ar"] [data-scene="vr-ar"] *,
-.hero-motion[data-motion="architecture"] [data-scene="architecture"] *{animation-play-state:running}
-.hm-w{stroke-width:2.5}
-.hm-k{stroke:var(--hm-ink-soft)}
-.hm-a{stroke:var(--hm-accent)}
-.hm-b{stroke:var(--hm-blue)}
-.hm-f{fill:var(--hm-fill)}
-.hm-fa{fill:var(--hm-accent);fill-opacity:.14}
-.hm-fb{fill:var(--hm-blue);fill-opacity:.14}
-.hm-d{fill:var(--hm-ink);stroke:none}
-.hm-ds{fill:var(--hm-ink-soft);stroke:none}
-.hm-da{fill:var(--hm-accent);stroke:none}
-.hm-db{fill:var(--hm-blue);stroke:none}
-.hm-gs{stop-color:var(--hm-accent)}
-.hm-t{fill:var(--hm-ink-soft);stroke:none;font:600 10px/1 system-ui,sans-serif;text-anchor:middle}
-/* shared motions */
-.hm-flow{animation:hm-flow 8s linear infinite}
-.hm-spin{animation:hm-spin 8s linear infinite}
-.hm-bob{animation:hm-bob 6s ease-in-out infinite alternate}
-.hm-tw{animation:hm-tw 4s ease-in-out infinite alternate}
-.hm-pl{animation:hm-pl 4s ease-in-out infinite}
-.hm-ox{animation:hm-ox 4s cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:var(--d,0s)}
-.hm-oy{animation:hm-oy 4s cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:calc(var(--d,0s) - 2s)}
-/* default */
-.hm-cube{animation:hm-cube 7s ease-in-out infinite alternate}
-/* ui-ux */
-.hm-in{animation:hm-in 6s cubic-bezier(.3,0,.2,1) infinite}
-.hm-nav{animation:hm-nav 6s cubic-bezier(.6,0,.3,1) infinite}
-.hm-cur{animation:hm-cur 6s ease-in-out infinite}
-.hm-knob{animation:hm-knob 6s cubic-bezier(.5,0,.3,1) infinite}
-.hm-trk{animation:hm-trk 6s ease infinite}
-.hm-rip{opacity:0;animation:hm-rip 6s ease-out infinite}
-/* 3d */
-.hm-turn{animation:hm-turn 5s ease-in-out infinite alternate}
-.hm-turn2{animation:hm-turn2 5s ease-in-out infinite alternate}
-.hm-shadow{opacity:.45;animation:hm-shadow 5s ease-in-out infinite alternate}
-/* ai */
-.hm-pulse{stroke-width:2.5;stroke-dasharray:10 120;stroke-dashoffset:10;animation:hm-pulse 4s cubic-bezier(.4,0,.6,1) infinite}
-.hm-glow{animation:hm-glow 4s ease-in-out infinite alternate}
-/* vr-ar */
-.hm-float{animation:hm-float 6s ease-in-out infinite alternate}
-.hm-ring{opacity:.3;animation:hm-ring 6s cubic-bezier(.2,.4,.5,1) infinite}
-.hm-lens{fill-opacity:.22;animation:hm-lens 4s ease-in-out infinite alternate}
-/* architecture */
-.hm-fl0{animation:hm-fl0 8s cubic-bezier(.3,0,.2,1) infinite}
-.hm-fl1{animation:hm-fl1 8s cubic-bezier(.3,0,.2,1) infinite}
-.hm-fl2{animation:hm-fl2 8s cubic-bezier(.3,0,.2,1) infinite}
-.hm-fl3{animation:hm-fl3 8s cubic-bezier(.3,0,.2,1) infinite}
-.hm-fl4{animation:hm-fl4 8s cubic-bezier(.3,0,.2,1) infinite}
-.hero-motion .hm-wd{transform-origin:50% 100%;animation:hm-wd 8s ease-out infinite}
-.hero-motion .hm-sun{transform-box:view-box;transform-origin:0 0;animation:hm-sun 8s ease-in-out infinite alternate}
-.hero-motion .hm-sway{transform-origin:50% 100%;animation:hm-sway 5s ease-in-out infinite alternate}
-.hero-motion .hm-cable{transform-origin:50% 0;animation:hm-cable 4s ease-in-out infinite alternate}
-.hm-hook{animation:hm-hook 4s ease-in-out infinite alternate}
-@keyframes hm-flow{to{stroke-dashoffset:-48}}
-@keyframes hm-spin{to{transform:rotate(360deg)}}
-@keyframes hm-bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
-@keyframes hm-tw{from{opacity:.2;transform:scale(.55) rotate(-20deg)}to{opacity:1;transform:none}}
-@keyframes hm-pl{0%,30%,100%{transform:none}12%{transform:scale(1.4)}}
-@keyframes hm-ox{from{transform:translateX(calc(var(--rx) * -1))}to{transform:translateX(var(--rx))}}
-@keyframes hm-oy{from{transform:translateY(calc(var(--ry) * -1)) scale(.75);opacity:.35}to{transform:translateY(var(--ry)) scale(1.1);opacity:1}}
-@keyframes hm-cube{from{transform:translateY(-7px) rotate(-2.5deg)}to{transform:translateY(7px) rotate(2.5deg)}}
-@keyframes hm-in{0%{opacity:0;transform:translateY(12px)}12%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes hm-nav{0%,22%{transform:none}30%,55%{transform:translateY(20px)}63%,86%{transform:translateY(40px)}95%,100%{transform:none}}
-@keyframes hm-cur{0%,14%{opacity:0;transform:translate(-120px,64px)}22%{opacity:1}40%,48%{opacity:1;transform:none}44%{transform:scale(.8)}58%{opacity:1;transform:none}76%,100%{opacity:0;transform:translate(70px,46px)}}
-@keyframes hm-knob{0%,44%{transform:translateX(-18px)}50%,90%{transform:none}97%,100%{transform:translateX(-18px)}}
-@keyframes hm-trk{0%,44%{opacity:0}50%,90%{opacity:1}97%,100%{opacity:0}}
-@keyframes hm-rip{0%,43%{opacity:0;transform:scale(.3)}45%{opacity:.9}66%,100%{opacity:0;transform:scale(2.4)}}
-@keyframes hm-turn{from{transform:scaleX(1)}to{transform:scaleX(.84) skewY(-4deg)}}
-@keyframes hm-turn2{from{transform:scaleX(.78) skewY(6deg)}to{transform:scaleX(1.06) skewY(-6deg)}}
-@keyframes hm-shadow{from{transform:scale(.88);opacity:.3}to{transform:scale(1.05);opacity:.55}}
-@keyframes hm-pulse{0%{stroke-dashoffset:10}24%,100%{stroke-dashoffset:-100}}
-@keyframes hm-glow{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
-@keyframes hm-float{from{transform:translateY(-6px) rotate(-1.5deg)}to{transform:translateY(6px) rotate(1.5deg)}}
-@keyframes hm-ring{0%{opacity:0;transform:scale(.9)}20%{opacity:.6}100%{opacity:0;transform:scale(1.65)}}
-@keyframes hm-lens{from{fill-opacity:.12}to{fill-opacity:.38}}
-@keyframes hm-fl0{0%,4%{opacity:0;transform:translateY(-18px)}11%,84%{opacity:1;transform:none}88%,100%{opacity:0;transform:none}}
-@keyframes hm-fl1{0%,12%{opacity:0;transform:translateY(-18px)}19%,84%{opacity:1;transform:none}89%,100%{opacity:0;transform:none}}
-@keyframes hm-fl2{0%,20%{opacity:0;transform:translateY(-18px)}27%,84%{opacity:1;transform:none}90%,100%{opacity:0;transform:none}}
-@keyframes hm-fl3{0%,28%{opacity:0;transform:translateY(-18px)}35%,84%{opacity:1;transform:none}91%,100%{opacity:0;transform:none}}
-@keyframes hm-fl4{0%,36%{opacity:0;transform:translateY(-18px)}43%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
-@keyframes hm-wd{0%,4%{opacity:0;transform:scaleY(0)}16%,100%{opacity:1;transform:none}}
-@keyframes hm-sun{from{transform:rotate(-46deg)}to{transform:rotate(46deg)}}
-@keyframes hm-sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-@keyframes hm-cable{from{transform:scaleY(.6)}to{transform:scaleY(1.2)}}
-@keyframes hm-hook{from{transform:translateY(-14px)}to{transform:translateY(7px)}}
+/* Scenes are drawn by js/hero-motion.js (isometric meshes, one rAF loop, no CSS keyframes on SVG children).
+   Face fills come from the --hm-m-* materials; JS shades them per face normal (top 1, left --hm-shade-l, right --hm-shade-r). */
+.hero-motion{--hm-m-g:#2b3229;--hm-m-n:#545f4e;--hm-m-a:#c4f04d;--hm-m-b:#6f9cf0;--hm-m-k:#1c2833;--hm-m-l:#6a8f3c;--hm-m-w:#24282c;--hm-shade-l:.78;--hm-shade-r:.6;--hm-edge:rgba(235,245,230,.2);--hm-grid:rgba(235,245,230,.08);--hm-shadow:rgba(0,0,0,.4);--hm-sheen:rgba(255,255,255,.4)}
+html[data-theme="light"] .hero-motion{--hm-m-g:#ebe5d8;--hm-m-n:#ffffff;--hm-m-a:#b8e03e;--hm-m-b:#7fa8f5;--hm-m-k:#d6e2f0;--hm-m-l:#86b04e;--hm-m-w:#cfc7b8;--hm-shade-l:.88;--hm-shade-r:.76;--hm-edge:rgba(34,48,28,.3);--hm-grid:rgba(34,48,28,.1);--hm-shadow:rgba(34,48,28,.15);--hm-sheen:rgba(255,255,255,.85)}
+.hm-scene svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round}
+.hm-fc{stroke:var(--hm-edge);stroke-width:1}
+.hm-stud{stroke:var(--hm-edge);stroke-width:.6}
+.hm-grid{stroke:var(--hm-grid);stroke-width:1}
+.hm-rim{stroke:var(--hm-accent);stroke-width:1.6;opacity:.8}
+.hm-ln{stroke:var(--hm-ink-soft);stroke-width:1.2}
+.hm-la{stroke:var(--hm-accent);stroke-width:1.6}
+.hm-lb{stroke:var(--hm-blue);stroke-width:1.6}
+.hm-li{stroke:var(--hm-ink);stroke-width:1.6}
+.hm-dash{stroke-dasharray:4 6}
+.hm-hid{opacity:.55}
+.hm-sub{stroke:var(--hm-edge);stroke-width:.8}
+.hm-net{stroke:var(--hm-ink-soft);stroke-width:1;opacity:.55}
+.hm-trail{stroke-width:2.4}
+.hm-halo{stroke-width:1.4;stroke-dasharray:6 6}
+.hm-ring{stroke-width:1.6}
+.hm-road{stroke:var(--hm-ink-soft);stroke-width:1.4;stroke-dasharray:9 9}
+.hm-win{stroke:var(--hm-edge);stroke-width:1}
+.hm-win-b{stroke:var(--hm-sheen)}
+.hm-lat{stroke:var(--hm-ink-soft);stroke-width:.8}
+.hm-strap{stroke-width:6}
+.hm-sheen{stroke:var(--hm-sheen);stroke-width:2}
+.hm-ui{stroke:var(--hm-ink-soft);stroke-width:1.1}
+.hm-ui-a{fill:var(--hm-accent);fill-opacity:.35;stroke:var(--hm-accent);stroke-width:1.6}
+.hm-sh{fill:var(--hm-shadow)}
+.hm-glow{fill:var(--hm-accent);fill-opacity:.14}
+.hm-hl{fill:var(--hm-sheen)}
+.hm-dot-a{fill:var(--hm-accent)}
+.hm-dot-b{fill:var(--hm-blue)}
+.hm-dot-i{fill:var(--hm-ink)}
+.hm-txt{fill:var(--hm-ink-soft);font:700 11px/1 system-ui,-apple-system,sans-serif;text-anchor:middle}
 @media (prefers-reduced-motion:reduce){
-.hero-motion *{animation:none!important}
 .hm-scene{transform:none;transition:opacity .3s linear,visibility 0s .3s}
-.hero-motion .hm-rs{transform:var(--rs)}
 }
 
   /* --- Hero vector motion (replaces alpha videos) --- */
