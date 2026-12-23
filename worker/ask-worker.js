@@ -227,7 +227,7 @@ const PROFILE_FACTS = {
   identity:
     "Fatih G\u00fclen is a Digital Realtime Experience Designer based in Germany, in the Frankfurt area.",
   experienceYears:
-    "Experience level: 3+ years of professional experience in game-adjacent, real-time, and interactive production environments.",
+    "Experience level: nearly 5 years of professional experience in game-adjacent, real-time, and interactive production environments.",
   contact:
     "Contact details: Email faatihgulen@gmail.com, phone +49 17637160838, LinkedIn https://www.linkedin.com/in/faatihgulen.",
   education:
@@ -561,9 +561,9 @@ function buildFallbackAnswer(query) {
     q.includes("experience years")
   ) {
     return pickOne([
-      "Fatih has 3+ years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
-      "The verified profile points to 3+ years of professional experience across real-time design, immersive production, and interactive digital work.",
-      "Fatih brings 3+ years of professional experience, with a background that combines Huawei R&D work and independent projects across real-time, VR, motion, and interactive design."
+      "Fatih has nearly 5 years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
+      "The verified profile points to nearly 5 years of professional experience across real-time design, immersive production, and interactive digital work.",
+      "Fatih brings nearly 5 years of professional experience, with a background that combines Huawei R&D work and independent projects across real-time, VR, motion, and interactive design."
     ]);
   }
 
