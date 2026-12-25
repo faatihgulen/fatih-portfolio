@@ -3,180 +3,108 @@
     "intent": "about_fatih",
     "keywords": ["who is fatih", "about fatih", "tell me about fatih", "fatih profile", "who is he"],
     "responses": [
-      "Fatih G\u00fclen is a Digital Experience Designer based in Germany, in the Frankfurt area. His background combines UI/UX design, real-time and interactive design, 3D visualization, motion design, and AI-assisted creative production.",
-      "Fatih G\u00fclen works across design and technology with a hybrid profile that includes UI/UX, immersive interaction, 3D, motion, and AI-supported creative workflows. He focuses on building clear, functional, and visually strong digital experiences.",
-      "Fatih G\u00fclen is a multidisciplinary digital designer focused on interactive systems, data-driven interfaces, and immersive VR/AR experiences. His work bridges design thinking, real-time tools, and emerging AI workflows."
+      "Fatih Gülen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
+      "Fatih Gülen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI tools and VR/AR to develop and present them. German B2, English C1, EU Blue Card."
     ],
-    "followups": ["Contact details", "What tools does he use?", "What roles is he looking for?", "Show VR projects"]
+    "followups": ["Show interior design projects", "What AI tools does he use?", "VR/AR experience?", "Contact details"]
   },
   {
     "intent": "contact_info",
-    "keywords": ["contact", "contact details", "email", "e mail", "mail", "linkedin", "phone", "phone number", "how to reach", "reach fatih"],
+    "keywords": ["contact", "contact details", "email", "e mail", "mail", "linkedin", "how to reach", "reach fatih", "hire"],
     "responses": [
-      "You can contact Fatih G\u00fclen at faatihgulen@gmail.com, by phone at +49 17637160838, or via LinkedIn at linkedin.com/in/faatihgulen.",
-      "Direct contact options are email: faatihgulen@gmail.com, phone: +49 17637160838, and LinkedIn: https://www.linkedin.com/in/faatihgulen.",
-      "The main contact channels are email, phone, and LinkedIn. Use faatihgulen@gmail.com, +49 17637160838, or linkedin.com/in/faatihgulen."
+      "Fatih can be contacted by email at faatihgulen@gmail.com or on LinkedIn at linkedin.com/in/faatihgulen.",
+      "The best ways to reach Fatih are email (faatihgulen@gmail.com) and LinkedIn (linkedin.com/in/faatihgulen)."
     ],
-    "followups": ["Who is Fatih?", "Where is he based?", "What roles is he looking for?", "What tools does he use?"]
+    "followups": ["Who is Fatih?", "Show interior design projects", "What AI tools does he use?", "VR/AR experience?"]
   },
   {
     "intent": "education_background",
-    "keywords": ["education", "which university", "what university", "degree", "master", "bachelor", "school background", "study background"],
+    "keywords": ["education", "where did he study", "which university", "what university", "degree", "master", "bachelor", "study background"],
     "responses": [
-      "Fatih has a Bachelor's degree in Interior Architecture from Mimar Sinan Fine Arts University in Turkey and a Master's degree in New Media Design from University for Applied Sciences of Europe in Berlin, Germany.",
-      "His academic background combines Interior Architecture at bachelor level with New Media Design at master level.",
-      "Education includes Interior Architecture in Turkey and New Media Design in Berlin, giving him both spatial and digital design foundations."
+      "Fatih has a B.A. in Interior Design from Mimar Sinan Fine Arts University in Istanbul (2017–2022) and an M.A. in New Media Design from the University of Europe in Berlin (2023–2024)."
     ],
-    "followups": ["What is his professional profile?", "What tools does he use?", "Show Architecture projects", "Show UI/UX projects"]
+    "followups": ["Show interior design projects", "How many years of experience?", "VR/AR experience?", "Contact details"]
   },
   {
     "intent": "work_experience",
-    "keywords": ["work experience", "career", "professional background", "huawei", "freelance", "game designer", "work history"],
+    "keywords": ["work experience", "career", "professional background", "work history", "experience", "how many years", "nsi", "dhk", "net mimarlik"],
     "responses": [
-      "Fatih worked as a Realtime Experience Designer at Huawei R&D, where he created 2D and 3D assets for VR experiences, built UI elements and game scenes, and worked with Blender, Figma, and Jira.",
-      "He has nearly 5 years of experience in the industry, including a role at Huawei R&D focused on VR game design and freelance work in VR interior design, motion design, and visual content creation for various clients.",
-      "Professional highlights include real-time and interactive design work at Huawei plus freelance projects spanning immersive environments, visual storytelling, client-facing production, and presentation-ready showcase work."
+      "Fatih has nearly 5 years of experience: Interior Designer at Net Mimarlık (2021–2022) and DHK (2022), Experience & Environment Designer at Huawei R&D (2022–2023), freelance interior and spatial design consultant (2023–2026), and Interior Designer at NSI GmbH in Aschaffenburg since April 2026."
     ],
-    "followups": ["What tools does he use?", "Show VR projects", "What are his strengths?", "What roles is he looking for?"]
+    "followups": ["What was done at Huawei R&D?", "Show interior design projects", "What AI tools does he use?", "Contact details"]
+  },
+  {
+    "intent": "huawei_rnd",
+    "keywords": ["huawei", "huawei r&d", "what was done at huawei", "huawei vr"],
+    "responses": [
+      "At Huawei R&D, Fatih worked as an Experience & Environment Designer on VR game prototypes in Unity, from concept to engine integration. The Huawei VR - VR Game Projects page shows that work."
+    ],
+    "followups": ["VR/AR experience?", "Show interior design projects", "What AI tools does he use?", "Contact details"]
   },
   {
     "intent": "tools_stack",
-    "keywords": ["what tools does he use", "tools", "tool stack", "software", "technologies", "design tools"],
+    "keywords": ["what tools does he use", "tools", "tool stack", "software", "design tools", "which tools"],
     "responses": [
-      "- UI / Design: Figma, Adobe Creative Suite\n- 3D: Blender, Maya, 3ds Max, Substance\n- Real-time: Unreal Engine with Blueprints and UMG, Unity (basic)\n- AI: ComfyUI-based workflows, Midjourney, Flux, Ideogram, Sora, VEO, Wan AI",
-      "- UI / UX: Figma, Photoshop, Illustrator, After Effects, Premiere\n- 3D: Blender, Maya, 3ds Max, Substance\n- Interactive: Unreal Engine, Blueprints, UMG, Unity (basic)\n- AI workflows: ComfyUI, ControlNet, OpenPose, LoRA, Midjourney, Flux, Ideogram",
-      "- Design: Figma and Adobe tools\n- 3D production: Blender, Maya, 3ds Max, Substance\n- Real-time systems: Unreal Engine and Unity\n- AI-assisted production: ComfyUI plus generative and image-to-video tools"
+      "- Interior design and visualization: 3ds Max, V-Ray, Blender, Photoshop\n- VR/AR: Unreal Engine, Unity, TikTok Effect House\n- AI: ComfyUI, Flux, LoRA, Wan AI, Midjourney"
     ],
-    "followups": ["Tell me about AI workflows", "Tell me about real-time tools", "What quality level is the work?", "Show VR projects"]
-  },
-  {
-    "intent": "real_time_expertise",
-    "keywords": ["real time", "real-time", "interactive", "unreal engine", "blueprints", "umg", "interactive prototyping", "render pipeline", "offline rendering"],
-    "responses": [
-      "Fatih's real-time and interactive expertise includes Unreal Engine with Blueprints and UMG UI systems, interactive experience prototyping, and real-time plus offline rendering pipelines.",
-      "The profile includes strong hands-on experience with real-time visual production, interface prototyping, Unreal-based interaction work, and presentation-ready interactive experiences.",
-      "Real-time and interactive work is one of the core strengths here, covering Unreal workflows, prototyping, user engagement, and polished visual delivery."
-    ],
-    "followups": ["What quality level is the work?", "Show VR projects", "What tools does he use?", "Tell me about AI workflows"]
+    "followups": ["What AI tools does he use?", "VR/AR experience?", "Show interior design projects", "Contact details"]
   },
   {
     "intent": "ai_workflows",
-    "keywords": ["ai tools", "ai workflow", "comfyui", "controlnet", "openpose", "lora", "midjourney", "flux", "ideogram", "sora", "veo", "wan ai"],
+    "keywords": ["ai tools", "what ai tools does he use", "ai workflow", "how does he use ai", "ai in interior design", "comfyui", "controlnet", "lora", "midjourney", "flux", "wan ai"],
     "responses": [
-      "AI-assisted creative work includes Midjourney, Flux, Ideogram, ComfyUI with ControlNet, OpenPose, and LoRA workflows, plus image-to-video tools such as Sora, VEO, and Wan AI.",
-      "Fatih uses AI tools for concept generation, workflow building, and creative production. ComfyUI pipelines, ControlNet, OpenPose, LoRA setups, and image-to-video tools are all part of that stack.",
-      "The AI side of the profile focuses on practical creative workflows, from image generation with ComfyUI and model control tools to newer image-to-video systems like Sora, VEO, and Wan AI, often combined with real-time design thinking."
+      "Fatih uses ComfyUI workflows (with Flux, ControlNet, and LoRA), Midjourney, and Wan AI for image-to-video. In his design work, AI helps him explore concepts and visual options quickly before refining them by hand.",
+      "His AI toolset includes ComfyUI, Flux, ControlNet, LoRA, Midjourney, and Wan AI. Examples are the AI Character - ComfyUI Pipeline and his AI thesis project."
     ],
-    "followups": ["Show AI projects", "What is his professional profile?", "What tools does he use?", "What roles is he looking for?"]
+    "followups": ["Show AI projects", "Show interior design projects", "VR/AR experience?", "Contact details"]
   },
   {
-    "intent": "quality_level",
-    "keywords": ["quality level", "production ready", "production-ready", "aaa", "industry standard", "visual standards", "showcase quality", "adobe substance"],
+    "intent": "vr_ar_experience",
+    "keywords": ["vr ar experience", "vr projects", "ar projects", "virtual reality", "augmented reality", "unreal engine", "immersive", "walkthrough"],
     "responses": [
-      "The work reflects high-quality real-time and interactive visual standards, with a level that fits production-ready and AAA-style expectations in presentation quality and pipeline thinking.",
-      "Projects show a polished quality level aligned with industry-style visual standards, including real-time presentation readiness, curated output quality, and strong pipeline awareness.",
-      "The visual level fits well with design showcase culture, real-time communities, and the kind of quality often associated with the Adobe Substance ecosystem."
+      "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine where the client could explore and change colors, objects, and lighting, his AI thesis game in Unity, and the Gaze Garden AR effect for TikTok."
     ],
-    "followups": ["Tell me about exhibitions and showcases", "Tell me about real-time tools", "Show 3D projects", "What tools does he use?"]
+    "followups": ["What was done at Huawei R&D?", "Show interior design projects", "What AI tools does he use?", "Contact details"]
   },
   {
-    "intent": "showcase_exhibition",
-    "keywords": ["showcase", "digital showcase", "exhibition", "interactive installation", "curated digital experiences", "concept exhibition", "presentation ready", "presentation-ready"],
+    "intent": "show_interior_projects",
+    "keywords": ["interior design projects", "show interior design", "interior", "architecture", "villa", "office", "residential", "archviz"],
     "responses": [
-      "Fatih creates work suitable for digital showcases, exhibition environments, interactive installations, and presentation-ready visual experiences.",
-      "The portfolio reflects a strong fit for curated digital collections, concept exhibitions, and visual showcase contexts where storytelling and engagement matter.",
-      "This work is especially well aligned with exhibition-ready and showcase-level outputs, combining visual storytelling, user engagement, and emerging technologies."
+      "Interior design projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom residential interiors, Balikesir, and a gym / fitness center.",
+      "The Interior Design section covers villas, offices, residential, and commercial spaces, for example Ogut Tarabya, BSH, Dollvet, and Istanbloom."
     ],
-    "followups": ["What quality level is the work?", "Tell me about real-time tools", "Show VR projects", "Who is Fatih?"]
-  },
-  {
-    "intent": "languages",
-    "keywords": ["languages", "language skills", "english level", "german level", "turkish", "does he speak german"],
-    "responses": [
-      "Language profile: English advanced, Turkish native, and German at a basic A2 to B1 level and improving.",
-      "Fatih works with English at an advanced level, Turkish as a native language, and German at a basic improving level.",
-      "Current language skills are advanced English, native Turkish, and basic German in the A2 to B1 range."
-    ],
-    "followups": ["Where is he based?", "Contact details", "Who is Fatih?", "What roles is he looking for?"]
-  },
-  {
-    "intent": "strengths",
-    "keywords": ["strengths", "soft skills", "teamwork", "collaboration", "what is he good at", "what are his strengths"],
-    "responses": [
-      "His strengths include strong team coordination, collaboration, translating complex ideas into clear visuals, and adapting quickly to new tools and workflows.",
-      "Fatih is especially strong at combining design, technology, and storytelling while staying reliable, punctual, and easy to collaborate with.",
-      "The profile highlights teamwork, fast learning, visual clarity, adaptability, and the ability to turn complex concepts into understandable experiences."
-    ],
-    "followups": ["What roles is he looking for?", "What is his work experience?", "What tools does he use?", "Who is Fatih?"]
-  },
-  {
-    "intent": "career_focus",
-    "keywords": ["what roles is he looking for", "career focus", "open to work", "looking for roles", "job focus", "what kind of role"],
-    "responses": [
-      "Fatih is actively seeking roles in UI/UX design, product design, real-time and interactive design, and AI-driven creative work.",
-      "Current career focus is on UI/UX, product, interactive, and AI-supported creative roles, especially where design and technology overlap.",
-      "He is especially interested in automotive UI and HMI, data-driven interfaces, AI plus design integration, and digital product experiences."
-    ],
-    "followups": ["What are his strengths?", "What tools does he use?", "Show UI/UX projects", "Contact details"]
-  },
-  {
-    "intent": "location",
-    "keywords": ["where is fatih based", "location", "based in", "frankfurt", "where does he live"],
-    "responses": [
-      "Fatih is based in Germany, in the Frankfurt area.",
-      "Current location is Germany, around Frankfurt.",
-      "He is currently based near Frankfurt in Germany."
-    ],
-    "followups": ["Contact details", "Who is Fatih?", "Languages", "What roles is he looking for?"]
-  },
-  {
-    "intent": "show_vr_projects",
-    "keywords": ["vr projects", "vr ar", "virtual reality", "huawei vr", "unity vr", "immersive environments"],
-    "responses": [
-      "VR and immersive highlights include Huawei VR - Racket Training, which focuses on spatial UI, gesture tracking, and training simulation in Unity, plus Huawei VR - Unity Environments for spatial interaction design and immersive scene building.",
-      "The VR/AR section includes Huawei VR - Racket Training, Huawei VR - Unity Environments, and Gaze Garden - AR Tiktok Project. Together they show immersive interaction, spatial design, and real-time scene development.",
-      "For VR and AR work, the strongest examples are the Huawei VR projects and Gaze Garden. They combine Unity-based immersive development, spatial interaction, and interface thinking for experiential environments."
-    ],
-    "followups": ["What tools were used in VR?", "Show 3D projects", "What is his work experience?", "Contact details"]
-  },
-  {
-    "intent": "show_uiux_projects",
-    "keywords": ["ui ux", "ui projects", "dashboard ui", "interface design", "product design", "hmi", "automotive ui"],
-    "responses": [
-      "UI/UX highlights include AERONIX, GroceryMate, Hipicon, and Resorsus.",
-      "The UI/UX category is a strong match for dashboard interfaces, product thinking, and interface system work.",
-      "For product design, HMI, and interface-focused work, the UI/UX projects are the best place to start."
-    ],
-    "followups": ["Show design system examples", "What tools does he use?", "What roles is he looking for?", "Contact details"]
+    "followups": ["Which tools does he use for interior design?", "VR/AR experience?", "Where did he study?", "Contact details"]
   },
   {
     "intent": "show_ai_projects",
-    "keywords": ["ai projects", "artificial intelligence", "generative ai", "comfyui projects", "ai workflows"],
+    "keywords": ["ai projects", "show ai projects", "generative ai", "comfyui projects"],
     "responses": [
-      "AI-focused portfolio work includes ComfyUI workflows, AI character pipelines, and the AI thesis project.",
-      "The AI category showcases generative workflows, experiment-driven production, and research-oriented creative exploration.",
-      "If you want to see AI plus design integration, the AI section is the most relevant category."
+      "AI projects include AI Character - ComfyUI Pipeline, AERONIX (AI-assisted concept work with VizcomAI and ComfyUI), and the AI Thesis research project."
     ],
-    "followups": ["Tell me about AI workflows", "Show VR projects", "What tools does he use?", "What roles is he looking for?"]
+    "followups": ["What AI tools does he use?", "Show interior design projects", "VR/AR experience?", "Contact details"]
   },
   {
-    "intent": "show_architecture_projects",
-    "keywords": ["architecture", "archviz", "interior design", "vr interior design", "residential visualization", "spatial design"],
+    "intent": "languages",
+    "keywords": ["languages", "language skills", "english level", "german level", "does he speak german"],
     "responses": [
-      "Architecture-related work includes interior and visualization projects such as Balikesir, Istanbloom, and Gym.",
-      "The architecture side of the portfolio connects Interior Architecture background with visualization and spatial storytelling.",
-      "Architecture and interior-oriented work in this portfolio focuses on residential visualization, spatial design, and presentation quality."
+      "Fatih speaks German at B2 level and English at C1 level."
     ],
-    "followups": ["Show 3D projects", "What is his education background?", "Show VR projects", "Contact details"]
+    "followups": ["Where is he based?", "Who is Fatih?", "Contact details", "Show interior design projects"]
   },
   {
-    "intent": "portfolio_scope",
-    "keywords": ["what is in this portfolio", "what categories are available", "categories", "portfolio content", "what kind of projects are here"],
+    "intent": "location",
+    "keywords": ["where is fatih based", "where is he based", "location", "based in", "frankfurt", "where does he live", "work permit", "blue card"],
     "responses": [
-      "This portfolio is organized around UI/UX, 3D, AI, VR/AR, and Architecture.",
-      "The portfolio combines product design, immersive environments, visualization, AI-assisted creative work, and presentation-ready interactive outputs.",
-      "You can browse by category or ask in natural language to find work related to interfaces, real-time scenes, AI workflows, architectural visualization, and showcase-level experiences."
+      "Fatih is based in Frankfurt am Main, Germany, and holds an EU Blue Card."
     ],
-    "followups": ["Who is Fatih?", "Show UI/UX projects", "Show AI projects", "Show VR projects"]
+    "followups": ["Contact details", "Who is Fatih?", "Show interior design projects", "VR/AR experience?"]
+  },
+  {
+    "intent": "site_scope",
+    "keywords": ["what is on this site", "what categories are available", "categories", "what kind of projects are here"],
+    "responses": [
+      "Fatih's work is grouped into three categories: Interior Design, AI, and VR/AR."
+    ],
+    "followups": ["Show interior design projects", "Show AI projects", "VR/AR experience?", "Who is Fatih?"]
   }
 ]

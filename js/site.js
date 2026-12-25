@@ -39,7 +39,7 @@ function getGermanyTheme(now = new Date()) {
 function setThemeMeta(theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
-  meta.setAttribute('content', theme === 'light' ? '#f8f4ec' : '#14161a');
+  meta.setAttribute('content', theme === 'light' ? '#f6f1e8' : '#1c1713');
 }
 
 function syncThemeToggle(theme) {
@@ -104,7 +104,7 @@ syncThemeWithGermanyTime(true);
 scheduleThemeSync();
 
 // --- HERO MOTION (vector scenes replacing alpha-channel category videos) ---
-const heroMotionCategories = ['ui-ux', '3d', 'ai', 'vr-ar', 'architecture'];
+const heroMotionCategories = ['ai', 'vr-ar', 'architecture'];
 
 function setHeroMotion(categoryId) {
   const normalized = typeof categoryId === 'string' ? normalizeCategoryId(categoryId) : '';
@@ -723,30 +723,48 @@ function getManualImageCaptions(projectId) {
   return normalized;
 }
 
-const projects = [
+// Source data for every project. Entries flagged hidden:true are kept for
+// reference but never surface anywhere (grids, counts, search, AI answers,
+// related projects, routes). Use `projects` (visible only) everywhere else.
+const allProjects = [
   { id:"p01", title:"AERONIX - EV Dashboard UI", description:"End-to-end dashboard and interface design for an electric vehicle platform. Drive mode, charging screens, and immersive interior and HMI visualizations.", categories:["ui-ux","ai"], tags:["dashboard","ev","automotive","dark-mode","figma","design-system","car"], tools:["Figma","VizcomAI","ComfyUI","Procreate"], thumbnail:"UI", image:"images/UI/AERONIX/Drive.webp", year:2026 },
-  { id:"p02", title:"GroceryMate - Mobile App", description:"Complete mobile grocery shopping experience. Intuitive product browsing, cart management, and delivery tracking with clean UI.", categories:["ui-ux"], tags:["mobile","grocery","app","ios","figma","prototype","ecommerce"], tools:["Figma"], thumbnail:"APP", image:"images/UI/GroceryMate/26e8c458-b65e-4b0e-b1c0-8372f63651b9.webp", year:2025 },
-  { id:"p03", title:"Hipicon - Brand Identity", description:"Brand identity and UI design for Hipicon. Visual language, component system, and marketing collateral.", categories:["ui-ux"], tags:["branding","identity","ui","web","interaction","design"], tools:["Figma","Photoshop","Canva"], thumbnail:"BRAND", image:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", cardImage:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", year:2020 },
-  { id:"p04", title:"3D Materials - Trim Sheet Material", description:"Featured by Adobe. Custom Trim Sheet material. This trim sheet was created for use in a fantasy-style castle environment set in a harsh winter landscape. Designed with rich ornamentation and classical motifs, it enhances architectural elements such as walls, road edges, and decorative corners. The material blends icy wear with intricate sculptural details and golden accents, giving a sense of both elegance and age in a frozen world.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/e2d7dd6b-e78f-44f8-9c6f-aa3b12e30d8f_rw_1920.webp", year:2025 },
-  { id:"p05", title:"3D Materials - PBR Material", description:"This material artwork explores a stylized interpretation of a snow-covered, weathered stone path. Designed to emphasize the interplay between natural erosion and human interaction, the piece incorporates intricate surface details such as, bootprints, and scattered leaves. The contrast between snow accumulation and exposed rock highlights the passage of time and movement.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/2d3133cf-a710-4b19-a40a-87e3d42f7656_rw_1920.webp", year:2025 },
+  { id:"p02", hidden:true, title:"GroceryMate - Mobile App", description:"Complete mobile grocery shopping experience. Intuitive product browsing, cart management, and delivery tracking with clean UI.", categories:["ui-ux"], tags:["mobile","grocery","app","ios","figma","prototype","ecommerce"], tools:["Figma"], thumbnail:"APP", image:"images/UI/GroceryMate/26e8c458-b65e-4b0e-b1c0-8372f63651b9.webp", year:2025 },
+  { id:"p03", hidden:true, title:"Hipicon - Brand Identity", description:"Brand identity and UI design for Hipicon. Visual language, component system, and marketing collateral.", categories:["ui-ux"], tags:["branding","identity","ui","web","interaction","design"], tools:["Figma","Photoshop","Canva"], thumbnail:"BRAND", image:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", cardImage:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", year:2020 },
+  { id:"p04", hidden:true, title:"3D Materials - Trim Sheet Material", description:"Featured by Adobe. Custom Trim Sheet material. This trim sheet was created for use in a fantasy-style castle environment set in a harsh winter landscape. Designed with rich ornamentation and classical motifs, it enhances architectural elements such as walls, road edges, and decorative corners. The material blends icy wear with intricate sculptural details and golden accents, giving a sense of both elegance and age in a frozen world.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/e2d7dd6b-e78f-44f8-9c6f-aa3b12e30d8f_rw_1920.webp", year:2025 },
+  { id:"p05", hidden:true, title:"3D Materials - PBR Material", description:"This material artwork explores a stylized interpretation of a snow-covered, weathered stone path. Designed to emphasize the interplay between natural erosion and human interaction, the piece incorporates intricate surface details such as, bootprints, and scattered leaves. The contrast between snow accumulation and exposed rock highlights the passage of time and movement.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/2d3133cf-a710-4b19-a40a-87e3d42f7656_rw_1920.webp", year:2025 },
   { id:"p06", title:"Ogut Tarabya - Villa Design ", description:"This project represents a holistic design approach that blends classic touches and, contemporary living requirements with a timeless design language. The spatial layout is shaped around user experience, creating open, balanced, and fluid environments. Beyond aesthetics, the design process prioritizes real-life usage scenarios. Each space is designed not only to be visually compelling but also to provide comfort, clarity, and long-term usability.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Tarabya_Villa/1.png", year:2026 },
   { id:"p07", title:"BSH - Office Interior Design", description:"The BSH office project is a seamless blend of functionality, comfort, and modern aesthetics, designed to foster a dynamic and collaborative work environment. The open-plan workspace is meticulously arranged with ergonomic furniture and warm-toned seating areas, creating a balanced atmosphere that enhances productivity and well-being.", categories:["architecture"], tags:["spatial","architecture","office","BSH","interior"], tools:["Blender"], thumbnail:"ARCH", image:"images/Architecture/BSH/28301583-fd49-4757-a222-8bb93a0fa824_rw_1920.webp", year:2025 },
   { id:"p08", title:"AI Character - ComfyUI Pipeline", description:"AI-assisted character creation pipeline using ComfyUI. Custom workflows for style-consistent character generation and animation.", categories:["ai"], tags:["ai","creative-tool","text-to-image","comfyui","character","FLUX","WanAI"], tools:["ComfyUI","RunPod","Flux","LoRA","WanAI"], thumbnail:"AI", image:"images/AI/Character_Comfyui/Deliverables_1.webp", year:2026 },
-  { id:"p09", title:"Resorsus - Platform UI", description:"UI/UX design for Resorsus platform. Clean, modern interface with comprehensive design system and dark theme.", categories:["ui-ux"], tags:["platform","saas","interface","dashboard","web","design","dark-mode"], tools:["Figma","HTML", "CSS"], thumbnail:"UI", image:"images/UI/Resorsus/8e50e9a5-ad79-47a9-8529-8128556506cf_rw_1920.webp", year:2025 },
-  { id:"p10", title:"Whaf - 3D Product Visualization", description:"3D product visualization and rendering for Whaf. High-fidelity models with realistic materials and lighting.", categories:["3d"], tags:["3d","product","visualization","rendering","blender","materials","ecommerce"], tools:["Cinema4D","Substance Painter","Photoshop","After Effects"], thumbnail:"3D", image:"images/3D/Whaf/image (4).png", year:2022 },
-  { id:"p11", title:"Mid poly 3D Assets", description:"Mid-poly asset collection presented with interactive Sketchfab embeds.", categories:["3d"], tags:["mid-poly","3d-assets","sketchfab","interactive","modeling"], tools:["Blender","Sketchfab"], thumbnail:"3D", image:"images/3D/Mid-Poly/midpoly.png", year:2022 },
+  { id:"p09", hidden:true, title:"Resorsus - Platform UI", description:"UI/UX design for Resorsus platform. Clean, modern interface with comprehensive design system and dark theme.", categories:["ui-ux"], tags:["platform","saas","interface","dashboard","web","design","dark-mode"], tools:["Figma","HTML", "CSS"], thumbnail:"UI", image:"images/UI/Resorsus/8e50e9a5-ad79-47a9-8529-8128556506cf_rw_1920.webp", year:2025 },
+  { id:"p10", hidden:true, title:"Whaf - 3D Product Visualization", description:"3D product visualization and rendering for Whaf. High-fidelity models with realistic materials and lighting.", categories:["3d"], tags:["3d","product","visualization","rendering","blender","materials","ecommerce"], tools:["Cinema4D","Substance Painter","Photoshop","After Effects"], thumbnail:"3D", image:"images/3D/Whaf/image (4).png", year:2022 },
+  { id:"p11", hidden:true, title:"Mid poly 3D Assets", description:"Mid-poly asset collection presented with interactive Sketchfab embeds.", categories:["3d"], tags:["mid-poly","3d-assets","sketchfab","interactive","modeling"], tools:["Blender","Sketchfab"], thumbnail:"3D", image:"images/3D/Mid-Poly/midpoly.png", year:2022 },
   { id:"p12", title:"Huawei VR - VR Game Projects", description:"VR Game Prototyping (Huawei R&D), I handle the full production pipeline from concept to final engine integration. I work with both real-time and pre-rendered projects, ensuring visual quality, technical efficiency, and creative consistency.", categories:["vr-ar","3d","ui-ux"], tags:["vr","training","unity","immersive","spatial-ui","hand-tracking","huawei"], tools:["Unity","C#","VR","Blender"], thumbnail:"VR", image:"images/VR/Huawei/757b462a-61b6-452c-ae8d-ae7df9baddd0.webp", year:2023 },
   { id:"p13", title:"Dollvet  - Villa-Office Design", description:"The building was completely designed using 3DsMax and imported into Unreal Engine to allow the client to see every detail of the building giving options to change the colors, objects, and lightnings depending on the needs.", categories:["architecture","vr-ar"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"images/Architecture/Dollvet/12d667ec-bc78-4b14-8324-ac10d6783e76_rw_1920.webp", year:2022 },
   { id:"p14", title:"Istanbloom - Interior Design", description:"Interior design and architectural visualization for Istanbloom residential project. Living spaces, bathrooms, and lifestyle renders.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Istanbloom/ff1 (1).webp", year:2021 },
   { id:"p15", title:"AI Thesis - Research Project", description:"The project aims to provide integrated innovative preferences that can enhance the gaming experience and benefit the user with advancing technologies, based theoretically on the historical development of in-game user preferences. This will provide users with the opportunity to build the game, making them a part of the design process, ensuring the production of an endless experience. This game leverages the capabilities of the AI, which allows players to create and customize their canvases through their prompt, offering a unique interactive experience.", categories:["ai","vr-ar"], tags:["ai","research","thesis","generative","automation","academic","design"], tools:["OpenAI - API","Unity","Hunyuan3D","C#"], thumbnail:"AI", image:"images/AI/Thesis/1 (1).webp", year:2024 },
-  { id:"p16", title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
+  { id:"p16", hidden:true, title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
   { id:"p17", title:"Gaze Garden - AR Tiktok Project", description:"This AR Project Was created using TikTok Effect House for TikTok effects. You can try it by scanning the QR code on the TikTok app.", categories:["vr-ar"], tags:["immersive","media design","tiktok","berlin"], tools:["Tiktok Studio","AR","image tracking"], thumbnail:"AR", image:"images/VR/GazeGarden/PHOTO-2024-06-18-17-28-53.jpg", year:2024 },
-  { id:"p18", title:"3D Concept - 3D Bathroom Stylized", description:"Digital sculpture and concept art. High-poly modeling with detailed surface work and cinematic composition.", categories:["3d"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["ZBrush","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Concept/8089a030-25ee-409e-8036-c16b8cc426f4_rw_1920.webp", year:2020 },
+  { id:"p18", hidden:true, title:"3D Concept - 3D Bathroom Stylized", description:"Digital sculpture and concept art. High-poly modeling with detailed surface work and cinematic composition.", categories:["3d"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["ZBrush","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Concept/8089a030-25ee-409e-8036-c16b8cc426f4_rw_1920.webp", year:2020 },
   { id:"p19", title:"Balikesir - Architectural Viz", description:"Architectural visualization for Balikesir residential project. Photorealistic renders from concept to final presentation.", categories:["architecture"], tags:["parametric","residential","archviz","grasshopper","3dsmax","rendering"], tools:["Blender","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Balikesir/12345678 (2).webp", year:2021 },
   { id:"p20", title:"Gym - Fitness Center Design", description:"Architectural design and visualization for a modern fitness center. Interior layouts, equipment placement, and atmospheric renders.", categories:["architecture",], tags:["gym","fitness","interior","visualization","rendering","archviz","commercial"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Gym/2 (1) (2).webp", year:2022 },
-  { id:"p21", title:"VFX - 3D Visual Effects", description:"Real-time visual effects and 3D compositing. Particle systems, shader development, and post-processing pipelines.", categories:["3d"], tags:["vfx","visual-effects","shaders","3d","particles","compositing",], tools:["Houdini","After Effects","Touchdesigner"], thumbnail:"VFX", image:"images/3D/VFX/posst.webp", year:2020 },
+  { id:"p21", hidden:true, title:"VFX - 3D Visual Effects", description:"Real-time visual effects and 3D compositing. Particle systems, shader development, and post-processing pipelines.", categories:["3d"], tags:["vfx","visual-effects","shaders","3d","particles","compositing",], tools:["Houdini","After Effects","Touchdesigner"], thumbnail:"VFX", image:"images/3D/VFX/posst.webp", year:2020 },
 
 ];
+
+// The only categories shown on the site (pill order: VR/AR, AI, Interior Design).
+// "architecture" is the internal id of Interior Design (keeps /architecture working).
+const VISIBLE_CATEGORY_IDS = ['vr-ar', 'ai', 'architecture'];
+
+// Visible projects: hidden entries removed, retired categories (ui-ux, 3d)
+// stripped from mixed projects. Copies, so allProjects keeps the raw data.
+const projects = allProjects
+  .filter((project) => project && !project.hidden)
+  .map((project) => ({
+    ...project,
+    categories: (Array.isArray(project.categories) ? project.categories : [])
+      .filter((category) => VISIBLE_CATEGORY_IDS.includes(category))
+  }))
+  .filter((project) => project.categories.length > 0);
 
 projects.forEach((project) => {
   if (!project || !project.id || !project.image || project.cardImage) return;
@@ -1363,7 +1381,7 @@ function getProjectSummary() {
   const projectInfo = [
     `Project ID: ${currentProject.id}`,
     `Project title: ${currentProject.title}`,
-    `Portfolio summary: ${currentProject.description}`,
+    `Project description: ${currentProject.description}`,
     `Categories: ${currentProject.categories.map(c => catLabels[c] || c).join(', ')}`,
     `Tools: ${currentProject.tools.join(', ')}`,
     `Year: ${currentProject.year || 'N/A'}`
@@ -1530,8 +1548,7 @@ function renderProjectModal(p) {
 }
 // --- KEYWORD MAP ---
 const keywordMap = {
-  "ui":"ui-ux","ux":"ui-ux","interface":"ui-ux","design":"ui-ux","app":"ui-ux","web":"ui-ux",
-  "3d":"3d","three":"3d","modeling":"3d","render":"3d","rendering":"3d","webgl":"3d","blender":"3d",
+  "interior":"architecture","design":"architecture","villa":"architecture","office":"architecture",
   "ai":"ai","artificial":"ai","machine":"ai","ml":"ai","neural":"ai","generative":"ai","gpt":"ai","llm":"ai",
   "vr":"vr-ar","ar":"vr-ar","virtual":"vr-ar","augmented":"vr-ar","mixed":"vr-ar","immersive":"vr-ar","metaverse":"vr-ar","quest":"vr-ar","hololens":"vr-ar",
   "architecture":"architecture","architectural":"architecture","building":"architecture","urban":"architecture","residential":"architecture","city":"architecture",
@@ -1560,58 +1577,46 @@ const keywordMap = {
   "portfolio":"portfolio","website":"website"
 };
 
-const catLabels = {"ui-ux":"UI/UX","3d":"3D","ai":"AI","vr-ar":"VR/AR","architecture":"Architecture"};
+const catLabels = {"vr-ar":"VR/AR","ai":"AI","architecture":"Interior Design"};
 const categoryAliases = {
   "ar-vr": "vr-ar",
   "vr/ar": "vr-ar",
   "ar/vr": "vr-ar",
-  "uiux": "ui-ux",
-  "ui/ux": "ui-ux"
+  "interior-design": "architecture",
+  "interior": "architecture"
 };
 const categoryRoutePaths = {
-  "ui-ux": "/uiux",
-  "3d": "/3d",
   "ai": "/ai",
   "vr-ar": "/vr-ar",
   "architecture": "/architecture"
 };
 const routeCategoryAliases = {
-  "/uiux": "ui-ux",
-  "/ui-ux": "ui-ux",
-  "/3d": "3d",
   "/ai": "ai",
   "/vr-ar": "vr-ar",
   "/vr": "vr-ar",
-  "/architecture": "architecture"
+  "/architecture": "architecture",
+  "/interior-design": "architecture"
 };
 const SITE_ORIGIN = "https://fatihgulen.com";
 const SEO_DEFAULTS = {
-  title: "Fatih Gulen | Realtime Experience Designer Portfolio",
-  description: "Fatih Gulen is a realtime experience designer creating UI/UX, 3D, AI, VR/AR, and architectural visualization work from Germany.",
+  title: "Fatih Gulen | Interior Designer in Frankfurt am Main",
+  description: "Fatih Gulen is an interior designer based in Frankfurt am Main, working on residential and commercial interiors with AI tools and VR/AR visualization.",
   path: "/",
-  image: "images/3D/Whaf/image (3).webp",
-  imageAlt: "Selected realtime experience design work by Fatih Gulen"
+  image: "images/_card/p06.webp",
+  imageAlt: "Interior design work by Fatih Gulen"
 };
 const categorySeoMeta = {
-  "ui-ux": {
-    title: "UI/UX Design Projects | Fatih Gulen",
-    description: "Product, dashboard, and interface design case studies by Fatih Gulen spanning mobile, SaaS, and automotive UI."
-  },
-  "3d": {
-    title: "3D Projects | Fatih Gulen",
-    description: "Realtime and high-fidelity 3D visualization work covering product visuals, materials, assets, and VFX."
-  },
   "ai": {
     title: "AI Projects | Fatih Gulen",
-    description: "AI-assisted creative pipelines, generative visuals, and research-driven workflows by Fatih Gulen."
+    description: "AI-assisted design workflows, generative visuals, and research projects by interior designer Fatih Gulen."
   },
   "vr-ar": {
     title: "VR/AR Projects | Fatih Gulen",
-    description: "Immersive VR and AR work including training, prototyping, spatial UI, and interactive experiences."
+    description: "VR and AR work by Fatih Gulen, including interactive walkthroughs, Huawei R&D VR prototypes, and AR experiences."
   },
   "architecture": {
-    title: "Architecture Projects | Fatih Gulen",
-    description: "Architectural visualization, interior design, and presentation work for residential and commercial spaces."
+    title: "Interior Design Projects | Fatih Gulen",
+    description: "Residential, villa, office, and commercial interior design projects by Fatih Gulen, interior designer in Frankfurt am Main."
   }
 };
 
@@ -1674,7 +1679,7 @@ function buildCategorySeoMeta(catId) {
     description: seoCopy.description || SEO_DEFAULTS.description,
     url: toAbsoluteSiteUrl(getCategoryPath(normalizedCatId)),
     image: toAbsoluteSiteUrl(getProjectCardImage(fallbackProject) || (fallbackProject && fallbackProject.image) || SEO_DEFAULTS.image),
-    imageAlt: `${catLabels[normalizedCatId] || normalizedCatId} portfolio work by Fatih Gulen`
+    imageAlt: `${catLabels[normalizedCatId] || normalizedCatId} work by Fatih Gulen`
   };
 }
 
@@ -1715,56 +1720,42 @@ const UI_TEXT = {
 };
 
 const defaultSuggestedPrompts = [
+  "Show interior design projects",
+  "What AI tools does he use?",
+  "VR/AR experience?",
   "Who is Fatih?",
-  "How many years of experience?",
-  "What tools does he use?",
-  "Where did he study?",
   "Contact details"
 ];
 
 const searchPlaceholderOptions = [
-  'Try: "Show me your Unreal VR projects"',
-  'Try: "Show me dashboard UI case studies"',
-  'Try: "Show me 3D product visualization work"',
+  'Try: "Show me villa interior projects"',
+  'Try: "Show me office interior design"',
   'Try: "Show me AI workflows with ComfyUI"',
-  'Try: "Show me architectural visualization projects"'
+  'Try: "Show me VR walkthroughs in Unreal"',
+  'Try: "Show me residential interiors"'
 ];
 
 const categorySuggestedPrompts = {
-  "ui-ux": [
-    "Show UI dashboard examples for complex platforms",
-    "Show UI flows for mobile app products",
-    "What tools does he use for UI/UX design projects?",
-    "Show automotive UI and EV dashboard projects",
-    "Show web interface case studies for product design"
-  ],
-  "3d": [
-    "Show 3D product visualization with realistic materials",
-    "Show 3D Mid-poly Asset",
-    "Which tools does he use for 3D material library and PBR texture work",
-    "Show 3D concept modeling and digital sculpture projects",
-    "Tell me how he started doing 3D work?"
-  ],
   "ai": [
-    "Show ComfyUI workflows for image generation pipelines",
+    "What AI tools does he use?",
     "Show AI-assisted character creation projects",
-    "Show generative AI research and thesis work",
-    "Show production-ready marketing visuals generated with AI",
-    "Show AI art projects trained on custom datasets"
+    "Show the AI thesis research project",
+    "How does he use AI in interior design?",
+    "Show ComfyUI workflows"
   ],
   "vr-ar": [
-    "Show VR training simulations built in Unity",
-    "Show spatial UI and immersive interaction projects",
-    "Which tools did he use on Huawei VR projects?",
-    "Show interactive 3D environments for XR experiences",
-    "Show industrial or simulation-focused VR work"
+    "VR/AR experience?",
+    "What was done at Huawei R&D?",
+    "Show the Dollvet Unreal Engine walkthrough",
+    "Show the Gaze Garden AR project",
+    "Which tools did he use for VR?"
   ],
   "architecture": [
-    "Show architectural visualization for residential projects",
-    "Show interior design renders with atmospheric lighting",
-    "How did he present interior design projects to clients and stakeholders?",
-    "Tell me about his Interior Design background and projects",
-    "Show commercial architecture and fitness space visualization work"
+    "Show villa interior design projects",
+    "Show office interior design",
+    "Tell me about his interior design background",
+    "Which tools does he use for interior design?",
+    "Show commercial interiors like the gym project"
   ]
 };
 
@@ -1965,9 +1956,9 @@ function filterByCategory(catId) {
 }
 
 const aiFallbackFollowups = [
-  "Who is Fatih?",
-  "How many years of experience?",
-  "Show VR projects",
+  "Show interior design projects",
+  "What AI tools does he use?",
+  "VR/AR experience?",
   "Contact details"
 ];
 const AI_ENDPOINT = (window.AI_ENDPOINT && String(window.AI_ENDPOINT).trim())
@@ -1981,7 +1972,24 @@ const AI_HEALTH_ENDPOINT = (window.AI_HEALTH_ENDPOINT && String(window.AI_HEALTH
 const AI_SESSION_LIMIT = 15;
 const AI_SESSION_ID_KEY = "pm_ai_session_id";
 const AI_SESSION_USAGE_KEY = "pm_ai_session_usage_v1";
-const aiUnknownFallback = "No exact match was found, but the portfolio covers UI/UX, 3D, AI, VR/AR, and Architecture projects.";
+const aiUnknownFallback = "No exact match was found. Fatih's work is grouped into Interior Design, AI, and VR/AR projects.";
+// Names of hidden projects; a live AI answer mentioning any of them is discarded
+// in favour of the local, visible-data answer.
+let hiddenProjectNameSignals = null; // built lazily (normalizeQuery depends on later consts)
+function getHiddenProjectNameSignals() {
+  if (hiddenProjectNameSignals) return hiddenProjectNameSignals;
+  hiddenProjectNameSignals = allProjects
+    .filter((project) => project && project.hidden)
+    .map((project) => normalizeQuery(String(project.title || '').split(' - ')[0]))
+    .concat(['trim sheet', 'pbr material', 'mid poly', 'badge design', 'bathroom stylized'])
+    .filter((name, index, list) => name && name.length >= 3 && list.indexOf(name) === index && name !== '3d materials' && name !== '3d concept');
+  return hiddenProjectNameSignals;
+}
+function mentionsHiddenProject(answer) {
+  const normalized = ' ' + normalizeQuery(answer) + ' ';
+  return getHiddenProjectNameSignals().some((name) => normalized.includes(' ' + name + ' '));
+}
+const EXPERIENCE_ANSWER = "Fatih has nearly 5 years of experience as an interior designer: Net Mimarlık, DHK, Huawei R&D (experience and environment design), freelance interior and spatial design, and now NSI GmbH in Aschaffenburg.";
 const aiThreshold = 0.58;
 let aiKbCache = null;
 let aiSessionIdMemory = "";
@@ -1996,17 +2004,17 @@ const inlinePriorityKb = [
     intent: "about_fatih",
     keywords: ["who is fatih", "about fatih", "tell me about fatih", "fatih profile", "who is he"],
     responses: [
-      "Fatih Gulen is a Digital Experience Designer based in Germany, in the Frankfurt area. His background combines UI/UX design, real-time and interactive design, 3D visualization, motion design, and AI-assisted creative production."
+      "Fatih Gulen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process. German B2, English C1, EU Blue Card."
     ],
-    followups: ["Contact details", "What tools does he use?", "Where did he study?", "Show VR projects"]
+    followups: ["Show interior design projects", "What AI tools does he use?", "VR/AR experience?", "Contact details"]
   },
   {
     intent: "contact_info",
     keywords: ["contact", "contact details", "email", "e mail", "mail", "linkedin", "phone", "phone number", "how to reach", "reach fatih"],
     responses: [
-      "Fatih Gulen can be contacted at faatihgulen@gmail.com, by phone at +49 17637160838, or via LinkedIn at https://www.linkedin.com/in/faatihgulen."
+      "Fatih can be contacted by email at faatihgulen@gmail.com or on LinkedIn at linkedin.com/in/faatihgulen."
     ],
-    followups: ["Who is Fatih?", "Where is he based?", "Where did he study?", "What tools does he use?"]
+    followups: ["Who is Fatih?", "Show interior design projects", "What AI tools does he use?", "VR/AR experience?"]
   }
 ];
 
@@ -2020,11 +2028,9 @@ const turkishCharMap = {
 };
 
 const navigationalSignals = {
-  "ui-ux": ["ui", "ux", "ui ux", "ui/ux", "interface", "tasarim", "design system", "dashboard"],
-  "3d": ["3d", "model", "render", "rendering", "materials", "vfx", "asset"],
   "ai": ["ai", "artificial intelligence", "comfyui", "generative", "thesis"],
   "vr-ar": ["vr", "ar", "xr", "virtual reality", "augmented", "spatial", "unity", "huawei"],
-  "architecture": ["architecture", "interior", "archviz", "villa", "residential"]
+  "architecture": ["architecture", "interior", "interior design", "archviz", "villa", "residential", "office", "ic mimari"]
 };
 
 function readSessionValue(key) {
@@ -2171,7 +2177,9 @@ const projectSuggestionIgnoreSignals = [
   "phone number",
   "linkedin profile",
   "resume",
-  "cv"
+  "cv",
+  "what ai tools does he use",
+  "vr ar experience"
 ];
 const projectSuggestionContextSignals = [
   "project", "projects", "case study", "case studies", "visualization", "render", "renders", "dashboard", "mobile",
@@ -2179,7 +2187,7 @@ const projectSuggestionContextSignals = [
   "materials", "texture", "textures", "product", "car", "automotive", "ev", "unity", "huawei", "concept",
   "sculpture", "workflow", "pipeline", "marketing visuals", "diffusion", "portfolio website"
 ];
-const projectSuggestionCategoryTokens = new Set(["ui", "ux", "3d", "ai", "vr", "ar", "xr", "architecture"]);
+const projectSuggestionCategoryTokens = new Set(["ai", "vr", "ar", "xr", "architecture", "interior", "design"]);
 const projectSuggestionEntries = projects.map(buildProjectSuggestionEntry);
 const projectSuggestionTokenFrequency = buildProjectSuggestionTokenFrequency(projectSuggestionEntries);
 
@@ -2438,16 +2446,13 @@ function isProjectBrowseQuery(query, navCategory) {
 
 function getCategoryBrowseFollowups(catId) {
   if (catId === "vr-ar") {
-    return ["What tools were used in VR?", "What was done at Huawei R&D?", "Show AI projects", "Contact details"];
-  }
-  if (catId === "ui-ux") {
-    return ["What tools does he use?", "Where did he study?", "Show VR projects", "Contact details"];
+    return ["What was done at Huawei R&D?", "Show interior design projects", "What AI tools does he use?", "Contact details"];
   }
   if (catId === "ai") {
-    return ["Tell me about AI workflows", "Show VR projects", "What tools does he use?", "Contact details"];
+    return ["How does he use AI in interior design?", "Show interior design projects", "VR/AR experience?", "Contact details"];
   }
   if (catId === "architecture") {
-    return ["What is his education background?", "Show 3D projects", "Show VR projects", "Contact details"];
+    return ["Where did he study?", "What AI tools does he use?", "VR/AR experience?", "Contact details"];
   }
   return aiFallbackFollowups;
 }
@@ -2461,17 +2466,13 @@ function buildCategoryBrowseAnswer(catId) {
 
   let answer = "";
   if (catId === "vr-ar") {
-    answer = `VR/AR projects in this portfolio include ${joinReadableList(titles)}. The strongest VR examples are Huawei VR - Racket Training and Huawei VR - Unity Environments, and Gaze Garden - AR Tiktok Project covers the AR side.`;
-  } else if (catId === "ui-ux") {
-    answer = `UI/UX projects in this portfolio include ${joinReadableList(titles)}. They cover dashboards, mobile flows, design systems, and interface-focused product work.`;
+    answer = `VR/AR projects include ${joinReadableList(titles)}. This covers VR prototyping at Huawei R&D, an Unreal Engine walkthrough for a villa-office, and a TikTok AR effect.`;
   } else if (catId === "ai") {
-    answer = `AI-related projects in this portfolio include ${joinReadableList(titles)}. They combine generative workflows, research, and AI-assisted creative production.`;
+    answer = `AI projects include ${joinReadableList(titles)}. They cover ComfyUI workflows, AI-assisted concept work, and his thesis research.`;
   } else if (catId === "architecture") {
-    answer = `Architecture projects in this portfolio include ${joinReadableList(titles)}. They focus on visualization, spatial design, and presentation-ready interior work.`;
-  } else if (catId === "3d") {
-    answer = `3D projects in this portfolio include ${joinReadableList(titles)}. They cover visualization, materials, concept work, and real-time presentation assets.`;
+    answer = `Interior design projects include ${joinReadableList(titles)}. They cover villas, offices, residential, and commercial spaces.`;
   } else {
-    answer = `${catLabels[catId] || catId} projects in this portfolio include ${joinReadableList(titles)}.`;
+    answer = `${catLabels[catId] || catId} projects include ${joinReadableList(titles)}.`;
   }
 
   if (tools.length) {
@@ -2493,24 +2494,22 @@ function getSiteGroundedAnswer(query) {
   const q = normalizeQuery(query);
   const totalProjects = Array.isArray(projects) ? projects.length : 0;
   const categoryCount = {
-    "ui-ux": filterByCategory("ui-ux").length,
-    "3d": filterByCategory("3d").length,
+    "architecture": filterByCategory("architecture").length,
     "ai": filterByCategory("ai").length,
-    "vr-ar": filterByCategory("vr-ar").length,
-    "architecture": filterByCategory("architecture").length
+    "vr-ar": filterByCategory("vr-ar").length
   };
 
   if (isGreetingQuery(q)) {
     return {
-      answer: `This portfolio includes ${totalProjects} projects across UI/UX, 3D, AI, VR/AR, and Architecture.`,
-      followups: ["Show UI/UX projects", "Show AI projects", "Show VR projects", "Who is Fatih?"]
+      answer: `Fatih Gulen is an interior designer in Frankfurt am Main. The site shows ${totalProjects} projects across Interior Design, AI, and VR/AR.`,
+      followups: ["Show interior design projects", "What AI tools does he use?", "VR/AR experience?", "Who is Fatih?"]
     };
   }
 
   if (q.includes("projects") || q.includes("portfolio") || q.includes("categories")) {
     return {
-      answer: `This portfolio currently lists ${totalProjects} projects. Category counts: UI/UX (${categoryCount["ui-ux"]}), 3D (${categoryCount["3d"]}), AI (${categoryCount["ai"]}), VR/AR (${categoryCount["vr-ar"]}), Architecture (${categoryCount["architecture"]}).`,
-      followups: ["Show UI/UX projects", "Show 3D projects", "Show AI projects", "Show Architecture projects"]
+      answer: `There are ${totalProjects} projects: Interior Design (${categoryCount["architecture"]}), AI (${categoryCount["ai"]}), and VR/AR (${categoryCount["vr-ar"]}). Some projects belong to more than one category.`,
+      followups: ["Show interior design projects", "Show AI projects", "Show VR/AR projects", "Contact details"]
     };
   }
 
@@ -2520,8 +2519,8 @@ function getSiteGroundedAnswer(query) {
     q.includes("experience years")
   ) {
     return {
-      answer: "Fatih has nearly 5 years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
-      followups: ["What is his work experience?", "What tools does he use?", "Who is Fatih?", "Contact details"]
+      answer: EXPERIENCE_ANSWER,
+      followups: ["Show interior design projects", "What AI tools does he use?", "Who is Fatih?", "Contact details"]
     };
   }
 
@@ -2542,8 +2541,8 @@ function getQueryAwareFallback(query, reason) {
     q.includes("experience years")
   ) {
     return {
-      answer: "Fatih has nearly 5 years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
-      followups: ["What is his work experience?", "What tools does he use?", "Who is Fatih?", "Contact details"]
+      answer: EXPERIENCE_ANSWER,
+      followups: ["Show interior design projects", "What AI tools does he use?", "Who is Fatih?", "Contact details"]
     };
   }
 
@@ -2784,11 +2783,11 @@ function normalizeAiAnswerTone(answer) {
     [/\bYou can contact Fatih at\b/gi, "Fatih can be contacted at"],
     [/\bYou can reach Fatih at\b/gi, "Fatih can be reached at"],
     [/\bYou can also connect with him on LinkedIn at\b/gi, "He is also available on LinkedIn at"],
-    [/\bYou can browse by category or ask in natural language to find work related to\b/gi, "The portfolio can be explored by category, with work related to"],
+    [/\bYou can browse by category or ask in natural language to find work related to\b/gi, "The work can be explored by category, including"],
     [/\bIf you want to see AI plus design integration, the AI section is the most relevant category\.?/gi, "The AI section is the strongest match for AI plus design integration."],
     [/^Hi\.\s*I can help you explore this portfolio\.\s*/i, ""],
-    [/^Hi\.\s*I can help you explore portfolio projects across /i, "The portfolio covers "],
-    [/^I can help with portfolio topics like /i, "The portfolio covers topics such as "],
+    [/^Hi\.\s*I can help you explore portfolio projects across /i, "Fatih's work covers "],
+    [/^I can help with portfolio topics like /i, "Fatih's work covers topics such as "],
     [/\bYou can ask about\b/gi, "Relevant areas here include"],
     [/\bYou can ask for\b/gi, "Relevant areas here include"]
   ];
@@ -3108,7 +3107,12 @@ async function handleQuery() {
         try {
           const proxyResult = await askProxy(query, { sessionId: sessionReservation.sessionId });
           const proxyAnswer = proxyResult.answer;
-          if (proxyAnswer && !proxyResult.fallback) {
+          if (proxyAnswer && !proxyResult.fallback && mentionsHiddenProject(proxyAnswer)) {
+            // live answer referenced a hidden project: answer from visible data instead
+            shouldUseLocalFallback = true;
+            fallbackReason = "filtered";
+            setAiServiceStatus(true);
+          } else if (proxyAnswer && !proxyResult.fallback) {
             answerText = proxyAnswer;
             followups = aiFallbackFollowups;
             setAiServiceStatus(true);
@@ -3412,22 +3416,22 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
   const tourSteps = [
     {
-      target: '#categories .cat-pill[data-cat="ui-ux"]',
-      content: 'Start here: <strong>category filters</strong> instantly narrow projects by discipline.',
+      target: '#categories .cat-pill[data-cat="vr-ar"]',
+      content: 'Start here: <strong>category filters</strong> narrow projects to VR/AR, AI, or Interior Design.',
       pad: 4,
       radius: 10,
       scroll: 'center'
     },
     {
       targetAll: '#suggestedPrompts .suggest-chip',
-      content: 'These ready prompts adapt to the active category, so <span class="tour-highlight">UI/UX</span> shows interface examples, <span class="tour-highlight">3D</span> shows render and materials prompts, and <span class="tour-highlight">Architecture</span> shows archviz-focused examples.',
+      content: 'These ready prompts adapt to the active category: <span class="tour-highlight">Interior Design</span> shows villa and office questions, <span class="tour-highlight">AI</span> shows tool and workflow questions, and <span class="tour-highlight">VR/AR</span> shows immersive work.',
       pad: 4,
       radius: 10,
       scroll: 'center'
     },
     {
       target: '.chat-input-container',
-      content: 'Type your own query in <strong>search</strong>. Example: <span class="tour-highlight">"VR projects in Unreal"</span>.',
+      content: 'Type your own query in <strong>search</strong>. Example: <span class="tour-highlight">"villa interior projects"</span>.',
       pad: 6,
       radius: 12,
       scroll: 'center'
@@ -3828,18 +3832,18 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
   function getSpacePalette() {
     return document.documentElement.dataset.theme === 'light'
       ? [
-          { r: 102, g: 125, b: 34 },
-          { r: 145, g: 167, b: 58 },
-          { r: 96, g: 132, b: 205 },
-          { r: 198, g: 162, b: 92 },
-          { r: 222, g: 206, b: 188 },
+          { r: 163, g: 78, b: 40 },   // terracotta
+          { r: 190, g: 110, b: 62 },  // clay
+          { r: 111, g: 113, b: 57 },  // olive
+          { r: 198, g: 152, b: 82 },  // amber sand
+          { r: 222, g: 206, b: 188 }, // sand
         ]
       : [
-          { r: 196, g: 240, b: 77 },
-          { r: 160, g: 210, b: 50 },
-          { r: 220, g: 255, b: 120 },
-          { r: 140, g: 200, b: 80 },
-          { r: 255, g: 255, b: 200 },
+          { r: 217, g: 119, b: 74 },  // terracotta
+          { r: 227, g: 162, b: 74 },  // amber
+          { r: 240, g: 196, b: 140 }, // light sand
+          { r: 150, g: 152, b: 92 },  // olive
+          { r: 255, g: 240, b: 214 }, // cream
         ];
   }
 

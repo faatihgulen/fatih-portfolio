@@ -102,7 +102,12 @@ function parseProjectEntries(documentText) {
   return entries;
 }
 
-const PROJECT_ENTRIES = parseProjectEntries(PROJECT_DOCUMENT);
+// Projects hidden on the site (ui-ux / 3d only). Keep in sync with the
+// hidden:true flags in js/site.js and data/site.json. They are dropped from
+// the project source so the worker can never describe or recommend them.
+const HIDDEN_PROJECT_IDS = new Set(["p02", "p03", "p04", "p05", "p09", "p10", "p11", "p16", "p18", "p21"]);
+const PROJECT_ENTRIES = parseProjectEntries(PROJECT_DOCUMENT)
+  .filter((entry) => !HIDDEN_PROJECT_IDS.has(entry.id));
 
 function extractExplicitProjectSignals(query) {
   const rawQuery = String(query || "");
@@ -225,64 +230,49 @@ function buildProjectDetailFallback(entry) {
 }
 const PROFILE_FACTS = {
   identity:
-    "Fatih G\u00fclen is a Digital Realtime Experience Designer based in Germany, in the Frankfurt area.",
+    "Fatih G\u00fclen is an interior designer based in Frankfurt am Main, Germany. He holds an EU Blue Card.",
   experienceYears:
-    "Experience level: nearly 5 years of professional experience in game-adjacent, real-time, and interactive production environments.",
+    "Experience level: nearly 5 years of experience as an interior designer.",
   contact:
-    "Contact details: Email faatihgulen@gmail.com, phone +49 17637160838, LinkedIn https://www.linkedin.com/in/faatihgulen.",
+    "Contact details: email faatihgulen@gmail.com, LinkedIn https://www.linkedin.com/in/faatihgulen.",
   education:
-    "Education: Bachelor's degree in Interior Architecture from Mimar Sinan Fine Arts University in Turkey, and a Master's degree in New Media Design from the University of Europe for Applied Sciences in Berlin, Germany.",
+    "Education: B.A. Interior Design, Mimar Sinan Fine Arts University, Istanbul (2017-2022); M.A. New Media Design, University of Europe, Berlin (2023-2024).",
   profile:
-    "Professional profile: a hybrid background across UI/UX design, real-time and interactive design, 3D visualization, motion design, and AI-assisted creative production.",
-  focusAreas:
-    "Focus areas: clear, functional, and visually strong digital experiences, especially for interactive systems, data-driven interfaces, and immersive VR/AR environments.",
-  qualityLevel:
-    "Creative quality: developed high-quality real-time and interactive visual experiences aligned with industry-level visual standards, including AAA-style and production-ready pipelines.",
-  showcaseWork:
-    "Showcase and presentation work: created projects suitable for digital showcases, exhibition environments, interactive installations, and presentation-ready visual experiences.",
-  storytelling:
-    "Work qualities: strong visual storytelling, user engagement, and a confident use of emerging technologies, especially AI combined with real-time workflows.",
+    "Professional profile: interior designer for residential and commercial spaces who uses AI tools and VR/AR visualization in his design process.",
+  categories:
+    "Work categories on the site: Interior Design, AI, and VR/AR. These are the only three.",
   experience:
-    "Work experience highlights: worked as a Realtime Experience Designer at Huawei R&D, created 2D and 3D assets for VR experiences, built UI elements and game scenes, and used Blender, Figma, and Jira in team workflows. Freelance work includes VR interior design, motion design, visual content, and client work across different design fields.",
+    "Work history: Interior Designer at Net Mimarl\u0131k (06/2021-02/2022), Interior Designer at DHK (02/2022-10/2022), Experience & Environment Designer at Huawei R&D (10/2022-10/2023, VR game prototypes in Unity), freelance Interior & Spatial Design Consultant (10/2023-05/2026), Interior Designer at NSI GmbH, Aschaffenburg (04/2026-present).",
   tools:
-    "Design and creative tools: Figma, Adobe Creative Suite including Photoshop, Illustrator, After Effects, and Premiere, plus Blender, Maya, 3ds Max, and Substance.",
-  realTime:
-    "Real-time and interactive tools: Unreal Engine with Blueprints and UMG, and Unity at a basic level.",
-  prototyping:
-    "Interactive expertise: interactive experience prototyping, real-time and offline rendering pipelines, and presentation-ready interactive visuals.",
-  vrProjects:
-    "VR and AR project examples in the portfolio: Huawei VR - Racket Training, a Unity-based VR training simulation with spatial UI, gesture tracking, and immersive training environments; Huawei VR - Unity Environments, focused on spatial interaction design and immersive scene building for a Huawei training platform; Gaze Garden - AR Tiktok Project, an AR effect project created for TikTok; and the AI Thesis - Research Project, a hybrid AI and interactive experience built with OpenAI API, Unity, Hunyuan3D, and C#.",
+    "Interior design and visualization tools: 3ds Max, V-Ray, Blender, Photoshop.",
+  vrTools:
+    "VR/AR tools: Unreal Engine, Unity, TikTok Effect House.",
   aiTools:
-    "AI tools and workflows: Midjourney, Flux, Ideogram, ComfyUI including ControlNet, OpenPose, and LoRA workflows, plus image-to-video tools such as Sora, VEO, and Wan AI.",
+    "AI tools: ComfyUI (with Flux, ControlNet, LoRA), Midjourney, and Wan AI for image-to-video. Used for concept exploration and visual options early in the design process.",
+  interiorProjects:
+    "Interior Design projects: Ogut Tarabya - Villa Design, BSH - Office Interior Design, Dollvet - Villa-Office Design, Istanbloom - Interior Design, Balikesir - Architectural Viz, Gym - Fitness Center Design.",
+  aiProjects:
+    "AI projects: AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI), AI Character - ComfyUI Pipeline, AI Thesis - Research Project.",
+  vrProjects:
+    "VR/AR projects: Huawei VR - VR Game Projects (Unity prototypes at Huawei R&D), Dollvet - Villa-Office Design (Unreal Engine walkthrough with changeable colors, objects, and lighting), AI Thesis - Research Project (AI-driven game in Unity with the OpenAI API), Gaze Garden - AR Tiktok Project.",
   languages:
-    "Languages: English at a fluent level, Turkish native, and German at intermediate B1 level and improving.",
-  strengths:
-    "Strengths: strong team coordination and collaboration, translating complex ideas into clear visuals, learning new tools quickly, combining design, technology, and storytelling, and being punctual and reliable.",
-  industryAlignment:
-    "Industry alignment: the work quality fits exhibition-ready and curated digital experiences, and aligns with visual standards often associated with the Adobe Substance ecosystem and real-time design communities.",
-  careerFocus:
-    "Career focus: actively seeking roles in UI/UX design, product design, real-time or interactive design, and AI-driven creative work, with strong interest in automotive UI and HMI, data-driven interfaces, AI plus design integration, and digital product experiences."
+    "Languages: German B2, English C1."
 };
 const FALLBACK_PATTERNS = [
   {
-    keywords: ["ai", "workflow", "comfyui", "midjourney", "flux", "ideogram", "sora", "veo", "wan ai"],
+    keywords: ["ai", "workflow", "comfyui", "midjourney", "flux", "wan ai", "generative"],
     answer:
-      "AI-assisted creative production is part of Fatih's profile. You can ask about ComfyUI workflows, generative image pipelines, image-to-video tools, or AI plus design integration."
+      "Fatih uses AI tools such as ComfyUI, Flux, Midjourney, and Wan AI in his design process. AI projects include AI Character - ComfyUI Pipeline and his AI thesis."
   },
   {
-    keywords: ["ui", "ux", "hmi", "dashboard", "interface", "product", "automotive"],
+    keywords: ["vr", "ar", "virtual", "augmented", "unreal", "unity", "immersive", "walkthrough"],
     answer:
-      "UI/UX, product design, and HMI are core focus areas. You can ask about dashboard interfaces, automotive UI, data-driven experiences, or interface systems."
+      "Fatih's VR/AR work includes VR prototypes at Huawei R&D, an Unreal Engine walkthrough for the Dollvet villa-office, his AI thesis game in Unity, and the Gaze Garden AR effect."
   },
   {
-    keywords: ["game", "hud", "game ui", "interaction", "unreal", "blueprint", "umg"],
+    keywords: ["interior", "villa", "office", "residential", "commercial", "space", "architecture", "design"],
     answer:
-      "Fatih has real-time and interactive design experience, including game-scene work, UI elements, and Unreal-focused workflows. You can ask about VR scenes, interaction design, or interface implementation."
-  },
-  {
-    keywords: ["visual design", "branding", "brand", "creative direction", "presentation", "motion design", "3d"],
-    answer:
-      "Visual design, motion, and 3D visualization are all part of the profile. You can ask about visual storytelling, motion content, or 3D-driven presentation work."
+      "Fatih is an interior designer in Frankfurt am Main. Interior projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom, Balikesir, and a gym."
   }
 ];
 
@@ -368,11 +358,11 @@ function normalizeAnswerTone(answer) {
     [/\bYou can contact Fatih at\b/gi, "Fatih can be contacted at"],
     [/\bYou can reach Fatih at\b/gi, "Fatih can be reached at"],
     [/\bYou can also connect with him on LinkedIn at\b/gi, "He is also available on LinkedIn at"],
-    [/\bYou can browse by category or ask in natural language to find work related to\b/gi, "The portfolio can be explored by category, with work related to"],
+    [/\bYou can browse by category or ask in natural language to find work related to\b/gi, "The work can be explored by category, including"],
     [/\bIf you want to see AI plus design integration, the AI section is the most relevant category\.?/gi, "The AI section is the strongest match for AI plus design integration."],
     [/^Hi\.\s*I can help you explore this portfolio\.\s*/i, ""],
-    [/^Hi\.\s*I can help you explore portfolio projects across /i, "The portfolio covers "],
-    [/^I can help with portfolio topics like /i, "The portfolio covers topics such as "],
+    [/^Hi\.\s*I can help you explore portfolio projects across /i, "Fatih's work covers "],
+    [/^I can help with portfolio topics like /i, "Fatih's work covers topics such as "],
     [/\bYou can ask about\b/gi, "Relevant areas here include"],
     [/\bYou can ask for\b/gi, "Relevant areas here include"]
   ];
@@ -454,9 +444,8 @@ function buildFallbackAnswer(query) {
     q.includes("reach")
   ) {
     return pickOne([
-      "You can reach Fatih at faatihgulen@gmail.com or +49 17637160838. You can also connect with him on LinkedIn at https://www.linkedin.com/in/faatihgulen.",
-      "Fatih's contact details are faatihgulen@gmail.com, +49 17637160838, and https://www.linkedin.com/in/faatihgulen on LinkedIn.",
-      "The best ways to contact Fatih are email at faatihgulen@gmail.com, phone at +49 17637160838, or LinkedIn at https://www.linkedin.com/in/faatihgulen."
+      "Fatih can be contacted by email at faatihgulen@gmail.com or on LinkedIn at https://www.linkedin.com/in/faatihgulen.",
+      "The best ways to reach Fatih are email (faatihgulen@gmail.com) and LinkedIn (https://www.linkedin.com/in/faatihgulen)."
     ]);
   }
 
@@ -468,19 +457,19 @@ function buildFallbackAnswer(query) {
     q === "fatih"
   ) {
     return pickOne([
-      "Fatih Gulen is a Digital Realtime Experience Designer based in the Frankfurt area of Germany, with a hybrid background spanning UI/UX design, real-time interaction, 3D visualization, motion design, and AI-assisted creative production.",
-      "Fatih Gulen works at the intersection of design, technology, and interactive systems. His profile brings together UI/UX, real-time experiences, 3D visualization, motion, and AI-assisted workflows.",
-      "Fatih Gulen is a multidisciplinary designer focused on clear, functional, and visually strong digital experiences, especially across interactive systems, immersive environments, and real-time design."
+      "Fatih Gülen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
+      "Fatih Gülen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI and VR/AR to develop and present them."
     ]);
   }
 
   if (
     q.includes("location") ||
     q.includes("where is fatih based") ||
+    q.includes("where is he based") ||
     q.includes("based in") ||
     q.includes("frankfurt")
   ) {
-    return "Fatih is based in the Frankfurt area of Germany.";
+    return "Fatih is based in Frankfurt am Main, Germany, and holds an EU Blue Card.";
   }
 
   if (
@@ -491,68 +480,15 @@ function buildFallbackAnswer(query) {
     q.includes("hangi universite") ||
     q.includes("hangi okul")
   ) {
-    return "Fatih holds a Bachelor's degree in Interior Architecture from Mimar Sinan Fine Arts University in Turkey, and a Master's degree in New Media Design from the University of Europe for Applied Sciences in Berlin.";
+    return "Fatih has a B.A. in Interior Design from Mimar Sinan Fine Arts University in Istanbul and an M.A. in New Media Design from the University of Europe in Berlin.";
   }
 
   if (
-    q.includes("strength") ||
-    q.includes("strengths") ||
-    q.includes("soft skills") ||
-    q.includes("teamwork") ||
-    q.includes("collaboration")
+    q.includes("cv") ||
+    q.includes("resume") ||
+    q.includes("lebenslauf")
   ) {
-    return "Fatih excels at strong team coordination and collaboration, translating complex ideas into clear visuals, learning new tools quickly, and combining design, technology, and storytelling. He's known for being punctual and reliable, with a confident approach to emerging technologies like AI integrated with real-time workflows.";
-  }
-
-  if (
-    q.includes("looking for") ||
-    q.includes("open to work") ||
-    q.includes("career focus") ||
-    q.includes("what roles") ||
-    q.includes("job") ||
-    q.includes("seeking roles")
-  ) {
-    return "Fatih is actively seeking roles in UI/UX design, product design, real-time or interactive design, and AI-driven creative work. He has strong interest in automotive UI and HMI, data-driven interfaces, AI-design integration, and digital product experiences.";
-  }
-
-  if (
-    q.includes("show vr projects") ||
-    q.includes("vr projects") ||
-    q.includes("vr project") ||
-    q.includes("ar projects") ||
-    q.includes("ar project") ||
-    q.includes("virtual reality") ||
-    q.includes("augmented reality") ||
-    q.includes("immersive environment") ||
-    q.includes("immersive environments")
-  ) {
-    return "Fatih's portfolio includes broad range of project such as; Huawei VR - Squash (a Unity-based VR training with spatial UI and gesture tracking), Huawei VR - Unity Environments (spatial interaction design and immersive scenes), Gaze Garden (an AR TikTok effect project), and the AI Thesis research project combining AI and interactive experiences with Unity and OpenAI.";
-  }
-
-  if (
-    q.includes("ui experience") ||
-    q.includes("ux experience") ||
-    q.includes("game ui experience") ||
-    q.includes("interface experience") ||
-    q.includes("interactive design") ||
-    q.includes("real time")
-  ) {
-    return "Fatih has deep expertise in UI/UX and interactive design, creating clear, functional, and visually strong digital experiences. His real-time work spans interactive systems, data-driven interfaces, and immersive environments, with a focus on both usability and high-quality visual execution meeting AAA-style production standards.";
-  }
-
-  if (
-    q.includes("experience") ||
-    q.includes("work history") ||
-    q.includes("career") ||
-    q.includes("huawei") ||
-    q.includes("freelance") ||
-    q.includes("game designer")
-  ) {
-    return pickOne([
-      "Fatih worked as a Realtime Experience Designer at Huawei R&D, creating 2D and 3D assets for VR experiences, building UI elements and game scenes, and working with Blender, Figma, and Jira in collaborative workflows.",
-      "His professional background includes Huawei R&D, where he worked as a Realtime Experience Designer on VR-focused production, along with freelance work across VR interior design, motion design, visual content, and interactive presentations.",
-      "Fatih's experience combines real-time design work at Huawei R&D with freelance multidisciplinary projects. That includes immersive environments, visual storytelling, client-facing production, and interactive presentation work."
-    ]);
+    return "For Fatih's background, see the About section. To get in touch, email faatihgulen@gmail.com or use LinkedIn at https://www.linkedin.com/in/faatihgulen.";
   }
 
   if (
@@ -560,11 +496,41 @@ function buildFallbackAnswer(query) {
     q.includes("how many years") ||
     q.includes("experience years")
   ) {
-    return pickOne([
-      "Fatih has nearly 5 years of professional experience, especially across game-adjacent, real-time, and interactive production environments, including Huawei R&D and freelance multidisciplinary work.",
-      "The verified profile points to nearly 5 years of professional experience across real-time design, immersive production, and interactive digital work.",
-      "Fatih brings nearly 5 years of professional experience, with a background that combines Huawei R&D work and independent projects across real-time, VR, motion, and interactive design."
-    ]);
+    return "Fatih has nearly 5 years of experience as an interior designer: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI GmbH in Aschaffenburg.";
+  }
+
+  if (q.includes("huawei")) {
+    return "At Huawei R&D, Fatih worked as an Experience & Environment Designer on VR game prototypes in Unity, from concept to engine integration.";
+  }
+
+  if (
+    q.includes("vr") ||
+    q.includes("ar experience") ||
+    q.includes("ar project") ||
+    q.includes("virtual reality") ||
+    q.includes("augmented reality") ||
+    q.includes("immersive")
+  ) {
+    return "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine with changeable colors, objects, and lighting, his AI thesis game in Unity, and the Gaze Garden AR effect for TikTok.";
+  }
+
+  if (
+    q.includes("ai tools") ||
+    q.includes("ai workflow") ||
+    q.includes("use ai") ||
+    q.includes("ai projects")
+  ) {
+    return "Fatih uses ComfyUI (with Flux, ControlNet, and LoRA), Midjourney, and Wan AI. AI helps him explore concepts and visual options early in the design process. AI projects include AI Character - ComfyUI Pipeline, AERONIX, and his AI thesis.";
+  }
+
+  if (
+    q.includes("experience") ||
+    q.includes("work history") ||
+    q.includes("career") ||
+    q.includes("freelance") ||
+    q.includes("nsi")
+  ) {
+    return "Fatih's work history: Interior Designer at Net Mimarlık and DHK, Experience & Environment Designer at Huawei R&D, freelance interior and spatial design consultant, and Interior Designer at NSI GmbH since April 2026.";
   }
 
   if (
@@ -574,26 +540,21 @@ function buildFallbackAnswer(query) {
     q.includes("hangi arac") ||
     q.includes("hangi program")
   ) {
-    return pickOne([
-      "Fatih's tools are easiest to read by category:\n- UI / Design: Figma, Adobe Creative Suite\n- 3D: Blender, Maya, 3ds Max, Substance\n- Real-time: Unreal Engine with Blueprints and UMG, Unity (basic)\n- AI: ComfyUI, Midjourney, Flux, Ideogram, Sora, VEO, Wan AI",
-      "A clean breakdown would be:\n- UI / UX: Figma, Adobe tools\n- 3D: Blender, Maya, 3ds Max, Substance\n- Interactive: Unreal Engine, Blueprints, UMG, Unity (basic)\n- AI workflows: ComfyUI, ControlNet, OpenPose, LoRA, Midjourney, Flux, Ideogram",
-      "The core stack is:\n- Design: Figma, Photoshop, Illustrator, After Effects, Premiere\n- 3D: Blender, Maya, 3ds Max, Substance\n- Real-time: Unreal Engine and Unity\n- AI: ComfyUI-based pipelines plus Midjourney, Flux, Ideogram, and image-to-video tools"
-    ]);
+    return "- Interior design and visualization: 3ds Max, V-Ray, Blender, Photoshop\n- VR/AR: Unreal Engine, Unity, TikTok Effect House\n- AI: ComfyUI, Flux, LoRA, Midjourney, Wan AI";
   }
 
   if (
     q.includes("language") ||
     q.includes("languages") ||
-    q.includes("dil") ||
     q.includes("english") ||
     q.includes("german") ||
-    q.includes("turkish")
+    q.includes("deutsch")
   ) {
-    return "Fatih is fluent in English, speaks Turkish as a native speaker, and has intermediate German at B1 level, which he continues to improve.";
+    return "Fatih speaks German at B2 level and English at C1 level.";
   }
 
   if (q === "hi" || q === "hello" || q === "hey") {
-    return "Hi. I can help you explore portfolio projects across UI/UX, AI, VR/AR, 3D, and architecture.";
+    return "Hi. Fatih Gülen is an interior designer in Frankfurt am Main. His work is grouped into Interior Design, AI, and VR/AR.";
   }
 
   let best = null;
@@ -603,7 +564,7 @@ function buildFallbackAnswer(query) {
   }
   if (best && best.score > 0) return best.answer;
 
-  return "I can help with portfolio topics like UI/UX, AI workflows, VR/AR, game UI, visual design, and project tools. Ask with a specific topic for better results.";
+  return "Fatih's work covers Interior Design, AI, and VR/AR. Ask about a project, his tools, or his experience.";
 }
 
 async function callOpenAI(model, apiKey, promptText) {
@@ -718,7 +679,7 @@ export default {
       }
     }
   const promptText = [
-    "You are the portfolio assistant for fatihgulen.com.",
+    "You are the assistant on fatihgulen.com, the website of Fatih Gülen, an interior designer in Frankfurt am Main.",
     "Default to English.",
     "Only answer in another language if the user explicitly asks for that language.",
     "",
@@ -749,48 +710,44 @@ export default {
     `- Contact: ${PROFILE_FACTS.contact}`,
     `- Education: ${PROFILE_FACTS.education}`,
     `- Professional Background: ${PROFILE_FACTS.profile}`,
-    `- Focus & Approach: ${PROFILE_FACTS.focusAreas}`,
-    `- Quality & Standards: ${PROFILE_FACTS.qualityLevel}`,
-    `- Work Scope: ${PROFILE_FACTS.showcaseWork}`,
-    `- Storytelling Strength: ${PROFILE_FACTS.storytelling}`,
+    `- Categories: ${PROFILE_FACTS.categories}`,
     `- Work History: ${PROFILE_FACTS.experience}`,
-    `- Design Tools: ${PROFILE_FACTS.tools}`,
-    `- Real-Time Tools: ${PROFILE_FACTS.realTime}`,
-    `- Interactive Skills: ${PROFILE_FACTS.prototyping}`,
+    `- Interior Tools: ${PROFILE_FACTS.tools}`,
+    `- VR/AR Tools: ${PROFILE_FACTS.vrTools}`,
+    `- AI Tools: ${PROFILE_FACTS.aiTools}`,
+    `- Interior Design Projects: ${PROFILE_FACTS.interiorProjects}`,
+    `- AI Projects: ${PROFILE_FACTS.aiProjects}`,
     `- VR/AR Projects: ${PROFILE_FACTS.vrProjects}`,
-    `- AI Expertise: ${PROFILE_FACTS.aiTools}`,
     `- Languages: ${PROFILE_FACTS.languages}`,
-    `- Strengths & Soft Skills: ${PROFILE_FACTS.strengths}`,
-    `- Industry Positioning: ${PROFILE_FACTS.industryAlignment}`,
-    `- Career Goals: ${PROFILE_FACTS.careerFocus}`,
+    "",
+    "=== HARD RULES ===",
+    "- Present Fatih as an interior designer. Never call him a UI/UX designer, product designer, 3D artist, or AI artist.",
+    "- His work has exactly three categories: Interior Design, AI, and VR/AR. Never mention or recommend UI/UX or 3D categories or work.",
+    "- Only mention projects listed in the facts above. Never mention any other project, even if the user names it.",
+    "- There is no CV on the site. Never offer or refer to a CV or resume; for contact give email faatihgulen@gmail.com and LinkedIn linkedin.com/in/faatihgulen.",
     "",
     "=== RESPONSE QUALITY RULES ===",
-    "- Draw from the profile document's comprehensive narrative as your main reference.",
-    "- Be concise but specific. Avoid generic marketing phrasing and template-like responses.",
-    "- Vary your narrative perspective: sometimes lead with technical skills, sometimes with creative strengths, sometimes with project examples, sometimes with career intent.",
-    "- Use multiple angles to present the same information differently each time.",
-    "- Weave facts together naturally instead of listing them. Connect ideas across the profile seamlessly.",
-    "- Avoid repeating exact phrases across multiple responses. Rephrase and recombine source material creatively.",
-    "- Maintain the profile document's tone and conversational style in your answers.",
+    "- Draw from the profile document as your main reference.",
+    "- Keep answers short (2-4 sentences unless a list is asked for), plain, and natural. No hype or marketing phrasing.",
+    "- Do not invent claims: no clients, awards, numbers, or skills that are not in the sources.",
     "- Write as if speaking to another person about Fatih, not as a chat assistant speaking directly to the user.",
     "- Prefer third-person phrasing with 'Fatih' or 'he' instead of 'I' or direct offers to the user.",
     "- Never end with assistant-style invitations such as 'let me know', 'if you want', 'I can help', 'I can also', or 'you can ask'.",
     "- End on a factual statement, not on a prompt for the next question.",
     "",
     "=== ANSWERING GUIDELINES ===",
-    "- If the user asks about tools, don't always list them; sometimes explain what they're *used for*, sometimes discuss philosophy, sometimes connect them to specific projects.",
+    "- If the user asks about tools, connect them to what they are used for in his interior design, AI, or VR/AR work.",
     ...(toolsQuestion ? [
       "- This is a tools question. Make the answer clean and organized.",
-      "- Prefer a short grouped format with labels such as UI / Design, 3D, Real-time, and AI.",
+      "- Prefer a short grouped format with labels such as Interior design, VR/AR, and AI.",
       "- Write the tools answer as bullet points, one group per bullet.",
       "- Keep it compact and scannable instead of one long paragraph.",
       "- Mention only the most relevant tools in each group."
     ] : []),
-    "- If asked about strengths, sometimes frame as 'what he brings to teams', sometimes as 'how he approaches design', sometimes as 'technical execution ability'.",
-    "- If asked about projects, vary between describing scope, describing methodology, describing visual quality, describing user impact.",
-    "- When discussing Huawei experience, sometimes emphasize the game-adjacent aspect, sometimes the VR focus, sometimes the team collaboration.",
-    "- When discussing AI tools, sometimes focus on technical workflow, sometimes on creative potential, sometimes on integration with real-time systems.",
-    "- Only answer using information from the profile document and facts above. If the user asks outside these sources, offer related portfolio topics instead.",
+    "- If asked about projects, describe scope and approach briefly using only the sources.",
+    "- When discussing Huawei R&D, describe it as Experience & Environment Designer work on VR game prototypes in Unity.",
+    "- When discussing AI tools, explain how they support his design process.",
+    "- Only answer using information from the profile document and facts above. If the user asks outside these sources, point to Interior Design, AI, or VR/AR topics instead.",
     "- Do not invent personal details, project names, dates, or tools not listed in sources.",
     "- If the profile document contains the answer, provide it directly and confidently—never say information is 'unavailable' or 'not specified'.",
     "- When the answer exists in the profile document, do not hedge and do not ask the user to verify it elsewhere.",

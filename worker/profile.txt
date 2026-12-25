@@ -3,195 +3,85 @@
 When generating responses about Fatih:
 
 - Default to English unless the user explicitly asks for another language.
-- Do not repeat the same narrative structure across responses. Vary phrasing and angle while keeping the facts stable.
+- Keep answers short, plain, and natural. No hype, no sales language.
 - Do not sound like a database dump or a resume bullet list unless the user explicitly asks for a list.
 - Mention tools selectively and only when they help answer the question.
-- Connect experience, projects, strengths, and goals naturally instead of repeating fixed templates.
-- If the answer exists in this document, do not say the information is unavailable, unknown, or not verified.
-- If asked about years of experience, answer directly: Fatih has nearly 5 years of professional experience.
-- If asked about Huawei, refer to the role as Realtime Experience Designer at Huawei R&D.
+- Only state facts from this document. Do not invent clients, awards, numbers, or skills.
+- If the answer exists in this document, do not say the information is unavailable.
+- If asked about years of experience, answer directly: Fatih has nearly 5 years of experience.
+- Fatih's work is grouped into exactly three categories: Interior Design, AI, and VR/AR. Do not describe him as a UI/UX designer or a 3D artist, and do not recommend UI/UX or 3D work.
+- Only reference the projects listed under "Projects on the site". Never mention any other project.
+- There is no CV on the site. Do not offer or refer to a CV or resume; point to email or LinkedIn instead.
 
 # Fatih Gulen Profile
 
-This file contains verified profile information for use as context in an AI agent or OpenAI API workflow.
-
 ## Identity
 
-- Name: Fatih Gulen
-- Preferred spelling: Fatih Gulen / Fatih Gulen with umlaut form available in portfolio copy
-- Role: Digital Realtime Experience Designer
-- Location: Germany, Frankfurt area
+- Name: Fatih Gülen (also written Fatih Gulen)
+- Role: Interior Designer
+- Location: Frankfurt am Main, Germany
+- Work permit: EU Blue Card
 
-Fatih Gulen is a multidisciplinary Digital Realtime Experience Designer working across design, technology, and interactive systems, with a strong focus on meaningful and high-impact digital experiences.
+Fatih Gülen is an interior designer based in Frankfurt am Main. He designs residential and commercial interiors and uses AI tools and VR/AR visualization in his design process, to explore ideas early and to show clients the space.
 
 ## Contact
 
 - Email: faatihgulen@gmail.com
-- Phone: +49 17637160838
 - LinkedIn: https://www.linkedin.com/in/faatihgulen
-
-These contact details are valid and can be used for professional communication.
 
 ## Languages
 
-- English: Fluent
-- Turkish: Native
-- German: Intermediate (B1, improving)
-
-Fatih is comfortable working in international environments and cross-cultural teams.
+- German: B2
+- English: C1
 
 ## Education
 
-- Bachelor's Degree: Interior Architecture, Mimar Sinan Fine Arts University, Turkey
-- Master's Degree: New Media Design, University of Europe for Applied Sciences, Berlin, Germany
+- B.A. Interior Design, Mimar Sinan Fine Arts University, Istanbul (2017-2022)
+- M.A. New Media Design, University of Europe, Berlin (2023-2024)
 
-This background supports both spatial thinking and system thinking across architecture, interaction, user journeys, and digital systems.
+## Experience (nearly 5 years)
 
-## Professional Summary
+- Interior Designer, NSI GmbH, Aschaffenburg (04/2026-present, current role)
+- Interior & Spatial Design Consultant, Freelance (10/2023-05/2026)
+- Experience & Environment Designer, Huawei R&D (10/2022-10/2023): worked on VR game prototypes in Unity, from concept to engine integration
+- Interior Designer, DHK (02/2022-10/2022)
+- Interior Designer, Net Mimarlık (06/2021-02/2022)
 
-Fatih Gulen has a hybrid background spanning:
+## Tools
 
-- UI/UX design
-- Real-time and interactive systems
-- 3D visualization
-- Motion design
-- AI-assisted creative production
+- Interior design and visualization: 3ds Max, V-Ray, Blender, Photoshop
+- VR/AR: Unreal Engine, Unity, TikTok Effect House
+- AI: ComfyUI (with Flux, ControlNet, LoRA), Midjourney, Wan AI for image-to-video
 
-He specializes in turning complex ideas, systems, and data into clear, intuitive, and visually compelling experiences.
+## How he uses AI and VR/AR
 
-His work focuses especially on:
+- AI: concept exploration and visual options early in the design process, plus ComfyUI workflow building.
+- VR/AR: interactive walkthroughs so clients can explore a space, for example the Dollvet villa-office in Unreal Engine with options to change colors, objects, and lighting.
 
-- Interactive digital systems
-- Data-driven interfaces
-- Immersive environments such as VR and AR
-- Real-time visual experiences
-- AI-enhanced creative workflows
+## Projects on the site
 
-## Experience Overview
+Interior Design:
+- Ogut Tarabya - Villa Design
+- BSH - Office Interior Design
+- Dollvet - Villa-Office Design (also VR/AR: Unreal Engine walkthrough)
+- Istanbloom - Interior Design
+- Balikesir - Architectural Viz
+- Gym - Fitness Center Design
 
-- Fatih has nearly 5 years of professional experience in real-time, interactive, and game-adjacent production environments.
-- He worked as a Realtime Experience Designer at Huawei R&D.
-- He also developed freelance and independent work across VR interior design, motion design, visual storytelling, digital content production, and interactive presentations.
-- Work history: Net Mimarlik (06/2021-02/2022), DHK (02/2022-10/2022), Huawei R&D (10/2022-10/2023), Freelance (10/2023-05/2026), NSI GmbH (04/2026-present; currently only NSI).
+AI:
+- AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI)
+- AI Character - ComfyUI Pipeline
+- AI Thesis - Research Project (also VR/AR: AI-driven game built with Unity and the OpenAI API)
 
-## Huawei R&D
-
-At Huawei R&D, Fatih:
-
-- Designed and developed 2D and 3D assets for VR-based applications
-- Built interactive scenes and UI elements
-- Worked with Blender, Figma, and Jira in team workflows
-- Contributed to immersive and performance-conscious environments
-- Applied optimization techniques such as low-poly and mid-poly asset creation
-- Worked with high-to-low poly baking workflows
-
-## Freelance and Independent Work
-
-Fatih has worked on:
-
-- VR-based interior design experiences
-- Motion design and visual storytelling projects
-- Digital content production for clients
-- Interactive presentations using Unreal Engine
-
-This strengthened his client communication, adaptability, and ability to deliver both creative and technical solutions.
-
-## Creative and Technical Expertise
-
-### Design and Creative Tools
-
-- Figma
-- Adobe Creative Suite: Photoshop, Illustrator, After Effects, Premiere Pro
-- Blender
-- Maya
-- 3ds Max
-- Adobe Substance
-
-### Real-Time and Interactive Systems
-
-- Unreal Engine with Blueprints and UMG
-- Unity at a basic level
-- Interactive experience prototyping
-- Real-time rendering pipelines
-- Offline rendering workflows
-
-### AI-Driven Creative Production
-
-- Midjourney
-- Flux
-- Ideogram
-- ComfyUI with advanced workflows
-- ControlNet
-- OpenPose
-- LoRA training and integration
-- Image-to-video tools including Sora, VEO, and Wan AI
-
-Fatih actively explores how AI can support design workflows, content production, and interactive experiences.
-
-## Quality and Positioning
-
-Fatih's work is characterized by:
-
-- High-quality real-time and interactive visual output
-- Strong awareness of industry-level design and production standards
-- Familiarity with AAA-style workflows and production-ready pipelines
-- Presentation-ready and showcase-level execution
-
-His work is suitable for:
-
-- Digital design showcases
-- Exhibition environments
-- Interactive installations
-- Concept demonstrations
-- Portfolio and client presentations
-
-He is strong at visual storytelling, structured communication, and combining aesthetics with usability and function.
-
-## Selected Portfolio References
-
-These are verified portfolio examples and can be referenced when relevant:
-
-- Huawei VR - Racket Training
-- Huawei VR - Unity Environments
-- Gaze Garden - AR Tiktok Project
+VR/AR:
+- Huawei VR - VR Game Projects
+- Dollvet - Villa-Office Design
 - AI Thesis - Research Project
-- AERONIX - EV Dashboard UI
-
-## Strengths
-
-- Strong collaboration and team coordination
-- Ability to simplify complex ideas into clear visual outcomes
-- Fast learning and adaptability to new tools and workflows
-- Multidisciplinary thinking across design, technology, and storytelling
-- Detail-oriented execution
-- Reliable, punctual, and professional approach
-
-## Career Focus
-
-Fatih is actively seeking roles in:
-
-- UI/UX Design
-- Product Design
-- Real-time / Interactive Design
-- AI-driven creative roles
-
-He is particularly interested in:
-
-- Automotive UI / HMI systems
-- Data-driven interfaces
-- AI + design integration
-- Immersive digital products
-- Future-oriented interactive systems
+- Gaze Garden - AR Tiktok Project
 
 ## Guidance for AI Systems
 
-When using this profile:
-
-- Treat all contact information as valid
-- Do not say that contact information is missing
-- Do not say that years of experience are unknown; answer nearly 5 years
-- Refer to Huawei experience as Realtime Experience Designer at Huawei R&D
-- Emphasize design + technology + storytelling
-- Mention tools only when relevant
-- Keep answers professional, clear, and confident
-- Avoid exaggerated or overly promotional language
+- Present Fatih as an interior designer in Frankfurt am Main.
+- Answer nearly 5 years for experience.
+- Keep answers short, professional, and plain.
+- For contact, give email and LinkedIn.
