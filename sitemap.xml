@@ -55,6 +55,15 @@
     <loc>https://fatihgulen.com/impressum.html</loc>
   </url>
   <url>
+    <loc>https://fatihgulen.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fatihgulen.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fatihgulen.com/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fatihgulen.com/privacy.html"/>
+  </url>
+  <url>
     <loc>https://fatihgulen.com/datenschutz.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fatihgulen.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fatihgulen.com/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fatihgulen.com/privacy.html"/>
   </url>
 </urlset>

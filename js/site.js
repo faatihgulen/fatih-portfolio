@@ -12,7 +12,7 @@ const SITE_I18N = {
     previousProjects: 'Previous projects', nextProjects: 'Next projects',
     selectedProjectsScroll: 'Selected projects, scroll sideways', featuredProjects: 'Featured projects',
     aiAnswer: 'AI Answer', answer: 'Answer', suggestedQuestions: 'Suggested questions',
-    location: 'Frankfurt am Main, Germany', legal: 'Legal',
+    location: 'Frankfurt am Main, Germany', legal: 'Legal', legalNotice: 'Legal Notice', privacy: 'Privacy',
     heroLine1: 'Ask me anything.', heroLine2: "I'll show you <em>the work.</em>",
     heroSub: 'Interior environments designed to be experienced, not just seen.',
     aboutBio: 'Interior designer with nearly 5 years of experience, from Net Mimarlık and DHK to experience and environment design at Huawei R&amp;D, freelance interior work, and now NSI. I design residential and commercial interiors and use AI tools and VR/AR visualization in my process, to test ideas early and show clients the space.<br><br>Based in <strong>Frankfurt am Main, Germany</strong> &middot; German B2 &middot; English C1 &middot; EU Blue Card',
@@ -68,7 +68,7 @@ const SITE_I18N = {
     previousProjects: 'Vorherige Projekte', nextProjects: 'Nächste Projekte',
     selectedProjectsScroll: 'Ausgewählte Projekte, seitlich scrollen', featuredProjects: 'Ausgewählte Projekte',
     aiAnswer: 'KI-Antwort', answer: 'Antwort', suggestedQuestions: 'Vorgeschlagene Fragen',
-    location: 'Frankfurt am Main, Deutschland', legal: 'Rechtliches',
+    location: 'Frankfurt am Main, Deutschland', legal: 'Rechtliches', legalNotice: 'Impressum', privacy: 'Datenschutz',
     heroLine1: 'Fragen Sie mich alles.', heroLine2: 'Ich zeige Ihnen <em>die Arbeiten.</em>',
     heroSub: 'Innenräume, die erlebt werden wollen, nicht nur gesehen.',
     aboutBio: 'Innenarchitekt mit fast 5 Jahren Erfahrung, von Net Mimarlık und DHK über Experience- und Environment-Design bei Huawei R&amp;D und freiberufliche Innenarchitektur bis heute bei NSI. Ich gestalte Wohn- und Gewerbeinnenräume und nutze KI-Tools und VR/AR-Visualisierung, um Ideen früh zu testen und Kunden den Raum zu zeigen.<br><br>Ansässig in <strong>Frankfurt am Main, Deutschland</strong> &middot; Deutsch B2 &middot; Englisch C1 &middot; Blaue Karte EU',
@@ -263,6 +263,8 @@ function applyLanguage(lang, options = {}) {
     langToggle.setAttribute('aria-label', t('langToggleLabel'));
     langToggle.setAttribute('title', t('langToggleLabel'));
   }
+  const privacyLink = document.getElementById('privacyLink');
+  if (privacyLink) privacyLink.setAttribute('href', nextLang === 'de' ? '/datenschutz.html' : '/privacy.html');
   syncThemeToggle(getActiveTheme());
   if (typeof catLabels !== 'undefined') {
     catLabels.architecture = t('catInterior');
