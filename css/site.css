@@ -2877,7 +2877,6 @@ header{padding-top:20px;padding-bottom:20px}
 .hero-label::before,.hero-label::after{content:'';width:38px;height:1px;background:var(--border-hover)}
 .hero h1{line-height:1.02;letter-spacing:-.015em;margin-bottom:22px}
 .hero-sub{font-size:1.05rem}
-.trust-line{margin-top:30px;padding-top:18px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);line-height:1.9}
 .featured-projects{margin:6px auto 66px}
 .featured-head{border-top:1px solid var(--border);padding-top:24px;margin-bottom:18px}
 .featured-eyebrow{font-size:.72rem}
@@ -2908,7 +2907,6 @@ header{padding-top:20px;padding-bottom:20px}
   .theme-toggle-icon{width:20px;height:20px}
   .hero{padding:56px 20px 34px}
   .hero-label::before,.hero-label::after{width:24px}
-  .trust-line{font-size:.58rem;letter-spacing:.13em;margin-top:24px}
   .featured-projects{margin:2px auto 50px;padding:0 20px}
   .featured-head{padding-top:20px}
   .featured-card{flex-basis:76%}
@@ -2920,20 +2918,20 @@ header{padding-top:20px;padding-bottom:20px}
   button.header-link{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.02em;text-transform:uppercase}
 }
 
-/* --- Header type scale: compact and balanced --- */
-header{padding:14px 36px}
-button.logo{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-button.header-link{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.header-meta{gap:20px;flex-wrap:nowrap}
-.header-contact{font-size:.62rem;padding:7px 14px;white-space:nowrap}
-.theme-toggle{font-size:.6rem;padding:5px 10px;gap:7px}
+/* --- Header type scale: medium, balanced --- */
+header{padding:16px 36px}
+button.logo{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+button.header-link{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.header-meta{gap:22px;flex-wrap:nowrap}
+.header-contact{font-size:.66rem;padding:8px 15px;white-space:nowrap}
+.theme-toggle{font-size:.63rem;padding:6px 11px;gap:7px}
 .theme-toggle-icon{width:20px;height:20px}
 @media (max-width:768px){
-  header{padding:10px 12px;gap:6px}
-  button.logo{font-size:.52rem;letter-spacing:.025em}
-  .header-meta{gap:6px}
-  button.header-link{font-size:.5rem;letter-spacing:.015em}
-  .header-contact{font-size:.5rem;padding:5px 8px}
+  header{padding:12px;gap:7px}
+  button.logo{font-size:.62rem;letter-spacing:.04em}
+  .header-meta{gap:7px}
+  button.header-link{font-size:.58rem;letter-spacing:.03em}
+  .header-contact{font-size:.58rem;padding:6px 9px}
   .theme-toggle{padding:4px}
-  .theme-toggle-icon{width:19px;height:19px}
+  .theme-toggle-icon{width:20px;height:20px}
 }
