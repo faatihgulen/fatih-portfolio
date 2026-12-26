@@ -549,10 +549,10 @@ const galleryConfig = {
   ],
   p07: [
     'story:bshOffice',
+    'story:bshExecutive',
+    'story:bshOpenOffice',
     'images/Architecture/BSH/4fb15cfe-b554-4711-8bba-7dcf136a7cd7_rw_1920.webp',
     'images/Architecture/BSH/792aea8b-993a-4724-bcca-b5434e2c2421_rw_1920.webp',
-    'images/Architecture/BSH/43aa829e-e07a-4002-a06f-d806d88016d1_rw_1920.webp',
-    'images/Architecture/BSH/c58faca5-df89-4f49-a727-1c0666711960_rw_1920.webp',
   ],
  p08: [
   'images/AI/Character_Comfyui/AnimateDiff_00007.mp4',
