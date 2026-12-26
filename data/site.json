@@ -215,8 +215,8 @@
       "tags": ["interior", "residential", "visualization", "rendering", "archviz", "istanbul"],
       "tools": ["3ds Max", "V-Ray", "Photoshop"],
       "thumbnail": "ARCH",
-      "image": "story:ogutPool",
-      "cardImage": "story:ogutPool",
+      "image": "story:ogutFront",
+      "cardImage": "story:ogutFront",
       "year": 2026,
       "order": 5
     },
