@@ -1099,7 +1099,7 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .footer-left { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.05em; }
-  .footer-links { display: flex; gap: 20px; }
+  .footer-links { display: flex; align-items: center; gap: 20px; }
   .footer-links a {
     font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);
     text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s;
@@ -2849,3 +2849,7 @@ button.tour-bot-avatar{border:0;cursor:pointer}
   .legal-page{padding:40px 20px 64px}
   .legal-page h1{font-size:2.2rem}
 }
+
+.footer-lang-toggle{padding:6px 11px}
+@media (max-width:768px){.footer-links{gap:16px;justify-content:center}.footer-lang-toggle{padding:6px 10px}}
+@media (max-width:768px){header{gap:10px;padding:14px 16px}.logo{font-size:.68rem;letter-spacing:.06em;white-space:nowrap}.header-meta{gap:10px}.header-link{font-size:.64rem;letter-spacing:.05em}.header-contact{padding:7px 12px;font-size:.64rem}}
