@@ -4,8 +4,8 @@
    sideways on its own. Images lazy-load only when the catalog opens. */
 (function () {
   var ITEMS = [
-    { img: 'villaStained', index: '01', name: 'Ogut Tarabya', kind: 'Villa Design', year: '2026',
-      line: 'Stained glass kept quiet — muted earth tones, arches glowing from inside, the pool doubling everything.',
+    { img: 'ogutPool', index: '01', name: 'Ogut Tarabya', kind: 'Villa Design', year: '2026',
+      line: 'Stone arches, still blue water, stained glass glowing — a villa courtyard built around its pool.',
       project: 'p06' },
     { img: 'bshOffice', index: '02', name: 'BSH', kind: 'Office Interior', year: '2025',
       line: 'Daylight, plants, focus. Blinds striping the carpet with light, terracotta chairs pulling people together.',
@@ -27,7 +27,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226m';
+      s.src = 'js/interior-story-images.js?v=20261226n';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);

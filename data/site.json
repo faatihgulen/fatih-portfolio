@@ -215,8 +215,8 @@
       "tags": ["interior", "residential", "visualization", "rendering", "archviz", "istanbul"],
       "tools": ["3ds Max", "V-Ray", "Photoshop"],
       "thumbnail": "ARCH",
-      "image": "images/Architecture/Tarabya_Villa/1.png",
-      "cardImage": "images/_card/p06.webp",
+      "image": "story:ogutPool",
+      "cardImage": "story:ogutPool",
       "year": 2026,
       "order": 5
     },
