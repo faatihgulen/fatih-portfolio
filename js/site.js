@@ -479,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226ah';
+    s.src = 'js/interior-story-images.js?v=20261226ai';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -3134,6 +3134,7 @@ function scheduleAiServiceStatusInit() {
 }
 
 function applyCategoryFilter(catId, options = {}) {
+  setFeaturedProjectsVisible(false);
   const normalizedCatId = normalizeCategoryId(catId);
   const el = document.querySelector('.cat-pill[data-cat="' + normalizedCatId + '"]');
   if (el) {
@@ -3171,6 +3172,41 @@ function generateResponse(query, count) {
     `Showing <strong>${count}</strong> relevant project${count>1?'s':''} - sorted by relevance`,
   ];
   return t[Math.floor(Math.random()*t.length)];
+}
+
+/* Featured cards under the search box: the strongest work is visible on
+   the opening view without preselecting a category. They step aside once
+   a category or a query takes over the page. */
+const FEATURED_PROJECTS = [
+  { id: 'p06', name: 'Ogut Tarabya', kind: 'Villa Design' },
+  { id: 'p07', name: 'BSH', kind: 'Office Interior' },
+  { id: 'p13', name: 'Dollvet', kind: 'Villa-Office' },
+  { id: 'p01', name: 'AERONIX', kind: 'EV Dashboard' }
+];
+
+function renderFeaturedProjects() {
+  const grid = document.getElementById('featuredGrid');
+  if (!grid || grid.children.length) return;
+  grid.innerHTML = FEATURED_PROJECTS.map((item) => {
+    const project = getProjectById(item.id);
+    if (!project) return '';
+    const cardImage = getProjectCardImage(project);
+    return '<button type="button" class="featured-card" onclick="openProject(\'' + project.id + '\')" aria-label="View ' + item.name + ' project">' +
+      '<span class="featured-media">' +
+        (cardImage ? '<img src="' + getImmediatePreferredImage(cardImage) + '"' + storyKeyAttr(cardImage) + ' alt="' + item.name + ' — ' + item.kind + '" loading="lazy" decoding="async" fetchpriority="low">' : '') +
+        '<span class="featured-year">' + (project.year || '') + '</span>' +
+      '</span>' +
+      '<span class="featured-body">' +
+        '<span class="featured-name">' + item.name + '</span>' +
+        '<span class="featured-kind">' + item.kind + ' <span aria-hidden="true">→</span></span>' +
+      '</span>' +
+    '</button>';
+  }).join('');
+}
+
+function setFeaturedProjectsVisible(visible) {
+  const section = document.getElementById('featuredProjects');
+  if (section) section.hidden = !visible;
 }
 
 function renderProjectCardMarkup(project, index) {
@@ -3232,6 +3268,7 @@ async function handleQuery() {
   const input = document.getElementById('chatInput');
   const query = input.value.trim();
   if (!query) return;
+  setFeaturedProjectsVisible(false);
   setAnswerLoading(query);
   try {
     const normalized = normalizeQuery(query);
@@ -3395,6 +3432,7 @@ function toggleSubmit() {
 }
 
 function resetView(options = {}) {
+  setFeaturedProjectsVisible(true);
   document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
   document.getElementById('chatInput').value = '';
   applyRandomSearchPlaceholder({ force: true });
@@ -3416,6 +3454,7 @@ function resetView(options = {}) {
 
 normalizeProjectCategories();
 syncCategoryCounts();
+renderFeaturedProjects();
 setupImageLightboxSwipe();
 scheduleAiServiceStatusInit();
 applyRandomSearchPlaceholder({ force: true });
