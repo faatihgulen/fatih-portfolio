@@ -1194,13 +1194,14 @@
     text-transform: uppercase; color: var(--accent); margin-bottom: 14px; text-align: center;
   }
   .modal-timeline-row {
-    display: flex; gap: 14px; padding: 7px 0; font-size: 0.9rem;
+    display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px;
+    padding: 7px 0; font-size: 0.9rem;
     color: var(--text-secondary); line-height: 1.5; font-weight: 300;
   }
   .modal-timeline-row strong { color: var(--text-primary); font-weight: 500; }
   .modal-timeline-years {
     font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
-    min-width: 86px; padding-top: 3px; white-space: nowrap;
+    padding-top: 3px; white-space: nowrap;
   }
   .modal-link-cv { border-color: var(--accent-mid); background: var(--accent-dim); }
 
