@@ -4108,6 +4108,12 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function animate() {
     if (prefersReducedMotion.matches) return;
+    // Story on screen: canvas is hidden behind it; skip the redraw
+    // entirely so scrolling stays smooth.
+    if (document.documentElement.classList.contains('story-snap')) {
+      requestAnimationFrame(animate);
+      return;
+    }
     ctx.clearRect(0, 0, w, h);
     time += 0.016;
     const hero = document.querySelector('.hero');

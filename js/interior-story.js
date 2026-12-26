@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226i';
+      s.src = 'js/interior-story-images.js?v=20261226j';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -33,6 +33,10 @@
   }
 
   var raf = 0, storyEl = null, imgs = [], cards = [], dots = [], stepEls = [], counterEl = null, barEl = null;
+  // Geometry is cached on build/resize: the scroll frame must never
+  // read layout (offsetTop/offsetHeight/getBoundingClientRect after
+  // style writes forces a synchronous reflow every frame).
+  var geo = null, lastActive = -1, layerState = [];
   // Snap state: the tuck-under completes at |d| = 0.58 of a step, so
   // crossing frac 0.58 forward (or 0.42 backward) settles the scroll
   // on the next/previous step; stopping between steps settles on the
@@ -44,15 +48,23 @@
 
   function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
 
-  // Scroll targets: each step's own top, so a step is fully settled
-  // (pos === its index) exactly where scroll-snap aligns it.
-  function targets() {
-    return stepEls.map(function (el) { return el.offsetTop; });
+  function measure() {
+    if (!storyEl) return;
+    var rect = storyEl.getBoundingClientRect();
+    geo = {
+      top: rect.top + window.scrollY,
+      bottom: rect.bottom + window.scrollY,
+      vh: window.innerHeight,
+      mobile: window.matchMedia('(max-width: 768px)').matches,
+      targets: stepEls.map(function (el) { return el.offsetTop; }),
+      cardH: cards.map(function (el) { return el.offsetHeight || 300; })
+    };
   }
 
   function snapTo(i) {
     i = clamp(i, 0, STEPS.length - 1);
-    var top = storyEl.getBoundingClientRect().top + window.scrollY + targets()[i];
+    if (!geo) measure();
+    var top = geo.top + geo.targets[i];
     if (Math.abs(window.scrollY - top) < 4) return;
     snapping = true;
     snapTarget = i;
@@ -64,9 +76,10 @@
   function update() {
     raf = 0;
     if (!storyEl || !storyEl.isConnected) return;
-    var rect = storyEl.getBoundingClientRect();
-    var y = -rect.top;
-    var t = targets();
+    if (!geo) measure();
+    var sy = window.scrollY;
+    var y = sy - geo.top;
+    var t = geo.targets;
     var pos;
     if (y <= t[0]) pos = 0;
     else if (y >= t[t.length - 1]) pos = t.length - 1;
@@ -78,7 +91,7 @@
     }
     // --- snap logic -------------------------------------------------
     if (snapping && Math.abs(pos - snapTarget) < 0.01) snapping = false;
-    var engaged = rect.top <= 4 && rect.bottom >= window.innerHeight - 4;
+    var engaged = sy >= geo.top - 4 && sy + geo.vh <= geo.bottom + 4;
     if (engaged && !snapping && !touching && pos !== lastPos && Math.abs(pos - lastPos) < 0.25) {
       var base = Math.floor(Math.min(lastPos, pos));
       if (pos > lastPos && lastPos < base + 0.58 && pos >= base + 0.58 && base + 1 <= STEPS.length - 1) {
@@ -90,9 +103,9 @@
     if (engaged && pos !== lastPos) {
       clearTimeout(snapTimer);
       snapTimer = setTimeout(function () {
-        if (touching || snapping || !storyEl) return;
-        var r = storyEl.getBoundingClientRect();
-        if (r.top > 4 || r.bottom < window.innerHeight - 4) return;
+        if (touching || snapping || !storyEl || !geo) return;
+        var sy2 = window.scrollY;
+        if (sy2 < geo.top - 4 || sy2 + geo.vh > geo.bottom + 4) return;
         var frac = lastPos - Math.floor(lastPos);
         var nearest = frac > 0.52 ? Math.ceil(lastPos)
           : frac < 0.48 ? Math.floor(lastPos)
@@ -104,9 +117,23 @@
     lastPos = pos;
     var progress = pos / (STEPS.length - 1);
     var active = Math.round(pos);
-    var mobile = window.matchMedia('(max-width: 768px)').matches;
+    var mobile = geo.mobile;
     for (var i = 0; i < STEPS.length; i++) {
       var d = pos - i;
+      // Far layers: hide once and skip all per-frame style writes.
+      if (Math.abs(d) > 1.25) {
+        if (layerState[i] !== 'far') {
+          layerState[i] = 'far';
+          if (imgs[i]) { imgs[i].style.visibility = 'hidden'; imgs[i].style.willChange = 'auto'; }
+          if (cards[i]) { cards[i].style.visibility = 'hidden'; cards[i].style.willChange = 'auto'; }
+        }
+        continue;
+      }
+      if (layerState[i] !== 'near') {
+        layerState[i] = 'near';
+        if (imgs[i]) { imgs[i].style.visibility = 'visible'; imgs[i].style.willChange = 'opacity, transform'; }
+        if (cards[i]) cards[i].style.willChange = 'opacity, transform';
+      }
       var img = imgs[i];
       if (img) {
         // Image holds fully opaque, then crossfades with a soft ease
@@ -130,7 +157,7 @@
         // sliding down out from under the image. e = visible share.
         var cd = Math.abs(d);
         var e = 1 - smooth((cd - 0.10) / 0.48);
-        var h = card.offsetHeight || 300;
+        var h = geo.cardH[i];
         card.style.opacity = smooth(e / 0.4).toFixed(3);
         card.style.visibility = e <= 0.001 ? 'hidden' : 'visible';
         card.style.transform = 'translateY(' + (-(1 - e) * h).toFixed(1) + 'px) scale(' + (1 - (1 - e) * 0.03).toFixed(3) + ')';
@@ -141,9 +168,12 @@
         card.style.zIndex = i === active ? 2 : 1;
         card.style.pointerEvents = i === active && e > 0.6 ? 'auto' : 'none';
       }
-      if (dots[i]) dots[i].classList.toggle('active', i === active);
     }
-    if (counterEl) counterEl.textContent = STEPS[active].chapter + ' · ' + STEPS[active].label + ' / 04';
+    if (active !== lastActive) {
+      lastActive = active;
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('active', j === active);
+      if (counterEl) counterEl.textContent = STEPS[active].chapter + ' · ' + STEPS[active].label + ' / 04';
+    }
     if (barEl) barEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
   }
 
@@ -156,7 +186,7 @@
     section.setAttribute('aria-label', 'Interior design story');
     var images = window.INTERIOR_STORY_IMAGES || {};
     var stageImgs = STEPS.map(function (s, i) {
-      return '<img class="story-img" data-i="' + i + '" src="' + (images[s.img] || '') + '" alt="' + s.kicker + '" decoding="async" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>';
+      return '<img class="story-img" data-i="' + i + '" src="' + (images[s.img] || '') + '" alt="' + s.kicker + '" decoding="async">';
     }).join('');
     var stepsHtml = STEPS.map(function (s, i) {
       return '<div class="story-step" data-i="' + i + '"></div>';
@@ -199,8 +229,16 @@
         document.documentElement.classList.toggle('story-snap', entries[0].isIntersecting);
       }, { threshold: 0.05 }).observe(section);
     }
+    // Decode every step image up front (idle) so no decode lands
+    // mid-scroll; then cache geometry once layout settles.
+    imgs.forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
+    measure();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    var resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { measure(); onScroll(); }, 120);
+    }, { passive: true });
     window.addEventListener('touchstart', function () { touching = true; snapping = false; }, { passive: true });
     window.addEventListener('touchend', function () { touching = false; onScroll(); }, { passive: true });
     update();
