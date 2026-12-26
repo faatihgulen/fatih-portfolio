@@ -4831,3 +4831,130 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     else ctx.clearRect(0, 0, w, h);
   });
 })();
+
+
+/* ============================================================
+   LIGHT SYSTEM: one sun, daypart temperature, sliding lit
+   category window, lantern cursor states and touch pools.
+   ============================================================ */
+(function initLightSystem() {
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setDaypart() {
+    const hour = new Date().getHours();
+    const daypart = hour >= 5 && hour < 11 ? 'morning'
+      : hour >= 11 && hour < 17 ? 'noon'
+      : hour >= 17 && hour < 21 ? 'evening' : 'night';
+    root.dataset.daypart = daypart;
+  }
+  setDaypart();
+  window.setInterval(setDaypart, 15 * 60 * 1000);
+
+  /* One sun: pointer movement shifts every highlight/shadow together. */
+  let sunFrame = 0;
+  let sunX = 72;
+  let sunY = 18;
+  function paintSun() {
+    sunFrame = 0;
+    root.style.setProperty('--light-x', sunX.toFixed(2) + '%');
+    root.style.setProperty('--light-y', sunY.toFixed(2) + '%');
+    root.style.setProperty('--sun-shadow-x', ((72 - sunX) * 0.55 - 6).toFixed(1) + 'px');
+    root.style.setProperty('--sun-shadow-y', (8 + Math.max(0, sunY - 18) * 0.16).toFixed(1) + 'px');
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    sunX = 62 + (event.clientX / Math.max(1, window.innerWidth)) * 20;
+    sunY = 10 + (event.clientY / Math.max(1, window.innerHeight)) * 18;
+    if (!sunFrame) sunFrame = window.requestAnimationFrame(paintSun);
+  }, { passive: true });
+
+  /* Theme changes sweep like sunrise/sunset, without moving content. */
+  const sweep = document.createElement('div');
+  sweep.className = 'theme-sun-sweep';
+  sweep.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sweep);
+  let lastTheme = root.dataset.theme || 'dark';
+  let sweepTimer = 0;
+  new MutationObserver(() => {
+    const nextTheme = root.dataset.theme || 'dark';
+    if (nextTheme === lastTheme) return;
+    lastTheme = nextTheme;
+    sweep.classList.remove('is-sweeping');
+    void sweep.offsetWidth;
+    sweep.classList.add('is-sweeping');
+    window.clearTimeout(sweepTimer);
+    sweepTimer = window.setTimeout(() => sweep.classList.remove('is-sweeping'), reducedMotion.matches ? 500 : 950);
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* A single light layer slides behind the active category window. */
+  const categories = document.getElementById('categories');
+  if (categories) {
+    const light = document.createElement('span');
+    light.className = 'cat-light';
+    light.setAttribute('aria-hidden', 'true');
+    categories.prepend(light);
+    let lightFrame = 0;
+    const paintCategoryLight = () => {
+      lightFrame = 0;
+      const active = categories.querySelector('.cat-pill.active');
+      if (!active) {
+        light.classList.remove('is-visible');
+        return;
+      }
+      light.style.width = active.offsetWidth + 'px';
+      light.style.height = active.offsetHeight + 'px';
+      light.style.transform = 'translate(' + active.offsetLeft + 'px,' + active.offsetTop + 'px)';
+      light.classList.add('is-visible');
+    };
+    const queueCategoryLight = () => {
+      if (!lightFrame) lightFrame = window.requestAnimationFrame(paintCategoryLight);
+    };
+    new MutationObserver(queueCategoryLight).observe(categories, {
+      attributes: true, subtree: true, attributeFilter: ['class']
+    });
+    categories.addEventListener('click', queueCategoryLight);
+    window.addEventListener('resize', queueCategoryLight, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(queueCategoryLight).observe(categories);
+    queueCategoryLight();
+  }
+
+  /* Lantern cursor states: aperture, image light and text line. */
+  const cursor = document.getElementById('neonCursor');
+  if (cursor) {
+    document.addEventListener('mouseover', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const onImage = Boolean(target.closest('img,video,.featured-card,.catalog-card,.project-card,.pm-hero,.pm-gallery-thumb'));
+      const onText = !onImage && Boolean(target.closest('input,textarea,[contenteditable="true"],p,h1,h2,h3,.hero-sub,.closing-sub,.service-item'));
+      cursor.classList.toggle('on-image', onImage);
+      cursor.classList.toggle('on-text', onText);
+    }, { passive: true });
+  }
+
+  /* Touch pool + a short haptic tick where supported. */
+  let lastVibration = 0;
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+    const pool = document.createElement('span');
+    pool.className = 'touch-light-pool';
+    pool.setAttribute('aria-hidden', 'true');
+    pool.style.left = event.clientX + 'px';
+    pool.style.top = event.clientY + 'px';
+    document.body.appendChild(pool);
+    const heldTimer = window.setTimeout(() => pool.classList.add('is-held'), 320);
+    const cleanup = () => {
+      window.clearTimeout(heldTimer);
+      window.setTimeout(() => pool.remove(), reducedMotion.matches ? 600 : 780);
+      window.removeEventListener('pointerup', cleanup);
+      window.removeEventListener('pointercancel', cleanup);
+    };
+    window.addEventListener('pointerup', cleanup, { passive: true });
+    window.addEventListener('pointercancel', cleanup, { passive: true });
+    const now = Date.now();
+    if (event.pointerType === 'touch' && navigator.vibrate && now - lastVibration > 300) {
+      lastVibration = now;
+      navigator.vibrate(8);
+    }
+  }, { passive: true });
+})();
