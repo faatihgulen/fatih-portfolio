@@ -2604,7 +2604,8 @@ html[data-theme="light"] .story-vignette{background:linear-gradient(180deg,rgba(
 .story-scroll-hint span{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(180deg,#e3a24a,transparent);animation:storyHint 1.8s ease-in-out infinite}
 @keyframes storyHint{0%,100%{transform:scaleY(.55);opacity:.5}50%{transform:scaleY(1);opacity:1}}
 .story-steps{position:relative;z-index:4;margin-top:-100svh;margin-top:-100dvh;pointer-events:none}
-html.story-snap{scroll-snap-type:y proximity}
+/* JS snap (interior-story.js) replaces CSS scroll-snap: it settles
+   on the step the moment the text finishes tucking under. */
 .story-step{min-height:88svh;pointer-events:none;scroll-snap-align:start}
 .story-step:last-child{min-height:100svh}
 .story-card{position:absolute;left:clamp(20px,5vw,72px);bottom:9svh;width:min(520px,calc(100vw - 140px));color:#f6ecdc;opacity:0;will-change:opacity,transform;transform-origin:50% 0;background:rgba(22,17,13,.58);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(227,162,74,.28);border-radius:22px;padding:26px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}

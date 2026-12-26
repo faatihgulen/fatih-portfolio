@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226h';
+      s.src = 'js/interior-story-images.js?v=20261226i';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -33,6 +33,12 @@
   }
 
   var raf = 0, storyEl = null, imgs = [], cards = [], dots = [], stepEls = [], counterEl = null, barEl = null;
+  // Snap state: the tuck-under completes at |d| = 0.58 of a step, so
+  // crossing frac 0.58 forward (or 0.42 backward) settles the scroll
+  // on the next/previous step; stopping between steps settles on the
+  // nearest one. No mandatory lock: touch cancels, and the snap only
+  // fires once the text has fully tucked under the image.
+  var lastPos = 0, lastDir = 1, snapping = false, snapTarget = -1, snapTimer = 0, touching = false;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -42,6 +48,17 @@
   // (pos === its index) exactly where scroll-snap aligns it.
   function targets() {
     return stepEls.map(function (el) { return el.offsetTop; });
+  }
+
+  function snapTo(i) {
+    i = clamp(i, 0, STEPS.length - 1);
+    var top = storyEl.getBoundingClientRect().top + window.scrollY + targets()[i];
+    if (Math.abs(window.scrollY - top) < 4) return;
+    snapping = true;
+    snapTarget = i;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+    setTimeout(function () { snapping = false; }, 1100);
   }
 
   function update() {
@@ -59,6 +76,32 @@
         if (y < t[k + 1]) { pos = k + (y - t[k]) / Math.max(1, t[k + 1] - t[k]); break; }
       }
     }
+    // --- snap logic -------------------------------------------------
+    if (snapping && Math.abs(pos - snapTarget) < 0.01) snapping = false;
+    var engaged = rect.top <= 4 && rect.bottom >= window.innerHeight - 4;
+    if (engaged && !snapping && !touching && pos !== lastPos && Math.abs(pos - lastPos) < 0.25) {
+      var base = Math.floor(Math.min(lastPos, pos));
+      if (pos > lastPos && lastPos < base + 0.58 && pos >= base + 0.58 && base + 1 <= STEPS.length - 1) {
+        snapTo(base + 1);
+      } else if (pos < lastPos && lastPos > base + 0.42 && pos <= base + 0.42 && pos > 0) {
+        snapTo(base);
+      }
+    }
+    if (engaged && pos !== lastPos) {
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(function () {
+        if (touching || snapping || !storyEl) return;
+        var r = storyEl.getBoundingClientRect();
+        if (r.top > 4 || r.bottom < window.innerHeight - 4) return;
+        var frac = lastPos - Math.floor(lastPos);
+        var nearest = frac > 0.52 ? Math.ceil(lastPos)
+          : frac < 0.48 ? Math.floor(lastPos)
+          : (lastDir > 0 ? Math.ceil(lastPos) : Math.floor(lastPos));
+        if (Math.abs(lastPos - nearest) > 0.02) snapTo(nearest);
+      }, 380);
+    }
+    if (pos !== lastPos) lastDir = pos > lastPos ? 1 : -1;
+    lastPos = pos;
     var progress = pos / (STEPS.length - 1);
     var active = Math.round(pos);
     var mobile = window.matchMedia('(max-width: 768px)').matches;
@@ -148,9 +191,7 @@
     barEl = section.querySelector('.story-progress-bar');
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
-        var i = Number(dot.dataset.i);
-        var top = section.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + targets()[i], behavior: 'smooth' });
+        snapTo(Number(dot.dataset.i));
       });
     });
     if ('IntersectionObserver' in window) {
@@ -160,6 +201,8 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; snapping = false; }, { passive: true });
+    window.addEventListener('touchend', function () { touching = false; onScroll(); }, { passive: true });
     update();
     // Bring the story into view so the narrative starts immediately.
     requestAnimationFrame(function () {
