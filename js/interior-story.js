@@ -10,22 +10,25 @@
     { img: 'bedroom', chapter: '03', label: 'Bedroom', kicker: 'Istanbloom · Bedroom', title: 'Concrete, city, sunset.',
       text: 'A bedroom above the city, kept quiet on purpose. Raw concrete, one round mirror, and the sunset doing the decorating every evening.',
       project: 'p14', cta: 'View Istanbloom project' },
-    { img: 'villaFront', chapter: '04', label: 'Front', kicker: 'Ogut Tarabya · Villa', title: 'Then the house turns.',
+    { img: 'bshOffice', chapter: '04', label: 'Office', kicker: 'BSH · Office', title: 'Daylight, plants, focus.',
+      text: 'An open office that breathes: blinds striping the carpet with light, plants softening the desks, terracotta chairs pulling people together.',
+      project: 'p07', cta: 'View BSH project' },
+    { img: 'villaFront', chapter: '05', label: 'Front', kicker: 'Ogut Tarabya · Villa', title: 'Then the house turns.',
       text: 'Four facades, one language: travertine, black steel, arches. Keep scrolling and walk around it with me.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaStained', chapter: '04', label: 'Pool', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
+    { img: 'villaStained', chapter: '05', label: 'Pool', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
       text: 'The arches glow from inside at dusk, but the glass stays muted — earth tones, not a fairground. The pool doubles everything.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaSide', chapter: '04', label: 'Side', kicker: 'Ogut Tarabya · Side Facade', title: 'The calm side.',
+    { img: 'villaSide', chapter: '05', label: 'Side', kicker: 'Ogut Tarabya · Side Facade', title: 'The calm side.',
       text: 'Fewer openings, longer shadows. A house needs a quiet face too, where the garden does the talking.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaRear', chapter: '04', label: 'Rear', kicker: 'Ogut Tarabya · Rear Facade', title: 'Stairs to the terrace.',
+    { img: 'villaRear', chapter: '05', label: 'Rear', kicker: 'Ogut Tarabya · Rear Facade', title: 'Stairs to the terrace.',
       text: 'The outside stair is the social spine of the house: kitchen below, terrace above, dinner in between.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaPool', chapter: '04', label: 'Evening', kicker: 'Ogut Tarabya · Evening', title: 'Last light, still water.',
+    { img: 'villaPool', chapter: '05', label: 'Evening', kicker: 'Ogut Tarabya · Evening', title: 'Last light, still water.',
       text: 'This is the moment I design for — when the interior light takes over and the house starts glowing from within. The projects below tell the rest.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaPool', chapter: '04', label: 'Projects', kicker: 'Ogut Tarabya · Villa', title: 'The rest is below.',
+    { img: 'villaPool', chapter: '05', label: 'Projects', kicker: 'Ogut Tarabya · Villa', title: 'The rest is below.',
       text: 'Every facade, room and detail lives in the projects underneath. Keep scrolling, or jump straight into the villa.',
       project: 'p06', cta: 'Browse interior projects', ctaAction: 'storyScrollToGrid' }
   ];
@@ -36,7 +39,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226b';
+      s.src = 'js/interior-story-images.js?v=20261226c';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -82,7 +85,7 @@
       }
       if (dots[i]) dots[i].classList.toggle('active', i === active);
     }
-    if (counterEl) counterEl.textContent = STEPS[active].chapter + ' · ' + STEPS[active].label + ' / 04';
+    if (counterEl) counterEl.textContent = STEPS[active].chapter + ' · ' + STEPS[active].label + ' / 05';
     if (barEl) barEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
   }
 
@@ -110,7 +113,7 @@
     section.innerHTML =
       '<div class="story-stage">' + stageImgs +
       '<div class="story-vignette"></div>' +
-      '<div class="story-head"><span>Interior Design</span><span class="story-counter">01 / 04</span></div>' +
+      '<div class="story-head"><span>Interior Design</span><span class="story-counter">01 / 05</span></div>' +
       '<div class="story-progress"><div class="story-progress-bar"></div></div>' +
       '<div class="story-dots">' + dotsHtml + '</div>' +
       '<div class="story-scroll-hint">Scroll<span></span></div>' +
