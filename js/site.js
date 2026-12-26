@@ -479,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226ai';
+    s.src = 'js/interior-story-images.js?v=20261226aj';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -3179,9 +3179,15 @@ function generateResponse(query, count) {
    a category or a query takes over the page. */
 const FEATURED_PROJECTS = [
   { id: 'p06', name: 'Ogut Tarabya', kind: 'Villa Design' },
+  { id: 'p01', name: 'AERONIX', kind: 'EV Dashboard' },
+  { id: 'p08', name: 'AI Character', kind: 'ComfyUI Pipeline' },
   { id: 'p07', name: 'BSH', kind: 'Office Interior' },
+  { id: 'p15', name: 'AI Thesis', kind: 'Research Project' },
+  { id: 'p17', name: 'Gaze Garden', kind: 'AR Effect' },
+  { id: 'p12', name: 'Huawei VR', kind: 'VR Game Projects' },
   { id: 'p13', name: 'Dollvet', kind: 'Villa-Office' },
-  { id: 'p01', name: 'AERONIX', kind: 'EV Dashboard' }
+  { id: 'p20', name: 'Gym', kind: 'Fitness Center' },
+  { id: 'p14', name: 'Istanbloom', kind: 'Interior Design' }
 ];
 
 function renderFeaturedProjects() {
@@ -3202,6 +3208,76 @@ function renderFeaturedProjects() {
       '</span>' +
     '</button>';
   }).join('');
+}
+
+function initFeaturedStrip() {
+  const track = document.getElementById('featuredGrid');
+  if (!track || track.dataset.stripReady) return;
+  track.dataset.stripReady = '1';
+  const cards = Array.from(track.children);
+  const counter = document.getElementById('featuredCounter');
+  const bar = document.getElementById('featuredProgressBar');
+  const dotsWrap = document.getElementById('featuredDots');
+  const hint = document.getElementById('featuredHint');
+  if (dotsWrap) dotsWrap.innerHTML = cards.map(() => '<span></span>').join('');
+  const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+  const pad = (n) => String(n).padStart(2, '0');
+  function update() {
+    const max = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / max));
+    let idx = 0, best = Infinity;
+    cards.forEach((card, i) => {
+      const d = Math.abs(card.offsetLeft - track.scrollLeft);
+      if (d < best) { best = d; idx = i; }
+    });
+    if (ratio > 0.98) idx = cards.length - 1;
+    if (counter) counter.textContent = pad(idx + 1) + ' / ' + pad(cards.length);
+    if (bar) bar.style.transform = 'scaleX(' + Math.max(0.08, ratio) + ')';
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+    if (hint) hint.classList.toggle('featured-hint-hidden', track.scrollLeft > 24);
+  }
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
+  const step = () => {
+    const card = cards[0];
+    return card ? card.offsetWidth + 14 : track.clientWidth * 0.8;
+  };
+  const prev = document.getElementById('featuredPrev');
+  const next = document.getElementById('featuredNext');
+  if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }
+  });
+  /* Desktop mouse drag; native touch scrolling stays untouched.
+     A real drag suppresses the click so the modal does not open. */
+  let dragging = false, startX = 0, startScroll = 0, moved = 0;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; moved = 0; startX = e.clientX; startScroll = track.scrollLeft;
+    track.classList.add('featured-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if (moved > 4) track.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove('featured-dragging');
+    if (moved > 6) {
+      const suppress = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+      track.addEventListener('click', suppress, { capture: true, once: true });
+      setTimeout(() => track.removeEventListener('click', suppress, { capture: true }), 350);
+    }
+  });
+  update();
 }
 
 function setFeaturedProjectsVisible(visible) {
@@ -3431,6 +3507,45 @@ function toggleSubmit() {
   btn.classList.toggle('active', document.getElementById('chatInput').value.trim().length > 0);
 }
 
+/* Page-level horizontal swipe cycles categories:
+   Interior Design -> AI -> VR/AR. Swipes starting inside a catalog,
+   the featured strip, a modal/lightbox or a form control are ignored,
+   so inner horizontal scrolling and vertical page scroll stay intact. */
+function initPageSwipeCategories() {
+  if (window.__pageSwipeReady) return;
+  window.__pageSwipeReady = true;
+  const order = ['architecture', 'ai', 'vr-ar'];
+  let startX = 0, startY = 0, startT = 0, tracking = false;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    const t = e.target;
+    if (t.closest('.catalog-track, .featured-grid, .modal, .lightbox, #projectModal, input, textarea, select, .suggested, .categories, .cat-pill')) {
+      tracking = false; return;
+    }
+    if (document.getElementById('projectModal')?.classList.contains('open')) { tracking = false; return; }
+    const touch = e.touches[0];
+    startX = touch.clientX; startY = touch.clientY; startT = Date.now(); tracking = true;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Date.now() - startT > 650) return;
+    if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    const active = document.querySelector('.cat-pill.active');
+    const current = active ? order.indexOf(active.dataset.cat) : -1;
+    const dir = dx < 0 ? 1 : -1;
+    const nextIdx = current === -1
+      ? (dir > 0 ? 0 : order.length - 1)
+      : (current + dir + order.length) % order.length;
+    applyCategoryFilter(order[nextIdx]);
+    const catalog = document.querySelector('.interior-catalog');
+    if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, { passive: true });
+}
+
 function resetView(options = {}) {
   setFeaturedProjectsVisible(true);
   document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
@@ -3455,6 +3570,8 @@ function resetView(options = {}) {
 normalizeProjectCategories();
 syncCategoryCounts();
 renderFeaturedProjects();
+initFeaturedStrip();
+initPageSwipeCategories();
 setupImageLightboxSwipe();
 scheduleAiServiceStatusInit();
 applyRandomSearchPlaceholder({ force: true });

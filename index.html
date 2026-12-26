@@ -105,7 +105,7 @@
     document.documentElement.dataset.theme = getGermanyTheme(new Date());
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226ai" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226aj" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -323,9 +323,16 @@
   <section class="featured-projects" id="featuredProjects" aria-label="Featured projects">
     <div class="featured-head">
       <span class="featured-eyebrow">Selected work</span>
-      <span class="featured-note">Start here, or ask above</span>
+      <span class="featured-note featured-hint" id="featuredHint">Swipe to explore <span aria-hidden="true">→</span></span>
+      <span class="featured-controls">
+        <span class="featured-counter" id="featuredCounter" aria-live="polite">01 / 10</span>
+        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects">←</button>
+        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects">→</button>
+      </span>
     </div>
-    <div class="featured-grid" id="featuredGrid"></div>
+    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways"></div>
+    <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
+    <div class="featured-dots" id="featuredDots" aria-hidden="true"></div>
   </section>
 
   <section class="ai-answer-container" id="aiAnswerContainer" aria-live="polite" hidden>
@@ -377,8 +384,8 @@
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226ai" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226ai" defer></script>
-<script src="js/interior-story.js?v=20261226ai" defer></script>
+<script src="js/site.js?v=20261226aj" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226aj" defer></script>
+<script src="js/interior-story.js?v=20261226aj" defer></script>
 </body>
 </html>
