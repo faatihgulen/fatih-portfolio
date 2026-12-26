@@ -129,10 +129,45 @@ function closeAbout() {
   document.getElementById('aboutModal').classList.remove('open');
   document.body.style.overflow = '';
 }
+
+// --- SERVICES PANEL ---
+let servicesReturnFocus = null;
+function isServicesOpen() {
+  return document.getElementById('servicesPanel')?.classList.contains('open');
+}
+function openServices() {
+  const panel = document.getElementById('servicesPanel');
+  const backdrop = document.getElementById('servicesBackdrop');
+  const tab = document.getElementById('servicesTab');
+  if (!panel || panel.classList.contains('open')) return;
+  servicesReturnFocus = document.activeElement;
+  panel.classList.add('open');
+  backdrop?.classList.add('open');
+  document.body.classList.add('services-open');
+  panel.setAttribute('aria-hidden', 'false');
+  tab?.setAttribute('aria-expanded', 'true');
+  document.getElementById('servicesClose')?.focus({ preventScroll: true });
+}
+function closeServices() {
+  const panel = document.getElementById('servicesPanel');
+  const backdrop = document.getElementById('servicesBackdrop');
+  const tab = document.getElementById('servicesTab');
+  if (!panel || !panel.classList.contains('open')) return;
+  panel.classList.remove('open');
+  backdrop?.classList.remove('open');
+  document.body.classList.remove('services-open');
+  panel.setAttribute('aria-hidden', 'true');
+  tab?.setAttribute('aria-expanded', 'false');
+  if (servicesReturnFocus && typeof servicesReturnFocus.focus === 'function') {
+    servicesReturnFocus.focus({ preventScroll: true });
+  }
+  servicesReturnFocus = null;
+}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const lb = document.getElementById('imageLightbox');
     if (lb && lb.classList.contains('open')) { closeImageLightbox(); return; }
+    if (isServicesOpen()) { closeServices(); return; }
     closeAbout();
     closeProject();
     return;
@@ -479,7 +514,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226aj';
+    s.src = 'js/interior-story-images.js?v=20261226ak';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -3507,22 +3542,29 @@ function toggleSubmit() {
   btn.classList.toggle('active', document.getElementById('chatInput').value.trim().length > 0);
 }
 
-/* Page-level horizontal swipe cycles categories:
-   Interior Design -> AI -> VR/AR. Swipes starting inside a catalog,
-   the featured strip, a modal/lightbox or a form control are ignored,
-   so inner horizontal scrolling and vertical page scroll stay intact. */
+/* Page-level horizontal swipe:
+   - right-to-left (a clear pull from the right) opens the Services panel;
+     this takes priority and never cycles categories.
+   - left-to-right cycles categories (Interior Design -> AI -> VR/AR),
+     or closes the Services panel while it is open.
+   Swipes starting inside a catalog, the featured strip, a modal/lightbox,
+   the services panel content links or a form control are ignored for
+   opening, so inner horizontal scrolling and vertical page scroll stay
+   intact. */
 function initPageSwipeCategories() {
   if (window.__pageSwipeReady) return;
   window.__pageSwipeReady = true;
   const order = ['architecture', 'ai', 'vr-ar'];
-  let startX = 0, startY = 0, startT = 0, tracking = false;
+  let startX = 0, startY = 0, startT = 0, tracking = false, fromTab = false;
   document.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) { tracking = false; return; }
     const t = e.target;
-    if (t.closest('.catalog-track, .featured-grid, .modal, .lightbox, #projectModal, input, textarea, select, .suggested, .categories, .cat-pill')) {
+    fromTab = Boolean(t.closest('#servicesTab'));
+    if (!fromTab && t.closest('.catalog-track, .featured-grid, .modal, .modal-overlay, .lightbox, .image-lightbox, #projectModal, .tour-dialog, .tour-bot, input, textarea, select, .suggested, .categories, .cat-pill')) {
       tracking = false; return;
     }
-    if (document.getElementById('projectModal')?.classList.contains('open')) { tracking = false; return; }
+    if (!isServicesOpen() && document.getElementById('projectModal')?.classList.contains('open')) { tracking = false; return; }
+    if (!isServicesOpen() && document.getElementById('aboutModal')?.classList.contains('open')) { tracking = false; return; }
     const touch = e.touches[0];
     startX = touch.clientX; startY = touch.clientY; startT = Date.now(); tracking = true;
   }, { passive: true });
@@ -3532,20 +3574,22 @@ function initPageSwipeCategories() {
     const touch = e.changedTouches[0];
     const dx = touch.clientX - startX;
     const dy = touch.clientY - startY;
-    if (Date.now() - startT > 650) return;
-    if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    if (Date.now() - startT > 800) return;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (isServicesOpen()) {
+      if (dx > 0) closeServices();
+      return;
+    }
+    if (dx < 0) { openServices(); return; }
+    if (fromTab) return;
     const active = document.querySelector('.cat-pill.active');
     const current = active ? order.indexOf(active.dataset.cat) : -1;
-    const dir = dx < 0 ? 1 : -1;
-    const nextIdx = current === -1
-      ? (dir > 0 ? 0 : order.length - 1)
-      : (current + dir + order.length) % order.length;
+    const nextIdx = current === -1 ? order.length - 1 : (current - 1 + order.length) % order.length;
     applyCategoryFilter(order[nextIdx]);
     const catalog = document.querySelector('.interior-catalog');
     if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, { passive: true });
 }
-
 function resetView(options = {}) {
   setFeaturedProjectsVisible(true);
   document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));

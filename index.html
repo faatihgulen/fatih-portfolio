@@ -105,7 +105,7 @@
     document.documentElement.dataset.theme = getGermanyTheme(new Date());
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226aj" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226ak" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -237,6 +237,63 @@
   </div>
   <div class="tour-dialog-footer" id="tourFooter"></div>
 </div>
+
+
+<!-- =========== SERVICES PANEL =========== -->
+<button class="services-tab" id="servicesTab" type="button" onclick="openServices()" aria-haspopup="dialog" aria-controls="servicesPanel" aria-expanded="false">
+  <span>Services</span><span class="services-tab-arrow" aria-hidden="true">&lsaquo;</span>
+</button>
+<div class="services-backdrop" id="servicesBackdrop" onclick="closeServices()" aria-hidden="true"></div>
+<aside class="services-panel" id="servicesPanel" role="dialog" aria-modal="true" aria-labelledby="servicesTitle" aria-hidden="true">
+  <div class="services-panel-head">
+    <div>
+      <div class="services-eyebrow">What I do</div>
+      <h2 id="servicesTitle">Services</h2>
+    </div>
+    <button class="services-close" id="servicesClose" type="button" onclick="closeServices()" aria-label="Close services panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="services-list">
+    <section class="service-item">
+      <span class="service-num">01</span>
+      <div>
+        <h3>Interior Design</h3>
+        <p>Residential and commercial interiors, from the first concept and layout to the drawings needed to build them.</p>
+      </div>
+    </section>
+    <section class="service-item">
+      <span class="service-num">02</span>
+      <div>
+        <h3>3D Visualisation</h3>
+        <p>Photorealistic renders, 360&deg; views and VR walkthroughs, so the space can be seen and tested before it is built.</p>
+      </div>
+    </section>
+    <section class="service-item">
+      <span class="service-num">03</span>
+      <div>
+        <h3>AI-Supported Design</h3>
+        <p>Fast concept variants and material or colour options, explored early while the design direction is still open.</p>
+      </div>
+    </section>
+    <section class="service-item">
+      <span class="service-num">04</span>
+      <div>
+        <h3>Quantity Takeoff &amp; Cost Estimation</h3>
+        <p>Quantities taken from technical drawings and turned into clear quotes and cost estimates.</p>
+      </div>
+    </section>
+  </div>
+  <div class="services-contact">
+    <p>Have a space in mind?</p>
+    <div class="services-contact-actions">
+      <a class="hero-contact-main" href="mailto:faatihgulen@gmail.com">faatihgulen@gmail.com</a>
+      <a class="hero-contact-link" href="https://www.linkedin.com/in/faatihgulen/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</aside>
 
 <!-- =========== MAIN APP =========== -->
 <div class="app">
@@ -384,8 +441,8 @@
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226aj" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226aj" defer></script>
-<script src="js/interior-story.js?v=20261226aj" defer></script>
+<script src="js/site.js?v=20261226ak" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226ak" defer></script>
+<script src="js/interior-story.js?v=20261226ak" defer></script>
 </body>
 </html>
