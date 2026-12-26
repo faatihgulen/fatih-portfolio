@@ -82,30 +82,22 @@
 </script>
 <script>
   (function() {
-    const themeTimeZone = 'Europe/Berlin';
-    const lightStartHour = 7;
-    const darkStartHour = 19;
-    function getGermanyHour(now) {
-      try {
-        const parts = new Intl.DateTimeFormat('en-GB', {
-          timeZone: themeTimeZone,
-          hour: '2-digit',
-          hour12: false
-        }).formatToParts(now || new Date());
-        const hourPart = parts.find((part) => part.type === 'hour');
-        return hourPart ? Number(hourPart.value) : 12;
-      } catch (err) {
-        return 12;
-      }
+    var stored = null;
+    try { stored = window.localStorage.getItem('fatih-theme'); } catch (e) {}
+    var theme = (stored === 'light' || stored === 'dark')
+      ? stored
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme = theme;
+    var lang = null;
+    try { lang = window.localStorage.getItem('fatih-lang'); } catch (e) {}
+    if (lang !== 'de' && lang !== 'en') {
+      lang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
     }
-    function getGermanyTheme(now) {
-      const hour = getGermanyHour(now);
-      return hour >= lightStartHour && hour < darkStartHour ? 'light' : 'dark';
-    }
-    document.documentElement.dataset.theme = getGermanyTheme(new Date());
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226am" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226an" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -120,8 +112,8 @@
 
 <!-- =========== ABOUT MODAL =========== -->
 <div class="modal-overlay" id="aboutModal" onclick="if(event.target===this)closeAbout()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeAbout()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutName">
+    <button class="modal-close" id="aboutClose" type="button" onclick="closeAbout()" aria-label="Close about dialog" data-i18n-aria="closeAbout">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -130,11 +122,11 @@
       <div class="modal-avatar">
         <img src="images/Fatih_Gulen/BE850BFB-C48D-4FF7-91A2-4BFC9C0CB79C.jpeg" alt="Fatih Gulen" loading="lazy" decoding="async" fetchpriority="low">
       </div>
-      <div class="modal-name">Fatih Gulen</div>
-      <div class="modal-title">Interior Designer</div>
+      <div class="modal-name" id="aboutName">Fatih Gulen</div>
+      <div class="modal-title" data-i18n="role">Interior Designer</div>
     </div>
     <div class="modal-body">
-      <div class="modal-bio">
+      <div class="modal-bio" data-i18n-html="aboutBio">
         Interior designer with nearly 5 years of experience, from Net Mimarlık and DHK
         to experience and environment design at Huawei R&amp;D, freelance interior work,
         and now NSI. I design residential and commercial interiors and use AI tools and
@@ -143,14 +135,14 @@
         Based in <strong>Frankfurt am Main, Germany</strong> &middot; German B2 &middot; English C1 &middot; EU Blue Card
       </div>
       <div class="modal-timeline">
-        <div class="modal-timeline-title">Experience &amp; Education</div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">04/2026&ndash;</span><span><strong>Interior Designer</strong> &mdash; NSI GmbH, Aschaffenburg</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">10/2023&ndash;05/2026</span><span><strong>Interior &amp; Spatial Design Consultant</strong> &mdash; Freelance</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">10/2022&ndash;10/2023</span><span><strong>Experience &amp; Environment Designer, R&amp;D</strong> &mdash; Huawei</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">02/2022&ndash;10/2022</span><span><strong>Interior Designer</strong> &mdash; DHK</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">06/2021&ndash;02/2022</span><span><strong>Interior Designer</strong> &mdash; Net Mimarlık</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">2023&ndash;2024</span><span><strong>M.A. New Media Design</strong> &mdash; University of Europe, Berlin</span></div>
-        <div class="modal-timeline-row"><span class="modal-timeline-years">2017&ndash;2022</span><span><strong>B.A. Interior Design</strong> &mdash; Mimar Sinan Fine Arts University, Istanbul</span></div>
+        <div class="modal-timeline-title" data-i18n="experienceEducation">Experience &amp; Education</div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">04/2026&ndash;</span><span data-i18n-html="timelineNsi"><strong>Interior Designer</strong> &mdash; NSI GmbH, Aschaffenburg</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">10/2023&ndash;05/2026</span><span data-i18n-html="timelineFreelance"><strong>Interior &amp; Spatial Design Consultant</strong> &mdash; Freelance</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">10/2022&ndash;10/2023</span><span data-i18n-html="timelineHuawei"><strong>Experience &amp; Environment Designer, R&amp;D</strong> &mdash; Huawei</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">02/2022&ndash;10/2022</span><span data-i18n-html="timelineDhk"><strong>Interior Designer</strong> &mdash; DHK</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">06/2021&ndash;02/2022</span><span data-i18n-html="timelineNet"><strong>Interior Designer</strong> &mdash; Net Mimarlık</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">2023&ndash;2024</span><span data-i18n-html="timelineMa"><strong>M.A. New Media Design</strong> &mdash; University of Europe, Berlin</span></div>
+        <div class="modal-timeline-row"><span class="modal-timeline-years">2017&ndash;2022</span><span data-i18n-html="timelineBa"><strong>B.A. Interior Design</strong> &mdash; Mimar Sinan Fine Arts University, Istanbul</span></div>
       </div>
       <div class="modal-links">
         <a href="https://www.linkedin.com/in/faatihgulen/" target="_blank" class="modal-link">
@@ -168,7 +160,7 @@
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div class="modal-link-info">
-            <span class="modal-link-label">Email</span>
+            <span class="modal-link-label" data-i18n="email">Email</span>
             <span class="modal-link-value">faatihgulen@gmail.com</span>
           </div>
           <div class="modal-link-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
@@ -178,7 +170,7 @@
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
           <div class="modal-link-info">
-            <span class="modal-link-label">Phone</span>
+            <span class="modal-link-label" data-i18n="phone">Phone</span>
             <span class="modal-link-value">+49 176 37160838</span>
           </div>
           <div class="modal-link-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
@@ -190,7 +182,7 @@
 
 <!-- =========== PROJECT DETAIL MODAL =========== -->
 <div class="project-overlay" id="projectModal" onclick="if(event.target===this)closeProject()">
-  <div class="project-modal" id="projectModalContent"></div>
+  <div class="project-modal" id="projectModalContent" role="dialog" aria-modal="true" aria-label="Project details" data-i18n-aria="projectDetails"></div>
 </div>
 
 <!-- =========== 3D NEON CURSOR =========== -->
@@ -203,12 +195,12 @@
 <div class="tour-overlay" id="tourOverlay"></div>
 <div class="tour-focus" id="tourFocus"></div>
 
-<div class="image-lightbox" id="imageLightbox" onclick="if(event.target===this)closeImageLightbox()">
-  <button class="image-lightbox-nav prev" id="imageLightboxPrev" onclick="navImageLightbox(-1)" aria-label="Previous image">&#8249;</button>
-  <button class="image-lightbox-nav next" id="imageLightboxNext" onclick="navImageLightbox(1)" aria-label="Next image">&#8250;</button>
-  <button class="image-lightbox-close" onclick="closeImageLightbox()" aria-label="Close image viewer">&times;</button>
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="imageViewer" onclick="if(event.target===this)closeImageLightbox()">
+  <button class="image-lightbox-nav prev" id="imageLightboxPrev" onclick="navImageLightbox(-1)" aria-label="Previous image" data-i18n-aria="previousImage">&#8249;</button>
+  <button class="image-lightbox-nav next" id="imageLightboxNext" onclick="navImageLightbox(1)" aria-label="Next image" data-i18n-aria="nextImage">&#8250;</button>
+  <button class="image-lightbox-close" onclick="closeImageLightbox()" aria-label="Close image viewer" data-i18n-aria="closeImageViewer">&times;</button>
   <div class="image-lightbox-counter" id="imageLightboxCounter"></div>
-  <div class="image-lightbox-hint">Double-tap or pinch to zoom &middot; swipe for next</div>
+  <div class="image-lightbox-hint" data-i18n-html="lightboxHint">Double-tap or pinch to zoom &middot; swipe for next</div>
   <img id="imageLightboxImg" src="" alt="Expanded preview" draggable="false">
   <video id="imageLightboxVideo" controls playsinline style="display:none;"></video>
 </div>
@@ -219,13 +211,13 @@
 </div>
 
 <!-- =========== TOUR DIALOG =========== -->
-<div class="tour-dialog" id="tourDialog">
+<div class="tour-dialog" id="tourDialog" role="dialog" aria-modal="false" aria-labelledby="tourDialogTitle">
   <div class="tour-dialog-header">
     <div class="tour-dialog-bot">
       <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7v1H3v-1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2H5zm4 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
     </div>
-    <div class="tour-dialog-title">Quick Tour</div>
-    <button class="tour-dialog-close" onclick="closeTour()">
+    <div class="tour-dialog-title" id="tourDialogTitle" data-i18n="quickTour">Quick Tour</div>
+    <button class="tour-dialog-close" type="button" onclick="closeTour()" aria-label="Close tour" data-i18n-aria="closeTour">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -241,16 +233,16 @@
 
 <!-- =========== SERVICES PANEL =========== -->
 <button class="services-tab" id="servicesTab" type="button" onclick="openServices()" aria-haspopup="dialog" aria-controls="servicesPanel" aria-expanded="false">
-  <span>Services</span><span class="services-tab-arrow" aria-hidden="true">&lsaquo;</span>
+  <span data-i18n="services">Services</span><span class="services-tab-arrow" aria-hidden="true">&lsaquo;</span>
 </button>
 <div class="services-backdrop" id="servicesBackdrop" onclick="closeServices()" aria-hidden="true"></div>
 <aside class="services-panel" id="servicesPanel" role="dialog" aria-modal="true" aria-labelledby="servicesTitle" aria-hidden="true">
   <div class="services-panel-head">
     <div>
-      <div class="services-eyebrow">What I do</div>
-      <h2 id="servicesTitle">Services</h2>
+      <div class="services-eyebrow" data-i18n="whatIDo">What I do</div>
+      <h2 id="servicesTitle" data-i18n="services">Services</h2>
     </div>
-    <button class="services-close" id="servicesClose" type="button" onclick="closeServices()" aria-label="Close services panel">
+    <button class="services-close" id="servicesClose" type="button" onclick="closeServices()" aria-label="Close services panel" data-i18n-aria="closeServices">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -260,48 +252,48 @@
     <section class="service-item">
       <span class="service-num">01</span>
       <div>
-        <h3>Interior Design</h3>
-        <p>Residential and commercial interiors, from the first concept and layout to the drawings needed to build them.</p>
+        <h3 data-i18n="service1Title">Interior Design</h3>
+        <p data-i18n="service1Text">Residential and commercial interiors, from the first concept and layout to the drawings needed to build them.</p>
       </div>
     </section>
     <section class="service-item">
       <span class="service-num">02</span>
       <div>
-        <h3>Space Planning on DWG Plans</h3>
-        <p>Measured furniture layouts drawn on the actual DWG plan, with circulation kept clear and every piece checked for overlaps.</p>
+        <h3 data-i18n="service2Title">Space Planning on DWG Plans</h3>
+        <p data-i18n="service2Text">Measured furniture layouts drawn on the actual DWG plan, with circulation kept clear and every piece checked for overlaps.</p>
       </div>
     </section>
     <section class="service-item">
       <span class="service-num">03</span>
       <div>
-        <h3>3D Visualisation &amp; 360&deg; Tours</h3>
-        <p>Photorealistic renders and 360&deg; Kuula tours, so the space can be seen from every angle before it is built.</p>
+        <h3 data-i18n="service3Title">3D Visualisation &amp; 360&deg; Tours</h3>
+        <p data-i18n="service3Text">Photorealistic renders and 360&deg; Kuula tours, so the space can be seen from every angle before it is built.</p>
       </div>
     </section>
     <section class="service-item">
       <span class="service-num">04</span>
       <div>
-        <h3>Unreal Engine Realtime &amp; VR Walkthroughs</h3>
-        <p>Realtime Unreal Engine scenes and VR walkthroughs, as built for Dollvet, where colours, objects and lighting can be tested live.</p>
+        <h3 data-i18n="service4Title">Unreal Engine Realtime &amp; VR Walkthroughs</h3>
+        <p data-i18n="service4Text">Realtime Unreal Engine scenes and VR walkthroughs, as built for Dollvet, where colours, objects and lighting can be tested live.</p>
       </div>
     </section>
     <section class="service-item">
       <span class="service-num">05</span>
       <div>
-        <h3>AI-Supported Design &amp; ComfyUI</h3>
-        <p>Fast concept variants explored early, plus ComfyUI pipelines for consistent concept and character generation.</p>
+        <h3 data-i18n="service5Title">AI-Supported Design &amp; ComfyUI</h3>
+        <p data-i18n="service5Text">Fast concept variants explored early, plus ComfyUI pipelines for consistent concept and character generation.</p>
       </div>
     </section>
     <section class="service-item">
       <span class="service-num">06</span>
       <div>
-        <h3>AI Workflow Automation, Quantity Takeoff &amp; Cost Estimation</h3>
-        <p>AI workflows that extract order data from technical drawings, as built at NSI, and turn quantities into clear quotes and cost estimates.</p>
+        <h3 data-i18n="service6Title">AI Workflow Automation, Quantity Takeoff &amp; Cost Estimation</h3>
+        <p data-i18n="service6Text">AI workflows that extract order data from technical drawings, as built at NSI, and turn quantities into clear quotes and cost estimates.</p>
       </div>
     </section>
   </div>
   <div class="services-contact">
-    <p>Have a space in mind?</p>
+    <p data-i18n="servicesContact">Have a space in mind?</p>
     <div class="services-contact-actions">
       <a class="hero-contact-main" href="mailto:faatihgulen@gmail.com">faatihgulen@gmail.com</a>
       <a class="hero-contact-link" href="https://www.linkedin.com/in/faatihgulen/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -312,11 +304,11 @@
 <!-- =========== MAIN APP =========== -->
 <div class="app">
   <header>
-    <div class="logo" onclick="resetView()"><span>*</span> Fatih Gulen</div>
+    <button class="logo" type="button" onclick="resetView()" aria-label="Fatih Gulen, back to start" data-i18n-aria="logoHome"><span aria-hidden="true">*</span> Fatih Gulen</button>
     <div class="header-meta">
-      <span class="header-link" id="aiStatusLink" onclick="resetView()"><span class="status-dot pending" id="aiStatusDot"></span><span id="aiStatusText">Checking...</span></span>
-      <span class="header-link" id="aboutTrigger" onclick="openAbout()">About</span>
-      <a class="header-contact" href="mailto:faatihgulen@gmail.com">Contact</a>
+      <button class="header-link" id="aboutTrigger" type="button" onclick="openAbout()" aria-haspopup="dialog" data-i18n="about">About</button>
+      <a class="header-contact" href="mailto:faatihgulen@gmail.com" data-i18n="contact">Contact</a>
+      <button class="lang-toggle" id="langToggle" type="button" onclick="toggleLanguage()" aria-label="Auf Deutsch wechseln">DE</button>
       <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch to light mode" title="Switch to light mode" data-theme="dark">
         <span class="theme-toggle-icon" aria-hidden="true">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24">
@@ -340,7 +332,7 @@
   </header>
 
   <section class="hero">
-    <div class="hero-label">Interior Designer</div>
+    <div class="hero-label" data-i18n="role">Interior Designer</div>
     <div class="hero-motion" data-motion="default" aria-hidden="true">
 
     <div class="hm-scene" data-scene="default"></div>
@@ -350,37 +342,38 @@
     <div class="hm-scene" data-scene="architecture"></div>
     </div>
     <div class="hero-copy" id="heroCopy">
-      <h1><span class="hero-line hero-line-primary">Ask me anything.</span><span class="hero-line">I'll show you <em>the work.</em></span></h1>
-      <p class="hero-sub">Interior environments designed to be experienced, not just seen.</p>
+      <h1><span class="hero-line hero-line-primary" data-i18n="heroLine1">Ask me anything.</span><span class="hero-line" data-i18n-html="heroLine2">I'll show you <em>the work.</em></span></h1>
+      <p class="hero-sub" data-i18n="heroSub">Interior environments designed to be experienced, not just seen.</p>
     </div>
   </section>
 
   <!-- =========== TOUR BOT (below hero) =========== -->
   <div class="tour-bot" id="tourBot">
-    <div class="tour-bot-avatar" onclick="startTour()">
+    <button class="tour-bot-avatar" type="button" onclick="startTour()" aria-label="Start quick tour" data-i18n-aria="startTour">
       <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7v1H3v-1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2H5zm4 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
-    </div>
+    </button>
   </div>
 
   <div class="categories" id="categories">
-    <button class="cat-pill" data-cat="vr-ar" onclick="filterCategory(this)">VR / AR <span class="pill-count">0</span></button>
-    <button class="cat-pill" data-cat="ai" onclick="filterCategory(this)">AI <span class="pill-count">0</span></button>
-    <button class="cat-pill" data-cat="architecture" onclick="filterCategory(this)">Interior Design <span class="pill-count">0</span></button>
+    <button class="cat-pill" data-cat="vr-ar" onclick="filterCategory(this)"><span data-i18n="catVr">VR / AR</span> <span class="pill-count">0</span></button>
+    <button class="cat-pill" data-cat="ai" onclick="filterCategory(this)"><span data-i18n="catAi">AI</span> <span class="pill-count">0</span></button>
+    <button class="cat-pill" data-cat="architecture" onclick="filterCategory(this)"><span data-i18n="catInterior">Interior Design</span> <span class="pill-count">0</span></button>
   </div>
 
   <div class="chat-input-wrap">
     <div class="chat-input-container">
       <input class="chat-input" id="chatInput" type="text"
-             placeholder='Try: "Show me villa interior projects"'
+             placeholder='Try: "Show me villa interior projects"' aria-label="Ask about Fatih and his work" data-i18n-aria="chatLabel"
              autocomplete="off"
              onkeydown="if(event.key==='Enter')handleQuery()"
              oninput="toggleSubmit()">
-      <button class="chat-submit" id="submitBtn" onclick="handleQuery()">
+      <button class="chat-submit" id="submitBtn" type="button" onclick="handleQuery()" aria-label="Send question" data-i18n-aria="sendQuestion">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </button>
     </div>
+    <div class="ai-status-quiet" id="aiStatusLink" role="status" aria-live="polite"><span class="status-dot pending" id="aiStatusDot" aria-hidden="true"></span><span id="aiStatusText">Checking AI...</span></div>
   </div>
 
   <div class="suggested" id="suggestedPrompts">
@@ -391,59 +384,59 @@
     <button class="suggest-chip" onclick="usePrompt(this)">Contact details</button>
   </div>
 
-  <section class="featured-projects" id="featuredProjects" aria-label="Featured projects">
+  <section class="featured-projects" id="featuredProjects" aria-label="Featured projects" data-i18n-aria="featuredProjects">
     <div class="featured-head">
-      <span class="featured-eyebrow">Selected work</span>
-      <span class="featured-note featured-hint" id="featuredHint">Swipe to explore <span aria-hidden="true">→</span></span>
+      <span class="featured-eyebrow" data-i18n="selectedWork">Selected work</span>
+      <span class="featured-note featured-hint" id="featuredHint" data-i18n-html="swipeExplore">Swipe to explore <span aria-hidden="true">→</span></span>
       <span class="featured-controls">
         <span class="featured-counter" id="featuredCounter" aria-live="polite">01 / 10</span>
-        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects">←</button>
-        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects">→</button>
+        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects" data-i18n-aria="previousProjects">←</button>
+        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects" data-i18n-aria="nextProjects">→</button>
       </span>
     </div>
-    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways"></div>
+    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways" data-i18n-aria="selectedProjectsScroll"></div>
     <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
     <div class="featured-dots" id="featuredDots" aria-hidden="true"></div>
   </section>
 
   <section class="ai-answer-container" id="aiAnswerContainer" aria-live="polite" hidden>
-    <div class="ai-answer-label">AI Answer</div>
+    <div class="ai-answer-label" data-i18n="aiAnswer">AI Answer</div>
     <p class="ai-asked" id="aiAsked"></p>
     <div class="ai-answer-main" id="aiAnswerMain">
       <aside class="ai-profile-panel" id="aiProfilePanel" hidden>
         <div class="ai-profile-image-shell">
-          <img src="images/Fatih_Gulen/BE850BFB-C48D-4FF7-91A2-4BFC9C0CB79C.jpeg" alt="Fatih G&#252;len" loading="lazy" decoding="async" fetchpriority="low">
+          <img src="images/Fatih_Gulen/BE850BFB-C48D-4FF7-91A2-4BFC9C0CB79C.jpeg" alt="Fatih Gulen" loading="lazy" decoding="async" fetchpriority="low">
         </div>
         <div class="ai-profile-meta">
-          <div class="ai-profile-name">Fatih G&#252;len</div>
-          <div class="ai-profile-role">Interior Designer</div>
-          <div class="ai-profile-location">Frankfurt am Main, Germany</div>
+          <div class="ai-profile-name">Fatih Gulen</div>
+          <div class="ai-profile-role" data-i18n="role">Interior Designer</div>
+          <div class="ai-profile-location" data-i18n="location">Frankfurt am Main, Germany</div>
           <div class="ai-profile-links">
-            <a href="mailto:faatihgulen@gmail.com">Email</a>
-            <a href="tel:+4917637160838">Call</a>
+            <a href="mailto:faatihgulen@gmail.com" data-i18n="email">Email</a>
+            <a href="tel:+4917637160838" data-i18n="call">Call</a>
             <a href="https://www.linkedin.com/in/faatihgulen/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
       </aside>
       <div class="ai-answer-copy">
-        <h2 class="ai-answer-title" id="aiAnswerHeading" tabindex="-1">Answer</h2>
+        <h2 class="ai-answer-title" id="aiAnswerHeading" tabindex="-1" data-i18n="answer">Answer</h2>
         <p class="ai-answer-text" id="aiAnswerText"></p>
         <div class="ai-related-project" id="aiRelatedProject" hidden></div>
       </div>
     </div>
     <div class="ai-followups">
-      <div class="ai-followups-label">Suggested questions</div>
+      <div class="ai-followups-label" data-i18n="suggestedQuestions">Suggested questions</div>
       <div class="ai-followup-chips" id="aiFollowupChips"></div>
     </div>
   </section>
 
   <div class="response-area" id="responseArea">
-    <div class="initial-state" id="initialState">
+    <div class="initial-state" id="initialState" data-i18n-html="initialState">
       Select a category or type a query to explore projects. Press <span class="keystroke">Enter</span> to search.
     </div>
   </div>
 
-  <section class="bottom-contact" aria-label="Contact">
+  <section class="bottom-contact" aria-label="Contact" data-i18n-aria="contact">
     <div class="hero-contact">
       <a class="hero-contact-main" href="mailto:faatihgulen@gmail.com">faatihgulen@gmail.com</a>
       <a class="hero-contact-link" href="https://www.linkedin.com/in/faatihgulen/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -452,11 +445,15 @@
 
   <footer>
     <div class="footer-left">&copy; 2026 Fatih Gulen</div>
+    <nav class="footer-links" aria-label="Legal" data-i18n-aria="legal">
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226am" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226am" defer></script>
-<script src="js/interior-story.js?v=20261226am" defer></script>
+<script src="js/site.js?v=20261226an" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226an" defer></script>
+<script src="js/interior-story.js?v=20261226an" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
     "about": {
       "avatarImage": "images/Fatih_Gulen/BE850BFB-C48D-4FF7-91A2-4BFC9C0CB79C.jpeg",
       "avatarFallback": "FG",
-      "name": "Fatih Gülen",
+      "name": "Fatih Gulen",
       "title": "Interior Designer",
       "bio": "Interior designer with nearly 5 years of experience, from Net Mimarlık and DHK to experience and environment design at Huawei R&D, freelance interior work, and now NSI. I design residential and commercial interiors and use AI tools and VR/AR visualization in my process, to test ideas early and show clients the space. Based in Frankfurt am Main, Germany · German B2 · English C1 · EU Blue Card",
       "links": [
@@ -299,7 +299,7 @@
       "description": "Villa-office for Dollvet in Levent, Istanbul, designed in 3ds Max in 2022 and rebuilt in Unreal Engine for a VR walkthrough. The client could walk the building before construction and test changes to colours, objects and lighting in real time.",
       "categories": ["architecture", "vr-ar"],
       "visibleCategories": ["architecture", "vr-ar"],
-      "tags": ["concept", "sculpture", "3d", "digital", "modeling", "zbrush", "art"],
+      "tags": ["interior", "villa-office", "unreal", "vr", "walkthrough", "archviz"],
       "tools": ["V-Ray", "VR", "3DsMax", "Unreal Engine"],
       "thumbnail": "ARCH",
       "image": "images/Architecture/Dollvet/12d667ec-bc78-4b14-8324-ac10d6783e76_rw_1920.webp",

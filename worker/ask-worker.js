@@ -457,8 +457,8 @@ function buildFallbackAnswer(query) {
     q === "fatih"
   ) {
     return pickOne([
-      "Fatih Gülen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
-      "Fatih Gülen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI and VR/AR to develop and present them."
+      "Fatih Gulen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
+      "Fatih Gulen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI and VR/AR to develop and present them."
     ]);
   }
 
@@ -554,7 +554,7 @@ function buildFallbackAnswer(query) {
   }
 
   if (q === "hi" || q === "hello" || q === "hey") {
-    return "Hi. Fatih Gülen is an interior designer in Frankfurt am Main. His work is grouped into Interior Design, AI, and VR/AR.";
+    return "Hi. Fatih Gulen is an interior designer in Frankfurt am Main. His work is grouped into Interior Design, AI, and VR/AR.";
   }
 
   let best = null;
@@ -679,7 +679,7 @@ export default {
       }
     }
   const promptText = [
-    "You are the assistant on fatihgulen.com, the website of Fatih Gülen, an interior designer in Frankfurt am Main.",
+    "You are the assistant on fatihgulen.com, the website of Fatih Gulen, an interior designer in Frankfurt am Main.",
     "Default to English.",
     "Only answer in another language if the user explicitly asks for that language.",
     "",

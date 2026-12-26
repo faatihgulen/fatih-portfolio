@@ -1,58 +1,218 @@
-const THEME_TIMEZONE = 'Europe/Berlin';
-const THEME_LIGHT_START_HOUR = 7;
-const THEME_DARK_START_HOUR = 19;
+/* --- LANGUAGE (DE/EN) --- */
+const SITE_I18N = {
+  en: {
+    role: 'Interior Designer', about: 'About', contact: 'Contact', email: 'Email', phone: 'Phone', call: 'Call',
+    closeAbout: 'Close about dialog', projectDetails: 'Project details', imageViewer: 'Image viewer',
+    previousImage: 'Previous image', nextImage: 'Next image', closeImageViewer: 'Close image viewer',
+    lightboxHint: 'Double-tap or pinch to zoom &middot; swipe for next', quickTour: 'Quick Tour', closeTour: 'Close tour',
+    startTour: 'Start quick tour', services: 'Services', whatIDo: 'What I do', closeServices: 'Close services panel',
+    logoHome: 'Fatih Gulen, back to start', catVr: 'VR / AR', catAi: 'AI', catInterior: 'Interior Design',
+    chatLabel: 'Ask about Fatih and his work', sendQuestion: 'Send question',
+    selectedWork: 'Selected work', swipeExplore: 'Swipe to explore <span aria-hidden="true">→</span>',
+    previousProjects: 'Previous projects', nextProjects: 'Next projects',
+    selectedProjectsScroll: 'Selected projects, scroll sideways', featuredProjects: 'Featured projects',
+    aiAnswer: 'AI Answer', answer: 'Answer', suggestedQuestions: 'Suggested questions',
+    location: 'Frankfurt am Main, Germany', legal: 'Legal',
+    heroLine1: 'Ask me anything.', heroLine2: "I'll show you <em>the work.</em>",
+    heroSub: 'Interior environments designed to be experienced, not just seen.',
+    aboutBio: 'Interior designer with nearly 5 years of experience, from Net Mimarlık and DHK to experience and environment design at Huawei R&amp;D, freelance interior work, and now NSI. I design residential and commercial interiors and use AI tools and VR/AR visualization in my process, to test ideas early and show clients the space.<br><br>Based in <strong>Frankfurt am Main, Germany</strong> &middot; German B2 &middot; English C1 &middot; EU Blue Card',
+    experienceEducation: 'Experience & Education',
+    timelineNsi: '<strong>Interior Designer</strong> &mdash; NSI GmbH, Aschaffenburg',
+    timelineFreelance: '<strong>Interior &amp; Spatial Design Consultant</strong> &mdash; Freelance',
+    timelineHuawei: '<strong>Experience &amp; Environment Designer, R&amp;D</strong> &mdash; Huawei',
+    timelineDhk: '<strong>Interior Designer</strong> &mdash; DHK',
+    timelineNet: '<strong>Interior Designer</strong> &mdash; Net Mimarlık',
+    timelineMa: '<strong>M.A. New Media Design</strong> &mdash; University of Europe, Berlin',
+    timelineBa: '<strong>B.A. Interior Design</strong> &mdash; Mimar Sinan Fine Arts University, Istanbul',
+    service1Title: 'Interior Design',
+    service1Text: 'Residential and commercial interiors, from the first concept and layout to the drawings needed to build them.',
+    service2Title: 'Space Planning on DWG Plans',
+    service2Text: 'Measured furniture layouts drawn on the actual DWG plan, with circulation kept clear and every piece checked for overlaps.',
+    service3Title: '3D Visualisation & 360° Tours',
+    service3Text: 'Photorealistic renders and 360° Kuula tours, so the space can be seen from every angle before it is built.',
+    service4Title: 'Unreal Engine Realtime & VR Walkthroughs',
+    service4Text: 'Realtime Unreal Engine scenes and VR walkthroughs, as built for Dollvet, where colours, objects and lighting can be tested live.',
+    service5Title: 'AI-Supported Design & ComfyUI',
+    service5Text: 'Fast concept variants explored early, plus ComfyUI pipelines for consistent concept and character generation.',
+    service6Title: 'AI Workflow Automation, Quantity Takeoff & Cost Estimation',
+    service6Text: 'AI workflows that extract order data from technical drawings, as built at NSI, and turn quantities into clear quotes and cost estimates.',
+    servicesContact: 'Have a space in mind?',
+    initialState: 'Select a category or type a query to explore projects. Press <span class="keystroke">Enter</span> to search.',
+    aiChecking: 'Checking AI...', aiOnline: 'AI ready', aiOffline: 'AI currently unavailable',
+    aiOnlineTitle: 'The live AI assistant is available.', aiOfflineTitle: 'The live AI assistant is currently unavailable; local answers still work.',
+    aiCheckingTitle: 'Checking live AI availability.',
+    youAsked: 'You asked:', thinking: 'Thinking...',
+    relatedProject: 'Related project', relatedQuestion: 'Would you like to see this related project?', openProject: 'Open project',
+    viewProject: 'View project', viewFullscreen: 'View fullscreen', closeProject: 'Close project',
+    previousVisual: 'Previous visual', nextVisual: 'Next visual', projectWalkthrough: 'Project Walkthrough',
+    viewImageFullscreen: 'View image {n} fullscreen', summarize: 'Summarize it', summarizeTitle: 'Summarize with AI',
+    projectSummary: 'Project Summary', expand: 'Expand', collapse: 'Collapse', close: 'Close',
+    analyzingProject: 'Analyzing project...', summaryUnavailable: 'Project brief is not available yet.',
+    summaryUnavailableNow: 'Project brief is not available right now.',
+    projectsGallery: 'Projects Gallery', tools: 'Tools', tour360: '360 Tour', cover: 'Cover',
+    noMatchesTitle: 'No matches found', noMatchesText: 'Try a different query or browse by category above.',
+    relatedWorks: 'Related Works', light: 'Light', dark: 'Dark',
+    switchToLight: 'Switch to light mode', switchToDark: 'Switch to dark mode',
+    langToggleLabel: 'Auf Deutsch wechseln'
+  },
+  de: {
+    role: 'Innenarchitekt', about: 'Über mich', contact: 'Kontakt', email: 'E-Mail', phone: 'Telefon', call: 'Anrufen',
+    closeAbout: 'Über-mich-Dialog schließen', projectDetails: 'Projektdetails', imageViewer: 'Bildansicht',
+    previousImage: 'Vorheriges Bild', nextImage: 'Nächstes Bild', closeImageViewer: 'Bildansicht schließen',
+    lightboxHint: 'Doppelt tippen oder zoomen &middot; wischen für das nächste Bild', quickTour: 'Kurztour', closeTour: 'Tour schließen',
+    startTour: 'Kurztour starten', services: 'Leistungen', whatIDo: 'Was ich mache', closeServices: 'Leistungspanel schließen',
+    logoHome: 'Fatih Gulen, zurück zum Start', catVr: 'VR / AR', catAi: 'KI', catInterior: 'Innenarchitektur',
+    chatLabel: 'Fragen Sie nach Fatih und seinen Arbeiten', sendQuestion: 'Frage senden',
+    selectedWork: 'Ausgewählte Arbeiten', swipeExplore: 'Wischen zum Entdecken <span aria-hidden="true">→</span>',
+    previousProjects: 'Vorherige Projekte', nextProjects: 'Nächste Projekte',
+    selectedProjectsScroll: 'Ausgewählte Projekte, seitlich scrollen', featuredProjects: 'Ausgewählte Projekte',
+    aiAnswer: 'KI-Antwort', answer: 'Antwort', suggestedQuestions: 'Vorgeschlagene Fragen',
+    location: 'Frankfurt am Main, Deutschland', legal: 'Rechtliches',
+    heroLine1: 'Fragen Sie mich alles.', heroLine2: 'Ich zeige Ihnen <em>die Arbeiten.</em>',
+    heroSub: 'Innenräume, die erlebt werden wollen, nicht nur gesehen.',
+    aboutBio: 'Innenarchitekt mit fast 5 Jahren Erfahrung, von Net Mimarlık und DHK über Experience- und Environment-Design bei Huawei R&amp;D und freiberufliche Innenarchitektur bis heute bei NSI. Ich gestalte Wohn- und Gewerbeinnenräume und nutze KI-Tools und VR/AR-Visualisierung, um Ideen früh zu testen und Kunden den Raum zu zeigen.<br><br>Ansässig in <strong>Frankfurt am Main, Deutschland</strong> &middot; Deutsch B2 &middot; Englisch C1 &middot; Blaue Karte EU',
+    experienceEducation: 'Erfahrung & Ausbildung',
+    timelineNsi: '<strong>Innenarchitekt</strong> &mdash; NSI GmbH, Aschaffenburg',
+    timelineFreelance: '<strong>Berater für Innenarchitektur &amp; Raumgestaltung</strong> &mdash; freiberuflich',
+    timelineHuawei: '<strong>Experience &amp; Environment Designer, R&amp;D</strong> &mdash; Huawei',
+    timelineDhk: '<strong>Innenarchitekt</strong> &mdash; DHK',
+    timelineNet: '<strong>Innenarchitekt</strong> &mdash; Net Mimarlık',
+    timelineMa: '<strong>M.A. New Media Design</strong> &mdash; University of Europe, Berlin',
+    timelineBa: '<strong>B.A. Innenarchitektur</strong> &mdash; Mimar Sinan Fine Arts University, Istanbul',
+    service1Title: 'Innenarchitektur',
+    service1Text: 'Wohn- und Gewerbeinnenräume, vom ersten Konzept und Grundriss bis zu den Plänen für die Umsetzung.',
+    service2Title: 'Raumplanung auf DWG-Plänen',
+    service2Text: 'Maßgenaue Möblierung direkt auf dem DWG-Plan, mit freien Laufwegen und geprüften Abständen ohne Überschneidungen.',
+    service3Title: '3D-Visualisierung & 360°-Touren',
+    service3Text: 'Fotorealistische Renderings und 360°-Kuula-Touren, damit der Raum aus jedem Winkel sichtbar wird, bevor er gebaut ist.',
+    service4Title: 'Unreal Engine Realtime & VR-Begehungen',
+    service4Text: 'Realtime-Szenen in der Unreal Engine und VR-Begehungen wie bei Dollvet, wo Farben, Objekte und Licht live getestet werden können.',
+    service5Title: 'KI-gestütztes Design & ComfyUI',
+    service5Text: 'Schnelle Konzeptvarianten in der Frühphase und ComfyUI-Pipelines für konsistente Konzept- und Charaktergenerierung.',
+    service6Title: 'KI-Workflow-Automatisierung, Mengenermittlung & Kostenschätzung',
+    service6Text: 'KI-Workflows, die Bestelldaten aus technischen Zeichnungen auslesen, wie bei NSI aufgebaut, und Mengen in klare Angebote und Kostenschätzungen überführen.',
+    servicesContact: 'Haben Sie einen Raum im Kopf?',
+    initialState: 'Wählen Sie eine Kategorie oder geben Sie eine Frage ein. Drücken Sie <span class="keystroke">Enter</span> zum Suchen.',
+    aiChecking: 'KI wird geprüft...', aiOnline: 'KI bereit', aiOffline: 'KI derzeit nicht verfügbar',
+    aiOnlineTitle: 'Der Live-KI-Assistent ist verfügbar.', aiOfflineTitle: 'Der Live-KI-Assistent ist derzeit nicht verfügbar; lokale Antworten funktionieren weiterhin.',
+    aiCheckingTitle: 'Verfügbarkeit der Live-KI wird geprüft.',
+    youAsked: 'Sie fragten:', thinking: 'Denkt nach...',
+    relatedProject: 'Verwandtes Projekt', relatedQuestion: 'Möchten Sie dieses verwandte Projekt sehen?', openProject: 'Projekt öffnen',
+    viewProject: 'Projekt ansehen', viewFullscreen: 'Vollbild ansehen', closeProject: 'Projekt schließen',
+    previousVisual: 'Vorherige Ansicht', nextVisual: 'Nächste Ansicht', projectWalkthrough: 'Projektbegehung',
+    viewImageFullscreen: 'Bild {n} im Vollbild ansehen', summarize: 'Zusammenfassen', summarizeTitle: 'Mit KI zusammenfassen',
+    projectSummary: 'Projektzusammenfassung', expand: 'Erweitern', collapse: 'Einklappen', close: 'Schließen',
+    analyzingProject: 'Projekt wird analysiert...', summaryUnavailable: 'Die Projektbeschreibung ist noch nicht verfügbar.',
+    summaryUnavailableNow: 'Die Projektbeschreibung ist derzeit nicht verfügbar.',
+    projectsGallery: 'Projektgalerie', tools: 'Tools', tour360: '360°-Tour', cover: 'Titelbild',
+    noMatchesTitle: 'Keine Treffer gefunden', noMatchesText: 'Versuchen Sie eine andere Frage oder stöbern Sie oben in den Kategorien.',
+    relatedWorks: 'Verwandte Arbeiten', light: 'Hell', dark: 'Dunkel',
+    switchToLight: 'Zum hellen Modus wechseln', switchToDark: 'Zum dunklen Modus wechseln',
+    langToggleLabel: 'Switch to English'
+  }
+};
+
+const PROJECT_I18N_DE = {
+  p01: { title: 'AERONIX - EV-Dashboard-UI', kind: 'EV-Dashboard', description: 'Konzept für ein Elektroauto-Dashboard, 2026 mit Figma, Vizcom AI, ComfyUI und Procreate entworfen. Die Serie zeigt Fahrmodi, Ladebildschirme und das Display im Innenraum.' },
+  p06: { title: 'Ogut Tarabya - Villendesign', kind: 'Villendesign', description: 'Steinvilla in Tarabya, Istanbul, 2026 mit 3ds Max, V-Ray und Photoshop entworfen und visualisiert. Die Präsentation zeigt die Travertinfassaden, Bogenbalkone, Poolterrasse und den Garten mit Blick auf den Bosporus.' },
+  p07: { title: 'BSH - Büro-Innenarchitektur', kind: 'Büroinnenraum', description: 'Büroinnenraum für BSH, 2025 in Blender entworfen und visualisiert. Die Serie umfasst den Sitzbereich, das Chefbüro, die offene Arbeitsfläche und die Bäder, mit Tageslicht, Pflanzen und Terrakotta-Akzenten in jedem Raum.' },
+  p08: { title: 'AI Character - ComfyUI-Pipeline', kind: 'ComfyUI-Pipeline', description: 'Pipeline zur Charaktergenerierung, 2026 in ComfyUI aufgebaut, mit Flux, LoRA-Training, Wan AI und RunPod. Der Workflow hält einen Charakter über generierte Bilder und kurze Animationen hinweg konsistent.' },
+  p12: { title: 'Huawei VR - VR-Spielprojekte', kind: 'VR-Spielprojekte', description: 'VR-Spielprototypen, 2023 bei Huawei R&D mit Unity, C# und Blender gebaut. Ich arbeitete entlang der gesamten Pipeline, von Konzept und 3D-Umgebungen bis zur Engine-Integration, einschließlich Modellierung, Licht und Rendering.' },
+  p13: { title: 'Dollvet - Villa-Büro-Design', kind: 'Villa-Büro', description: 'Villa-Büro für Dollvet in Levent, Istanbul, 2022 in 3ds Max entworfen und in der Unreal Engine als VR-Begehung nachgebaut. Der Kunde konnte das Gebäude vor dem Bau begehen und Änderungen an Farben, Objekten und Licht in Echtzeit testen.' },
+  p14: { title: 'Istanbloom - Innenarchitektur', kind: 'Wohninnenraum', description: 'Wohninnenraum für Istanbloom, 2021 mit 3ds Max, V-Ray und Photoshop entworfen und visualisiert. Die Präsentation umfasst Schlafzimmer, Wohnräume und Bäder.' },
+  p15: { title: 'AI Thesis - Forschungsprojekt', kind: 'Forschungsprojekt', description: 'Master-Forschungsprojekt von 2024, gebaut in Unity mit der OpenAI API und Hunyuan3D. Spieler beschreiben Änderungen in Text-Prompts, und das Spiel generiert und verändert Teile seiner Welt daraus.' },
+  p17: { title: 'Gaze Garden - AR-TikTok-Projekt', kind: 'AR-Effekt', description: 'Augmented-Reality-Effekt, 2024 in TikTok Effect House mit Image Tracking gebaut. Der Effekt ist auf TikTok live und öffnet sich über den QR-Code in der Galerie.' },
+  p20: { title: 'Gym - Fitnesscenter-Design', kind: 'Fitnesscenter', description: 'Innenraum eines Fitnesscenters, 2022 mit 3ds Max, V-Ray und Photoshop entworfen und visualisiert. Die Arbeit umfasst Geräteanordnung, Wegeführung durch die Trainingsfläche und die Präsentationsrenderings.' }
+};
+
+const PROMPT_I18N_DE = {
+  'Show interior design projects': 'Innenarchitektur-Projekte zeigen',
+  'What AI tools does he use?': 'Welche KI-Tools nutzt er?',
+  'VR/AR experience?': 'VR/AR-Erfahrung?',
+  'Who is Fatih?': 'Wer ist Fatih?',
+  'Contact details': 'Kontaktdaten',
+  'Show AI-assisted character creation projects': 'KI-gestützte Charakterprojekte zeigen',
+  'Show the AI thesis research project': 'Das KI-Thesis-Forschungsprojekt zeigen',
+  'How does he use AI in interior design?': 'Wie nutzt er KI in der Innenarchitektur?',
+  'Show ComfyUI workflows': 'ComfyUI-Workflows zeigen',
+  'What was done at Huawei R&D?': 'Was wurde bei Huawei R&D gemacht?',
+  'Show the Dollvet Unreal Engine walkthrough': 'Die Dollvet-Begehung in der Unreal Engine zeigen',
+  'Show the Gaze Garden AR project': 'Das Gaze-Garden-AR-Projekt zeigen',
+  'Which tools did he use for VR?': 'Welche Tools nutzte er für VR?',
+  'Show villa interior design projects': 'Villa-Innenarchitektur zeigen',
+  'Show office interior design': 'Büro-Innenarchitektur zeigen',
+  'Tell me about his interior design background': 'Erzähl mir von seinem Hintergrund in der Innenarchitektur',
+  'Which tools does he use for interior design?': 'Welche Tools nutzt er für Innenarchitektur?',
+  'Show commercial interiors like the gym project': 'Gewerbeinnenräume wie das Gym-Projekt zeigen',
+  'Where did he study?': 'Wo hat er studiert?',
+  'Show AI projects': 'KI-Projekte zeigen',
+  'Show VR/AR projects': 'VR/AR-Projekte zeigen',
+  'How many years of experience?': 'Wie viele Jahre Erfahrung?',
+  'What tools does he use?': 'Welche Tools nutzt er?',
+  'Show VR projects': 'VR-Projekte zeigen',
+  'Where is he based?': 'Wo ist er ansässig?',
+  'Show these projects': 'Diese Projekte zeigen',
+  'Show related categories': 'Verwandte Kategorien zeigen'
+};
+
+function getSiteLanguage() {
+  return document.documentElement.dataset.lang === 'de' ? 'de' : 'en';
+}
+function isGerman() { return getSiteLanguage() === 'de'; }
+function t(key) {
+  const lang = getSiteLanguage();
+  return (SITE_I18N[lang] && SITE_I18N[lang][key]) || SITE_I18N.en[key] || key;
+}
+function localizedProjectTitle(project) {
+  if (isGerman() && project && PROJECT_I18N_DE[project.id]) return PROJECT_I18N_DE[project.id].title;
+  return project ? project.title : '';
+}
+function localizedProjectDescription(project) {
+  if (isGerman() && project && PROJECT_I18N_DE[project.id]) return PROJECT_I18N_DE[project.id].description;
+  return project ? project.description : '';
+}
+function localizedPrompt(prompt) {
+  return isGerman() ? (PROMPT_I18N_DE[prompt] || prompt) : prompt;
+}
+function canonicalPrompt(prompt) {
+  const raw = String(prompt || '').trim();
+  const entry = Object.entries(PROMPT_I18N_DE).find(([, de]) => de === raw);
+  return entry ? entry[0] : raw;
+}
+window.getSiteLanguage = getSiteLanguage;
+window.siteT = t;
+
+
+/* Theme follows the system preference; a manual toggle is stored and wins. */
 let themeManualOverride = null;
-let themeSyncTimer = 0;
+try {
+  const storedTheme = window.localStorage.getItem('fatih-theme');
+  if (storedTheme === 'light' || storedTheme === 'dark') themeManualOverride = storedTheme;
+} catch (e) {}
+const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
 function getActiveTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
-
-function getGermanyTimeParts(now = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: THEME_TIMEZONE,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).formatToParts(now);
-    const readPart = (type, fallback) => {
-      const part = parts.find((entry) => entry.type === type);
-      return part ? Number(part.value) : fallback;
-    };
-    return {
-      hour: readPart('hour', 12),
-      minute: readPart('minute', 0),
-      second: readPart('second', 0),
-    };
-  } catch (err) {
-    return { hour: 12, minute: 0, second: 0 };
-  }
+function getSystemTheme() {
+  return systemThemeQuery && systemThemeQuery.matches ? 'light' : 'dark';
 }
-
-function getGermanyTheme(now = new Date()) {
-  const { hour } = getGermanyTimeParts(now);
-  return hour >= THEME_LIGHT_START_HOUR && hour < THEME_DARK_START_HOUR ? 'light' : 'dark';
-}
-
 function setThemeMeta(theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   meta.setAttribute('content', theme === 'light' ? '#f6f1e8' : '#1c1713');
 }
-
 function syncThemeToggle(theme) {
   const toggle = document.getElementById('themeToggle');
   const label = document.getElementById('themeToggleLabel');
   if (!toggle || !label) return;
   const nextTheme = theme === 'light' ? 'dark' : 'light';
   toggle.dataset.theme = theme;
-  toggle.setAttribute('aria-label', 'Switch to ' + nextTheme + ' mode');
-  toggle.setAttribute('title', 'Switch to ' + nextTheme + ' mode');
-  label.textContent = theme === 'light' ? 'Light' : 'Dark';
+  const actionLabel = nextTheme === 'light' ? t('switchToLight') : t('switchToDark');
+  toggle.setAttribute('aria-label', actionLabel);
+  toggle.setAttribute('title', actionLabel);
+  label.textContent = theme === 'light' ? t('light') : t('dark');
 }
-
 function applyTheme(theme) {
   const nextTheme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = nextTheme;
@@ -60,48 +220,93 @@ function applyTheme(theme) {
   setThemeMeta(nextTheme);
   document.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: nextTheme } }));
 }
-
-function syncThemeWithGermanyTime(force = false) {
-  const germanyTheme = getGermanyTheme();
-  if (force) {
-    themeManualOverride = null;
-  }
-  if (themeManualOverride) {
-    if (themeManualOverride === germanyTheme) {
-      themeManualOverride = null;
-    } else {
-      syncThemeToggle(getActiveTheme());
-      setThemeMeta(getActiveTheme());
-      return;
-    }
-  }
-  if (force || getActiveTheme() !== germanyTheme) {
-    applyTheme(germanyTheme);
-    return;
-  }
-  syncThemeToggle(germanyTheme);
-  setThemeMeta(germanyTheme);
-}
-
-function scheduleThemeSync() {
-  if (themeSyncTimer) {
-    clearTimeout(themeSyncTimer);
-  }
-  const { second } = getGermanyTimeParts();
-  const delay = Math.max(1000, ((60 - second) * 1000) + 120);
-  themeSyncTimer = window.setTimeout(() => {
-    syncThemeWithGermanyTime();
-    scheduleThemeSync();
-  }, delay);
-}
-
 function toggleTheme() {
   themeManualOverride = getActiveTheme() === 'light' ? 'dark' : 'light';
+  try { window.localStorage.setItem('fatih-theme', themeManualOverride); } catch (e) {}
   applyTheme(themeManualOverride);
 }
+applyTheme(themeManualOverride || getSystemTheme());
+if (systemThemeQuery) {
+  const onSystemThemeChange = () => {
+    if (!themeManualOverride) applyTheme(getSystemTheme());
+  };
+  if (typeof systemThemeQuery.addEventListener === 'function') {
+    systemThemeQuery.addEventListener('change', onSystemThemeChange);
+  } else if (typeof systemThemeQuery.addListener === 'function') {
+    systemThemeQuery.addListener(onSystemThemeChange);
+  }
+}
 
-syncThemeWithGermanyTime(true);
-scheduleThemeSync();
+/* --- LANGUAGE SWITCH --- */
+function applyLanguage(lang, options = {}) {
+  const nextLang = lang === 'de' ? 'de' : 'en';
+  document.documentElement.lang = nextLang;
+  document.documentElement.dataset.lang = nextLang;
+  window.currentLang = nextLang;
+  if (!options.skipStore) {
+    try { window.localStorage.setItem('fatih-lang', nextLang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  const langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    langToggle.textContent = nextLang === 'de' ? 'EN' : 'DE';
+    langToggle.setAttribute('aria-label', t('langToggleLabel'));
+    langToggle.setAttribute('title', t('langToggleLabel'));
+  }
+  syncThemeToggle(getActiveTheme());
+  if (typeof catLabels !== 'undefined') {
+    catLabels.architecture = t('catInterior');
+    catLabels.ai = t('catAi');
+    catLabels['vr-ar'] = t('catVr');
+  }
+  if (typeof UI_TEXT !== 'undefined') {
+    UI_TEXT.projectsGallery = t('projectsGallery');
+    UI_TEXT.toolsLabel = t('tools');
+    UI_TEXT.tourLabel = t('tour360');
+    UI_TEXT.expandLabel = t('expand');
+    UI_TEXT.coverLabel = t('cover');
+  }
+  if (typeof syncAiStatusText === 'function') syncAiStatusText();
+  if (options.skipRerender) return;
+  if (typeof renderSuggestedPrompts === 'function') {
+    renderSuggestedPrompts(typeof getActiveCategoryId === 'function' ? getActiveCategoryId() : '');
+  }
+  if (typeof applyRandomSearchPlaceholder === 'function') {
+    const input = document.getElementById('chatInput');
+    if (input && !input.value.trim()) applyRandomSearchPlaceholder({ force: true });
+  }
+  if (typeof renderFeaturedProjects === 'function') renderFeaturedProjects(true);
+  const activeCat = typeof getActiveCategoryId === 'function' ? getActiveCategoryId() : '';
+  if (activeCat && typeof applyCategoryFilter === 'function') {
+    window.__suppressCatalogScrollOnce = true;
+    applyCategoryFilter(activeCat, { keepInput: true, skipUrl: true });
+  } else if (typeof currentFilteredProjects !== 'undefined' && currentFilteredProjects.length &&
+             document.querySelector('#responseArea .project-grid') &&
+             typeof renderProjects === 'function') {
+    renderProjects(currentFilteredProjects, null);
+  }
+  if (typeof currentProject !== 'undefined' && currentProject &&
+      document.getElementById('projectModal')?.classList.contains('open') &&
+      typeof renderProjectModal === 'function') {
+    renderProjectModal(currentProject);
+  }
+  if (typeof applySeoMeta === 'function' && typeof buildHomeSeoMeta === 'function' &&
+      typeof buildCategorySeoMeta === 'function') {
+    applySeoMeta(activeCat ? buildCategorySeoMeta(activeCat) : buildHomeSeoMeta());
+  }
+}
+function toggleLanguage() {
+  applyLanguage(isGerman() ? 'en' : 'de');
+}
+
 
 // --- HERO MOTION (vector scenes replacing alpha-channel category videos) ---
 const heroMotionCategories = ['ai', 'vr-ar', 'architecture'];
@@ -121,13 +326,22 @@ function setHeroMotion(categoryId) {
 
 
 // --- ABOUT MODAL ---
+let aboutReturnFocus = null;
 function openAbout() {
+  aboutReturnFocus = document.activeElement;
   document.getElementById('aboutModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('aboutClose')?.focus({ preventScroll: true });
 }
 function closeAbout() {
-  document.getElementById('aboutModal').classList.remove('open');
+  const modal = document.getElementById('aboutModal');
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
   document.body.style.overflow = '';
+  if (aboutReturnFocus && typeof aboutReturnFocus.focus === 'function') {
+    aboutReturnFocus.focus({ preventScroll: true });
+  }
+  aboutReturnFocus = null;
 }
 
 // --- SERVICES PANEL ---
@@ -192,6 +406,7 @@ let projectStoryTrackScrollFrame = 0;
 let projectStoryTrackIgnoreScroll = false;
 let projectStoryTrackReleaseTimer = 0;
 let projectEmbedObserver = null;
+let projectReturnFocus = null;
 const preferredImageCache = new Map();
 const preferredImagePending = new Map();
 let imageLightboxSources = [];
@@ -621,7 +836,6 @@ const galleryConfig = {
     'images/UI/AERONIX/fe022a73-4746-4b02-a481-e89392b3561b_rw_1920.png',
     'images/UI/AERONIX/ezgif-545218b14e7a7379.gif',
     'images/UI/AERONIX/Image 1.webp',
-    'images/UI/AERONIX/2.webp',
     'images/UI/AERONIX/Slide 16_9 - 1.webp',
     'images/UI/AERONIX/Slide 16_9 - 2.webp',
     'images/UI/AERONIX/Slide 16_9 - 3.webp',
@@ -792,7 +1006,6 @@ const galleryConfig = {
     'images/Architecture/Balikesir/123456 (2).webp',
     'images/Architecture/Balikesir/12345678 (2).webp',
     'images/Architecture/Balikesir/123456789 (2).webp',
-    'images/Architecture/Balikesir/12345 (2).webp',
   ],
   p11: [],
   p21: [
@@ -934,7 +1147,7 @@ const allProjects = [
   { id:"p10", hidden:true, title:"Whaf - 3D Product Visualization", description:"3D product visualization and rendering for Whaf. High-fidelity models with realistic materials and lighting.", categories:["3d"], tags:["3d","product","visualization","rendering","blender","materials","ecommerce"], tools:["Cinema4D","Substance Painter","Photoshop","After Effects"], thumbnail:"3D", image:"images/3D/Whaf/image (4).png", year:2022 },
   { id:"p11", hidden:true, title:"Mid poly 3D Assets", description:"Mid-poly asset collection presented with interactive Sketchfab embeds.", categories:["3d"], tags:["mid-poly","3d-assets","sketchfab","interactive","modeling"], tools:["Blender","Sketchfab"], thumbnail:"3D", image:"images/3D/Mid-Poly/midpoly.png", year:2022 },
   { id:"p12", title:"Huawei VR - VR Game Projects", description:"VR game prototypes built at Huawei R&D in 2023 with Unity, C# and Blender. I worked across the pipeline from concept and 3D environments to engine integration, including modelling, lighting and rendering.", categories:["vr-ar","3d","ui-ux"], tags:["vr","training","unity","immersive","spatial-ui","hand-tracking","huawei"], tools:["Unity","C#","VR","Blender"], thumbnail:"VR", image:"images/VR/Huawei/757b462a-61b6-452c-ae8d-ae7df9baddd0.webp", year:2023 },
-  { id:"p13", title:"Dollvet  - Villa-Office Design", description:"Villa-office for Dollvet in Levent, Istanbul, designed in 3ds Max in 2022 and rebuilt in Unreal Engine for a VR walkthrough. The client could walk the building before construction and test changes to colours, objects and lighting in real time.", categories:["architecture","vr-ar"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"story:meeting", cardImage:"story:meeting", year:2022 },
+  { id:"p13", title:"Dollvet  - Villa-Office Design", description:"Villa-office for Dollvet in Levent, Istanbul, designed in 3ds Max in 2022 and rebuilt in Unreal Engine for a VR walkthrough. The client could walk the building before construction and test changes to colours, objects and lighting in real time.", categories:["architecture","vr-ar"], tags:["interior","villa-office","unreal","vr","walkthrough","archviz"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"story:meeting", cardImage:"story:meeting", year:2022 },
   { id:"p14", title:"Istanbloom - Interior Design", description:"Residential interior for Istanbloom, designed and visualised in 2021 with 3ds Max, V-Ray and Photoshop. The presentation set covers the bedroom, living spaces and bathrooms.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"story:bedroom", cardImage:"story:bedroom", year:2021 },
   { id:"p15", title:"AI Thesis - Research Project", description:"Master's research project from 2024, built in Unity with the OpenAI API and Hunyuan3D. Players describe changes in text prompts and the game generates and customises parts of its world from those prompts.", categories:["ai","vr-ar"], tags:["ai","research","thesis","generative","automation","academic","design"], tools:["OpenAI - API","Unity","Hunyuan3D","C#"], thumbnail:"AI", image:"images/AI/Thesis/1 (1).webp", year:2024 },
   { id:"p16", hidden:true, title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
@@ -1045,8 +1258,8 @@ function renderProjectStorySection(p) {
   const itemsHtml = currentProjectGallery.map((img, i) => `
     <article class="pm-story-item ${i === currentProjectImageIndex ? 'active' : ''}" data-story-index="${i}" onclick="setProjectImage(${i})">
       ${isVideoMedia(img)
-        ? `<div class="pm-story-media pm-story-video-thumb" role="img" aria-label="${p.title + ' video ' + (i + 1)}"><span class="pm-video-thumb-badge">Video</span><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span></div>`
-        : `<img class="pm-story-media pm-story-image" src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${p.title + ' visual ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low" onclick="event.stopPropagation(); openImageLightbox(this.getAttribute('data-base-src') || this.currentSrc || this.src)">`
+        ? `<div class="pm-story-media pm-story-video-thumb" role="img" aria-label="${localizedProjectTitle(p) + ' video ' + (i + 1)}"><span class="pm-video-thumb-badge">Video</span><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span></div>`
+        : `<img class="pm-story-media pm-story-image" src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${localizedProjectTitle(p) + ' visual ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low" onclick="event.stopPropagation(); openImageLightbox(this.getAttribute('data-base-src') || this.currentSrc || this.src)">`
       }
       ${currentProjectCaptions[img] ? `<div class="pm-story-caption">${currentProjectCaptions[img]}</div>` : ''}
     </article>
@@ -1059,13 +1272,13 @@ function renderProjectStorySection(p) {
   return `
     <div class="pm-story-shell">
       <div class="pm-story-toolbar">
-        <div class="pm-story-toolbar-title">Project Walkthrough</div>
+        <div class="pm-story-toolbar-title">${t('projectWalkthrough')}</div>
         <div class="pm-story-toolbar-actions">
-          <button type="button" class="pm-story-nav-btn" onclick="navProjectStory(-1)" aria-label="Previous visual">
+          <button type="button" class="pm-story-nav-btn" onclick="navProjectStory(-1)" aria-label="${t('previousVisual')}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           </button>
           <div class="pm-story-status" id="pmStoryCarouselStatus">${currentProjectImageIndex + 1} / ${currentProjectGallery.length}</div>
-          <button type="button" class="pm-story-nav-btn" onclick="navProjectStory(1)" aria-label="Next visual">
+          <button type="button" class="pm-story-nav-btn" onclick="navProjectStory(1)" aria-label="${t('nextVisual')}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
@@ -1237,8 +1450,12 @@ function openProject(projectId, options = {}) {
   storyPreviewActive = false;
   setProjectExpanded(false);
   currentProjectIndex = currentFilteredProjects.findIndex(pr => pr.id === projectId);
+  if (!document.getElementById('projectModal').classList.contains('open')) {
+    projectReturnFocus = document.activeElement;
+  }
   renderProjectModal(p);
   document.getElementById('projectModal').classList.add('open');
+  document.querySelector('#projectModalContent .pm-close')?.focus({ preventScroll: true });
   document.body.style.overflow = 'hidden';
   onProjectModalScroll();
   prefetchProjectMedia(p, 4);
@@ -1262,7 +1479,12 @@ function closeProject(options = {}) {
   projectStoryTrackScrollFrame = 0;
   const overlay = document.getElementById('projectModal');
   const modal = document.getElementById('projectModalContent');
+  const wasOpen = Boolean(overlay && overlay.classList.contains('open'));
   if (overlay) overlay.classList.remove('open');
+  if (wasOpen && projectReturnFocus && typeof projectReturnFocus.focus === 'function') {
+    projectReturnFocus.focus({ preventScroll: true });
+  }
+  if (wasOpen) projectReturnFocus = null;
   setProjectExpanded(false);
   currentProject = null;
   currentProjectGallery = [];
@@ -1484,10 +1706,10 @@ function renderProjectSummaryStatus(message) {
 
 function renderProjectSummaryContent(summary) {
   const trimmed = String(summary || '').trim();
-  if (!trimmed) return renderProjectSummaryStatus('Project brief is not available yet.');
+  if (!trimmed) return renderProjectSummaryStatus(t('summaryUnavailable'));
 
   const lines = trimmed.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const labelPattern = /^(?:[-*]\s*)?(?:\*\*)?(Goal|Problem|Approach|Result)(?:\*\*)?\s*:\s*(.*)$/i;
+  const labelPattern = /^(?:[-*]\s*)?(?:\*\*)?(Goal|Problem|Approach|Result|Ziel|Vorgehen|Ergebnis)(?:\*\*)?\s*:\s*(.*)$/i;
   const sections = [];
   const intro = [];
   let currentSection = null;
@@ -1535,7 +1757,8 @@ function syncProjectSummaryExpandedState() {
 
   const expanded = tooltip.classList.contains('expanded');
   toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-  toggle.setAttribute('title', expanded ? 'Collapse' : 'Expand');
+  toggle.setAttribute('title', expanded ? t('collapse') : t('expand'));
+  toggle.setAttribute('aria-label', expanded ? t('collapse') : t('expand'));
 }
 
 function closeProjectSummary(event) {
@@ -1569,7 +1792,7 @@ function getProjectSummary() {
   if (!btn || !tooltip || !tooltipBody) return;
   
   btn.classList.add('loading');
-  tooltipBody.innerHTML = renderProjectSummaryStatus('Analyzing project...');
+  tooltipBody.innerHTML = renderProjectSummaryStatus(t('analyzingProject'));
   tooltip.classList.add('show');
   tooltip.classList.remove('expanded');
   syncProjectSummaryExpandedState();
@@ -1583,14 +1806,14 @@ function getProjectSummary() {
     `Year: ${currentProject.year || 'N/A'}`
   ].join('\n');
 
+  const summaryLabels = isGerman()
+    ? ["Ziel:", "Problem:", "Vorgehen:", "Ergebnis:"]
+    : ["Goal:", "Problem:", "Approach:", "Result:"];
   const query = [
     `Explain project ${currentProject.id} (${currentProject.title}).`,
     "Use the canonical project source first.",
     "Return a short project breakdown with these labels:",
-    "Goal:",
-    "Problem:",
-    "Approach:",
-    "Result:",
+    ...summaryLabels,
     "If some fields are not fully filled in the project source, stay modest and rely on the provided project summary without inventing extra claims.",
     "",
     projectInfo
@@ -1601,13 +1824,13 @@ function getProjectSummary() {
       btn.classList.remove('loading');
       const summary = data && data.answer
         ? data.answer
-        : 'Project brief is not available yet. You can fill more detail in worker/project.txt.';
+        : t('summaryUnavailable');
       tooltipBody.innerHTML = renderProjectSummaryContent(summary);
       tooltip.classList.add('show');
     })
     .catch(err => {
       btn.classList.remove('loading');
-      tooltipBody.innerHTML = renderProjectSummaryStatus('Project brief is not available right now.');
+      tooltipBody.innerHTML = renderProjectSummaryStatus(t('summaryUnavailableNow'));
       tooltip.classList.add('show');
       console.error('AI summary error:', err);
     });
@@ -1621,11 +1844,11 @@ function renderProjectModal(p) {
   const activePreviewImage = activeIsVideo ? activeImage : getImmediatePreferredImage(activeImage);
   const prevIdx = (currentProjectIndex - 1 + currentFilteredProjects.length) % currentFilteredProjects.length;
   const nextIdx = (currentProjectIndex + 1) % currentFilteredProjects.length;
-  const prevTitle = currentFilteredProjects[prevIdx]?.title.split(' - ')[0].trim() || '';
-  const nextTitle = currentFilteredProjects[nextIdx]?.title.split(' - ')[0].trim() || '';
+  const prevTitle = (currentFilteredProjects[prevIdx] ? localizedProjectTitle(currentFilteredProjects[prevIdx]) : '').split(' - ')[0].trim();
+  const nextTitle = (currentFilteredProjects[nextIdx] ? localizedProjectTitle(currentFilteredProjects[nextIdx]) : '').split(' - ')[0].trim();
 
   document.getElementById('projectModalContent').innerHTML = `
-    <button class="pm-close" onclick="closeProject()">
+    <button class="pm-close" type="button" onclick="closeProject()" aria-label="${t('closeProject')}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -1636,17 +1859,17 @@ function renderProjectModal(p) {
         : (activeImage ? (
         activeIsVideo
           ? '<video class="pm-hero-video" id="pmHeroVideo" src="'+activeImage+'" playsinline muted loop autoplay controls preload="metadata" onclick="openImageLightbox(this.currentSrc || this.src)"></video>'
-          : '<img class="pm-hero-img" id="pmHeroImage" src="'+activePreviewImage+'" data-base-src="'+activeImage+'"'+storyKeyAttr(activeImage)+' alt="'+p.title+'" loading="eager" decoding="async" fetchpriority="high" onclick="openImageLightbox(this.getAttribute(\'data-base-src\') || this.currentSrc || this.src)">'
+          : '<img class="pm-hero-img" id="pmHeroImage" src="'+activePreviewImage+'" data-base-src="'+activeImage+'"'+storyKeyAttr(activeImage)+' alt="'+localizedProjectTitle(p)+'" loading="eager" decoding="async" fetchpriority="high" onclick="openImageLightbox(this.getAttribute(\'data-base-src\') || this.currentSrc || this.src)">'
       ) : '<div class="pm-hero-emoji">'+p.thumbnail+'</div>')}
       <div class="pm-hero-gradient"></div>
       ${activeImage && !useEmbedAsCover ? `
       <div class="pm-hero-controls">
         <div class="pm-hero-left">
-          <button class="pm-hero-btn" onclick="navProjectImage(-1)">
+          <button class="pm-hero-btn" type="button" onclick="navProjectImage(-1)" aria-label="${t('previousImage')}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           </button>
           <div class="pm-image-count" id="pmImageCount">${currentProjectImageIndex + 1} / ${currentProjectGallery.length}</div>
-          <button class="pm-hero-btn" onclick="navProjectImage(1)">
+          <button class="pm-hero-btn" type="button" onclick="navProjectImage(1)" aria-label="${t('nextImage')}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
@@ -1659,10 +1882,10 @@ function renderProjectModal(p) {
     ${currentProjectGallery.length > 1 ? `
     <div class="pm-gallery">
       ${currentProjectGallery.map((img, i) => `
-        <button class="pm-gallery-thumb ${i === currentProjectImageIndex ? 'active' : ''}" onclick="setProjectImage(${i}); openImageLightbox(currentProjectGallery[${i}])" aria-label="View image ${i + 1} fullscreen">
+        <button class="pm-gallery-thumb ${i === currentProjectImageIndex ? 'active' : ''}" onclick="setProjectImage(${i}); openImageLightbox(currentProjectGallery[${i}])" aria-label="${t('viewImageFullscreen').replace('{n}', i + 1)}">
           ${isVideoMedia(img)
-            ? `<div class="pm-gallery-video-thumb" role="img" aria-label="${p.title + ' video ' + (i + 1)}"><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span><span class="pm-video-thumb-badge">Video</span></div>`
-            : `<img src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${p.title + ' ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low">`
+            ? `<div class="pm-gallery-video-thumb" role="img" aria-label="${localizedProjectTitle(p) + ' video ' + (i + 1)}"><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span><span class="pm-video-thumb-badge">Video</span></div>`
+            : `<img src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${localizedProjectTitle(p) + ' ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low">`
           }
           ${currentProjectCaptions[img] ? `<div class="pm-gallery-caption">${currentProjectCaptions[img]}</div>` : ''}
         </button>
@@ -1673,25 +1896,25 @@ function renderProjectModal(p) {
         ${p.categories.map(c => '<span class="pm-tag">'+(catLabels[c]||c)+'</span>').join('')}
       </div>
       <div class="pm-title-row">
-        <div class="pm-title">${p.title}</div>
+        <div class="pm-title">${localizedProjectTitle(p)}</div>
         ${currentProjectGallery.length > 1 ? `<div class="pm-gallery-chip">${UI_TEXT.projectsGallery}</div>` : ''}
       </div>
-      <div class="pm-desc">${p.description}</div>
+      <div class="pm-desc">${localizedProjectDescription(p)}</div>
       <div class="pm-ai-wrap">
-        <button type="button" class="pm-ai-wizard" id="pmAiWizard" onclick="event.stopPropagation(); getProjectSummary();" title="Summarize with AI">
+        <button type="button" class="pm-ai-wizard" id="pmAiWizard" onclick="event.stopPropagation(); getProjectSummary();" title="${t('summarizeTitle')}" aria-label="${t('summarizeTitle')}">
           <span class="pm-ai-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 5.2l1.45 3.85 3.85 1.45-3.85 1.45L12 15.8l-1.45-3.85-3.85-1.45 3.85-1.45L12 5.2z"></path>
               <path d="M18.4 5.4l.45 1.15L20 7l-1.15.45-.45 1.15-.45-1.15L16.8 7l1.15-.45.45-1.15z"></path>
             </svg>
           </span>
-          <span class="pm-ai-label">Summarize it</span>
+          <span class="pm-ai-label">${t('summarize')}</span>
         </button>
         <div class="pm-ai-tooltip" id="pmAiTooltip">
           <div class="pm-ai-tooltip-head">
-            <div class="pm-ai-tooltip-title">Project Summary</div>
+            <div class="pm-ai-tooltip-title">${t('projectSummary')}</div>
             <div class="pm-ai-tooltip-actions">
-              <button type="button" class="pm-ai-tooltip-action" id="pmAiTooltipExpand" onclick="toggleProjectSummaryExpanded(event)" title="Expand" aria-expanded="false">
+              <button type="button" class="pm-ai-tooltip-action" id="pmAiTooltipExpand" onclick="toggleProjectSummaryExpanded(event)" title="${t('expand')}" aria-label="${t('expand')}" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <polyline points="9 21 3 21 3 15"></polyline>
@@ -1699,7 +1922,7 @@ function renderProjectModal(p) {
                   <line x1="3" y1="21" x2="10" y2="14"></line>
                 </svg>
               </button>
-              <button type="button" class="pm-ai-tooltip-action" onclick="closeProjectSummary(event)" title="Close">
+              <button type="button" class="pm-ai-tooltip-action" onclick="closeProjectSummary(event)" title="${t('close')}" aria-label="${t('close')}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
                   <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1770,7 +1993,10 @@ const keywordMap = {
   "audio":"audio","music":"audio","visualizer":"visualizer",
   "shader":"shaders","shaders":"shaders",
   "asset":"asset","texture":"texturing","texturing":"texturing",
-  "portfolio":"portfolio","website":"website"
+  "portfolio":"portfolio","website":"website",
+  "innenarchitektur":"architecture","innenraum":"architecture","buro":"architecture","büro":"architecture",
+  "wohnraum":"architecture","gewerbe":"architecture","ki":"ai","kunstliche":"ai","künstliche":"ai",
+  "begehung":"vr-ar","begehungen":"vr-ar","virtuell":"vr-ar","erweitert":"vr-ar"
 };
 
 const catLabels = {"vr-ar":"VR/AR","ai":"AI","architecture":"Interior Design"};
@@ -1858,35 +2084,42 @@ function getActiveCategoryId() {
 
 function buildHomeSeoMeta() {
   return {
-    title: SEO_DEFAULTS.title,
-    description: SEO_DEFAULTS.description,
+    title: isGerman() ? 'Fatih Gulen | Innenarchitekt in Frankfurt am Main' : SEO_DEFAULTS.title,
+    description: isGerman()
+      ? 'Fatih Gulen ist Innenarchitekt in Frankfurt am Main und gestaltet Wohn- und Gewerbeinnenräume mit KI-Tools und VR/AR-Visualisierung.'
+      : SEO_DEFAULTS.description,
     url: toAbsoluteSiteUrl(SEO_DEFAULTS.path),
     image: toAbsoluteSiteUrl(SEO_DEFAULTS.image),
-    imageAlt: SEO_DEFAULTS.imageAlt
+    imageAlt: isGerman() ? 'Innenarchitektur von Fatih Gulen' : SEO_DEFAULTS.imageAlt
   };
 }
 
 function buildCategorySeoMeta(catId) {
   const normalizedCatId = normalizeCategoryId(catId);
-  const seoCopy = categorySeoMeta[normalizedCatId] || {};
+  const seoCopyDe = {
+    'ai': { title: 'KI-Projekte | Fatih Gulen', description: 'KI-gestützte Design-Workflows, generative Visualisierungen und Forschungsprojekte von Innenarchitekt Fatih Gulen.' },
+    'vr-ar': { title: 'VR/AR-Projekte | Fatih Gulen', description: 'VR- und AR-Arbeiten von Fatih Gulen, darunter interaktive Begehungen, VR-Prototypen bei Huawei R&D und AR-Erlebnisse.' },
+    'architecture': { title: 'Innenarchitektur-Projekte | Fatih Gulen', description: 'Wohn-, Villa-, Büro- und Gewerbeinnenräume von Fatih Gulen, Innenarchitekt in Frankfurt am Main.' }
+  };
+  const seoCopy = (isGerman() ? seoCopyDe[normalizedCatId] : categorySeoMeta[normalizedCatId]) || {};
   const fallbackProject = projects.find((project) => Array.isArray(project.categories) && project.categories.includes(normalizedCatId));
   return {
-    title: seoCopy.title || `${catLabels[normalizedCatId] || normalizedCatId} Projects | Fatih Gulen`,
+    title: seoCopy.title || `${catLabels[normalizedCatId] || normalizedCatId} ${isGerman() ? 'Projekte' : 'Projects'} | Fatih Gulen`,
     description: seoCopy.description || SEO_DEFAULTS.description,
     url: toAbsoluteSiteUrl(getCategoryPath(normalizedCatId)),
     image: toAbsoluteSiteUrl([getProjectCardImage(fallbackProject), fallbackProject && fallbackProject.image].find((s) => s && !isStoryImage(s)) || SEO_DEFAULTS.image),
-    imageAlt: `${catLabels[normalizedCatId] || normalizedCatId} work by Fatih Gulen`
+    imageAlt: isGerman() ? `${catLabels[normalizedCatId] || normalizedCatId} von Fatih Gulen` : `${catLabels[normalizedCatId] || normalizedCatId} work by Fatih Gulen`
   };
 }
 
 function buildProjectSeoMeta(project) {
   const primaryCategory = getProjectPrimaryCategory(project);
   return {
-    title: `${stripMetaFormatting(project.title)} | Fatih Gulen`,
-    description: clampMetaDescription(project.description || SEO_DEFAULTS.description),
+    title: `${stripMetaFormatting(localizedProjectTitle(project))} | Fatih Gulen`,
+    description: clampMetaDescription(localizedProjectDescription(project) || SEO_DEFAULTS.description),
     url: toAbsoluteSiteUrl(getProjectSharePath(project)),
     image: toAbsoluteSiteUrl([getProjectCardImage(project), project.image].find((s) => s && !isStoryImage(s)) || SEO_DEFAULTS.image),
-    imageAlt: `${stripMetaFormatting(project.title)} by Fatih Gulen`,
+    imageAlt: isGerman() ? `${stripMetaFormatting(localizedProjectTitle(project))} von Fatih Gulen` : `${stripMetaFormatting(project.title)} by Fatih Gulen`,
     category: primaryCategory
   };
 }
@@ -1930,6 +2163,13 @@ const searchPlaceholderOptions = [
   'Try: "Show me VR walkthroughs in Unreal"',
   'Try: "Show me residential interiors"'
 ];
+const searchPlaceholderOptionsDe = [
+  'Z. B.: „Zeig mir Villa-Innenarchitektur“',
+  'Z. B.: „Zeig mir Büro-Innenarchitektur“',
+  'Z. B.: „Zeig mir KI-Workflows mit ComfyUI“',
+  'Z. B.: „Zeig mir VR-Begehungen in Unreal“',
+  'Z. B.: „Zeig mir Wohninnenräume“'
+];
 
 const categorySuggestedPrompts = {
   "ai": [
@@ -1971,7 +2211,7 @@ function renderSuggestedPrompts(catId) {
   const normalizedCatId = normalizeCategoryId(catId);
   const prompts = getSuggestedPromptsForCategory(normalizedCatId);
   const isCategoryMode = Boolean(categorySuggestedPrompts[normalizedCatId]);
-  const renderChip = (prompt) => '<button class="suggest-chip" onclick="usePrompt(this)">' + escapeHtml(prompt) + "</button>";
+  const renderChip = (prompt) => '<button class="suggest-chip" type="button" onclick="usePrompt(this)">' + escapeHtml(localizedPrompt(prompt)) + "</button>";
 
   container.classList.toggle("category-prompts", isCategoryMode);
 
@@ -1989,8 +2229,9 @@ function renderSuggestedPrompts(catId) {
 
 function getRandomSearchPlaceholder(currentPlaceholder) {
   const current = String(currentPlaceholder || "").trim();
-  const pool = searchPlaceholderOptions.filter((item) => item !== current);
-  const choices = pool.length ? pool : searchPlaceholderOptions;
+  const options = isGerman() ? searchPlaceholderOptionsDe : searchPlaceholderOptions;
+  const pool = options.filter((item) => item !== current);
+  const choices = pool.length ? pool : options;
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
@@ -2197,8 +2438,8 @@ let aiKbCache = null;
 let aiSessionIdMemory = "";
 let aiSessionUsageMemory = null;
 const aiProfileLayoutSignals = {
-  about: ["who is fatih", "about fatih", "tell me about fatih", "fatih profile", "who is he", "about him"],
-  contact: ["contact", "contact details", "email", "e mail", "mail", "linkedin", "phone", "phone number", "how to reach", "reach fatih"]
+  about: ["who is fatih", "about fatih", "tell me about fatih", "fatih profile", "who is he", "about him", "wer ist fatih", "uber fatih", "erzahl mir von fatih"],
+  contact: ["contact", "contact details", "email", "e mail", "mail", "linkedin", "phone", "phone number", "how to reach", "reach fatih", "kontakt", "kontaktdaten", "telefon", "telefonnummer", "erreichen"]
 };
 const localKbPriorityIntents = new Set();
 const inlinePriorityKb = [
@@ -2230,9 +2471,9 @@ const turkishCharMap = {
 };
 
 const navigationalSignals = {
-  "ai": ["ai", "artificial intelligence", "comfyui", "generative", "thesis"],
-  "vr-ar": ["vr", "ar", "xr", "virtual reality", "augmented", "spatial", "unity", "huawei"],
-  "architecture": ["architecture", "interior", "interior design", "archviz", "villa", "residential", "office", "ic mimari"]
+  "ai": ["ai", "artificial intelligence", "comfyui", "generative", "thesis", "ki", "kunstliche intelligenz", "ki thesis", "forschungsprojekt"],
+  "vr-ar": ["vr", "ar", "xr", "virtual reality", "augmented", "spatial", "unity", "huawei", "begehung", "begehungen", "virtuelle realitat"],
+  "architecture": ["architecture", "interior", "interior design", "archviz", "villa", "residential", "office", "ic mimari", "innenarchitektur", "innenraum", "buro", "wohninnenraume", "gewerbeinnenraume"]
 };
 
 function readSessionValue(key) {
@@ -2305,7 +2546,9 @@ function reserveAiSessionRequest() {
 
 function normalizeQuery(raw) {
   const lower = String(raw || "").toLowerCase().trim();
-  const mapped = lower.replace(/[ışğüöç]/g, ch => turkishCharMap[ch] || ch);
+  const mapped = lower
+    .replace(/ß/g, 'ss')
+    .replace(/[ışğüöçä]/g, ch => turkishCharMap[ch] || (ch === 'ä' ? 'a' : ch));
   const noPunctuation = mapped.replace(/[^a-z0-9\s]/g, " ");
   return noPunctuation.replace(/\s+/g, " ").trim();
 }
@@ -2637,6 +2880,8 @@ function isProjectBrowseQuery(query, navCategory) {
   const q = normalizeQuery(query);
   if (!navCategory || !q) return false;
   return q.includes("show") ||
+    q.includes("zeig") ||
+    q.includes("projekt") ||
     q.includes("project") ||
     q.includes("projects") ||
     q.includes("example") ||
@@ -2660,6 +2905,16 @@ function getCategoryBrowseFollowups(catId) {
 }
 
 function buildCategoryBrowseAnswer(catId) {
+  if (isGerman()) {
+    const matchesDe = filterByCategory(catId);
+    if (!matchesDe.length) return null;
+    const titlesDe = matchesDe.slice(0, 4).map((project) => localizedProjectTitle(project));
+    const labelDe = catLabels[catId] || catId;
+    return {
+      answer: `${labelDe}-Projekte sind unter anderem ${titlesDe.join(", ")}.`,
+      followups: aiFallbackFollowupsDe
+    };
+  }
   const matches = filterByCategory(catId);
   if (!matches.length) return null;
   const featured = matches.slice(0, 4);
@@ -2692,7 +2947,61 @@ function isGreetingQuery(query) {
   return ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"].includes(q);
 }
 
+
+const aiFallbackFollowupsDe = [
+  "Innenarchitektur-Projekte zeigen",
+  "Welche KI-Tools nutzt er?",
+  "VR/AR-Erfahrung?",
+  "Kontaktdaten"
+];
+function localizedFollowups(list) {
+  const safe = Array.isArray(list) && list.length ? list : aiFallbackFollowups;
+  return isGerman() ? safe.map(localizedPrompt) : safe;
+}
+function getGermanLocalAnswer(query) {
+  const q = normalizeQuery(canonicalPrompt(query));
+  const totalProjects = projects.length;
+  const counts = {
+    architecture: filterByCategory("architecture").length,
+    ai: filterByCategory("ai").length,
+    "vr-ar": filterByCategory("vr-ar").length
+  };
+  const followups = aiFallbackFollowupsDe;
+  if (["hi", "hello", "hey", "hallo", "guten morgen", "guten tag", "guten abend"].includes(q) || isGreetingQuery(q)) {
+    return { answer: `Fatih Gulen ist Innenarchitekt in Frankfurt am Main. Die Website zeigt ${totalProjects} Projekte aus Innenarchitektur, KI und VR/AR.`, followups };
+  }
+  if (q.includes("who is fatih") || q.includes("about fatih") || q.includes("wer ist fatih") || q.includes("uber fatih") || q.includes("tell me about")) {
+    return { answer: "Fatih Gulen ist Innenarchitekt in Frankfurt am Main mit fast 5 Jahren Erfahrung: Net Mimarlık, DHK, Huawei R&D, freiberufliche Arbeit und heute NSI. Er nutzt KI-Tools und VR/AR-Visualisierung in seinem Designprozess. Deutsch B2, Englisch C1, Blaue Karte EU.", followups };
+  }
+  if (q.includes("contact") || q.includes("kontakt") || q.includes("email") || q.includes("linkedin") || q.includes("phone") || q.includes("telefon")) {
+    return { answer: "Fatih ist per E-Mail unter faatihgulen@gmail.com und auf LinkedIn unter linkedin.com/in/faatihgulen erreichbar.", followups: ["Wer ist Fatih?", "Innenarchitektur-Projekte zeigen", "Welche KI-Tools nutzt er?", "VR/AR-Erfahrung?"] };
+  }
+  if (q.includes("years of experience") || q.includes("how many years") || q.includes("jahre erfahrung") || q.includes("erfahrung")) {
+    return { answer: "Fatih hat fast 5 Jahre Erfahrung als Innenarchitekt: Net Mimarlık, DHK, Huawei R&D (Experience- und Environment-Design), freiberufliche Innenarchitektur und Raumgestaltung und heute NSI GmbH in Aschaffenburg.", followups };
+  }
+  if (q.includes("where did he study") || q.includes("wo hat er studiert") || q.includes("education") || q.includes("studium") || q.includes("universitat")) {
+    return { answer: "Fatih hat einen B.A. in Innenarchitektur von der Mimar Sinan Fine Arts University in Istanbul (2017–2022) und einen M.A. in New Media Design von der University of Europe in Berlin (2023–2024).", followups };
+  }
+  if (q.includes("ai tools") || q.includes("ki tools") || q.includes("comfyui") || q.includes("how does he use ai") || q.includes("wie nutzt er ki")) {
+    return { answer: "Fatih nutzt ComfyUI-Workflows (mit Flux, ControlNet und LoRA), Midjourney und Wan AI für Image-to-Video. In seiner Designarbeit hilft KI, Konzepte und visuelle Optionen schnell zu erkunden, bevor sie von Hand verfeinert werden.", followups: ["KI-Projekte zeigen", "Innenarchitektur-Projekte zeigen", "VR/AR-Erfahrung?", "Kontaktdaten"] };
+  }
+  if (q.includes("vr") || q.includes("huawei") || q.includes("begehung")) {
+    return { answer: "Fatihs VR/AR-Arbeit umfasst VR-Spielprototypen bei Huawei R&D (Unity), das Villa-Büro Dollvet in der Unreal Engine, wo der Kunde Farben, Objekte und Licht erkunden und ändern konnte, sein KI-Thesis-Spiel in Unity und den Gaze-Garden-AR-Effekt für TikTok.", followups };
+  }
+  if (q.includes("projects") || q.includes("projekte") || q.includes("categories") || q.includes("kategorien")) {
+    return { answer: `Es gibt ${totalProjects} Projekte: Innenarchitektur (${counts.architecture}), KI (${counts.ai}) und VR/AR (${counts["vr-ar"]}). Einige Projekte gehören zu mehreren Kategorien.`, followups };
+  }
+  const navCategory = detectNavigationalCategory(canonicalPrompt(query));
+  if (navCategory) {
+    const titles = filterByCategory(navCategory).slice(0, 4).map((project) => localizedProjectTitle(project));
+    const label = catLabels[navCategory] || navCategory;
+    return { answer: `${label}-Projekte sind unter anderem ${titles.join(", ")}.`, followups };
+  }
+  return { answer: "Kein genauer Treffer gefunden. Fatihs Arbeiten sind in Innenarchitektur, KI und VR/AR gegliedert.", followups };
+}
+
 function getSiteGroundedAnswer(query) {
+  if (isGerman()) return getGermanLocalAnswer(query);
   const q = normalizeQuery(query);
   const totalProjects = Array.isArray(projects) ? projects.length : 0;
   const categoryCount = {
@@ -2733,6 +3042,7 @@ function getSiteGroundedAnswer(query) {
 }
 
 function getQueryAwareFallback(query, reason) {
+  if (isGerman()) return getGermanLocalAnswer(query);
   const q = normalizeQuery(query);
   const navCategory = detectNavigationalCategory(query);
   const matches = searchProjects(query).slice(0, 3);
@@ -2769,6 +3079,14 @@ function getQueryAwareFallback(query, reason) {
 }
 
 function getLiveAiUnavailableAnswer(reason) {
+  if (isGerman()) {
+    return {
+      answer: reason === "rate_limited"
+        ? "Der Live-KI-Dienst ist vorübergehend ausgelastet. Bitte versuchen Sie es gleich noch einmal."
+        : "Der Live-KI-Dienst ist derzeit nicht verfügbar. Bitte versuchen Sie es in Kürze noch einmal.",
+      followups: aiFallbackFollowupsDe
+    };
+  }
   if (reason === "auth_invalid") {
     return {
       answer: "The live AI service is currently unavailable because the current OpenAI model or API access is rejecting requests. Please check the Worker's OpenAI project access and try again.",
@@ -2887,10 +3205,10 @@ function setAnswerLoading(query) {
   const answerText = document.getElementById("aiAnswerText");
   const followups = document.getElementById("aiFollowupChips");
   syncAiAnswerPresentation(query);
-  if (asked) asked.innerHTML = 'You asked: <strong>' + escapeHtml(query) + "</strong>";
+  if (asked) asked.innerHTML = escapeHtml(t('youAsked')) + ' <strong>' + escapeHtml(query) + "</strong>";
   if (answerText) {
     answerText.classList.add("loading");
-    answerText.textContent = "Thinking...";
+    answerText.textContent = t('thinking');
   }
   if (followups) followups.innerHTML = "";
   renderAiRelatedProject(null);
@@ -2915,7 +3233,7 @@ function typeAnswerText(text) {
 function renderFollowups(questions) {
   const followups = document.getElementById("aiFollowupChips");
   if (!followups) return;
-  const safeList = (Array.isArray(questions) && questions.length ? questions : aiFallbackFollowups).slice(0, 4);
+  const safeList = localizedFollowups(questions).slice(0, 4);
   followups.innerHTML = safeList
     .map(q => '<button class="ai-followup-chip" onclick="askFollowUp(\'' + escapeJs(q) + '\')">' + escapeHtml(q) + "</button>")
     .join("");
@@ -2936,7 +3254,7 @@ function renderAiRelatedProject(project) {
     .map((catId) => catLabels[catId] || catId)
     .filter(Boolean)
     .join(" · ");
-  const description = String(project.description || "")
+  const description = String(localizedProjectDescription(project) || "")
     .replace(/\*\*(.*?)\*\*/g, "$1")
     .replace(/__(.*?)__/g, "$1")
     .trim();
@@ -2944,18 +3262,18 @@ function renderAiRelatedProject(project) {
 
   host.hidden = false;
   host.innerHTML =
-    '<div class="ai-related-project-label">Related project</div>' +
+    '<div class="ai-related-project-label">' + escapeHtml(t('relatedProject')) + '</div>' +
     '<button type="button" class="ai-related-project-card" onclick="openProject(\'' + escapeJs(project.id) + '\')">' +
       (projectImage
-        ? '<span class="ai-related-project-thumb"><img src="' + escapeHtml(getImmediatePreferredImage(projectImage)) + '"' + storyKeyAttr(projectImage) + ' alt="' + escapeHtml(project.title) + '" loading="lazy" decoding="async"></span>'
+        ? '<span class="ai-related-project-thumb"><img src="' + escapeHtml(getImmediatePreferredImage(projectImage)) + '"' + storyKeyAttr(projectImage) + ' alt="' + escapeHtml(localizedProjectTitle(project)) + '" loading="lazy" decoding="async"></span>'
         : '<span class="ai-related-project-thumb">Project</span>') +
       '<span class="ai-related-project-meta">' +
-        '<span class="ai-related-project-title">Would you like to see this related project?</span>' +
-        '<span class="ai-related-project-name">' + escapeHtml(project.title) + '</span>' +
+        '<span class="ai-related-project-title">' + escapeHtml(t('relatedQuestion')) + '</span>' +
+        '<span class="ai-related-project-name">' + escapeHtml(localizedProjectTitle(project)) + '</span>' +
         (projectCategories ? '<span class="ai-related-project-cats">' + escapeHtml(projectCategories) + '</span>' : '') +
         (shortDescription ? '<span class="ai-related-project-desc">' + escapeHtml(shortDescription) + '</span>' : '') +
       '</span>' +
-      '<span class="ai-related-project-action">Open project</span>' +
+      '<span class="ai-related-project-action">' + escapeHtml(t('openProject')) + '</span>' +
     '</button>';
 }
 
@@ -2963,7 +3281,7 @@ function renderAiAnswer(query, answer, suggestions) {
   const heading = document.getElementById("aiAnswerHeading");
   const asked = document.getElementById("aiAsked");
   syncAiAnswerPresentation(query);
-  if (asked) asked.innerHTML = 'You asked: <strong>' + escapeHtml(query) + "</strong>";
+  if (asked) asked.innerHTML = escapeHtml(t('youAsked')) + ' <strong>' + escapeHtml(query) + "</strong>";
   typeAnswerText(answer);
   renderAiRelatedProject(findRelatedProjectForAiAnswer(query));
   renderFollowups(suggestions);
@@ -3049,30 +3367,32 @@ function escapeJs(value) {
   return String(value || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
 
-function setAiServiceStatus(isOnline) {
+let aiServiceState = 'pending';
+function syncAiStatusText() {
   const dot = document.getElementById("aiStatusDot");
   const text = document.getElementById("aiStatusText");
   const link = document.getElementById("aiStatusLink");
   if (!dot || !text || !link) return;
-  dot.classList.remove("pending");
-  dot.classList.toggle("offline", !isOnline);
-  text.textContent = isOnline ? "Online" : "Offline";
-  link.title = isOnline
-    ? "Currently live AI is online."
-    : "Currently live AI is offline.";
-  link.setAttribute("aria-label", link.title);
+  dot.classList.toggle("pending", aiServiceState === 'pending');
+  dot.classList.toggle("offline", aiServiceState === 'offline');
+  if (aiServiceState === 'online') {
+    text.textContent = t('aiOnline');
+    link.title = t('aiOnlineTitle');
+  } else if (aiServiceState === 'offline') {
+    text.textContent = t('aiOffline');
+    link.title = t('aiOfflineTitle');
+  } else {
+    text.textContent = t('aiChecking');
+    link.title = t('aiCheckingTitle');
+  }
 }
-
+function setAiServiceStatus(isOnline) {
+  aiServiceState = isOnline ? 'online' : 'offline';
+  syncAiStatusText();
+}
 function setAiServiceStatusPending() {
-  const dot = document.getElementById("aiStatusDot");
-  const text = document.getElementById("aiStatusText");
-  const link = document.getElementById("aiStatusLink");
-  if (!dot || !text || !link) return;
-  dot.classList.add("pending");
-  dot.classList.remove("offline");
-  text.textContent = "Checking...";
-  link.title = "Checking live AI availability.";
-  link.setAttribute("aria-label", link.title);
+  aiServiceState = 'pending';
+  syncAiStatusText();
 }
 
 async function askProxy(query, options = {}) {
@@ -3082,13 +3402,17 @@ async function askProxy(query, options = {}) {
     : "";
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
+  const language = getSiteLanguage();
+  const localizedQuery = (!isStatusPing && language === 'de')
+    ? 'Bitte antworte auf Deutsch.\n\n' + query
+    : query;
   const res = await fetch(AI_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(
       sessionId
-        ? { query: query, sessionId: sessionId }
-        : { query: query }
+        ? { query: localizedQuery, sessionId: sessionId, language: language }
+        : { query: localizedQuery, language: language }
     ),
     cache: "no-store",
     signal: controller.signal
@@ -3178,7 +3502,9 @@ function applyCategoryFilter(catId, options = {}) {
   }
   const results = filterByCategory(normalizedCatId);
   const catName = catLabels[normalizedCatId] || normalizedCatId;
-  renderProjects(results, 'Browsing <strong>' + catName + "</strong> - " + results.length + " project" + (results.length > 1 ? "s" : "") + " in this category");
+  renderProjects(results, isGerman()
+    ? '<strong>' + catName + '</strong> – ' + results.length + (results.length === 1 ? ' Projekt' : ' Projekte') + ' in dieser Kategorie'
+    : 'Browsing <strong>' + catName + "</strong> - " + results.length + " project" + (results.length > 1 ? "s" : "") + " in this category");
   renderSuggestedPrompts(normalizedCatId);
   setHeroMotion(normalizedCatId);
   prefetchProjectCardImages(results, 6);
@@ -3201,6 +3527,14 @@ function applyCategoryFilter(catId, options = {}) {
 
 function generateResponse(query, count) {
   if (count === 0) return null;
+  if (isGerman()) {
+    const de = [
+      `<strong>${count} ${count > 1 ? 'Projekte' : 'Projekt'}</strong> für „${query}“ gefunden`,
+      `Hier ${count > 1 ? 'sind' : 'ist'} <strong>${count} ${count > 1 ? 'Ergebnisse' : 'Ergebnis'}</strong> für „${query}“`,
+      `<strong>${count}</strong> passende ${count > 1 ? 'Projekte' : 'Projekt'} – nach Relevanz sortiert`
+    ];
+    return de[Math.floor(Math.random() * de.length)];
+  }
   const t = [
     `Found <strong>${count} project${count>1?'s':''}</strong> matching "${query}"`,
     `Here ${count>1?'are':'is'} <strong>${count} result${count>1?'s':''}</strong> for "${query}"`,
@@ -3223,23 +3557,24 @@ const FEATURED_PROJECTS = [
   { id: 'p13', name: 'Dollvet', kind: 'Villa-Office' },
   { id: 'p20', name: 'Gym', kind: 'Fitness Center' },
   { id: 'p14', name: 'Istanbloom', kind: 'Interior Design' }
-];
+].map((item) => ({ ...item, kindDe: (PROJECT_I18N_DE[item.id] || {}).kind || item.kind }));
 
-function renderFeaturedProjects() {
+function renderFeaturedProjects(force) {
   const grid = document.getElementById('featuredGrid');
-  if (!grid || grid.children.length) return;
+  if (!grid || (grid.children.length && !force)) return;
   grid.innerHTML = FEATURED_PROJECTS.map((item) => {
     const project = getProjectById(item.id);
     if (!project) return '';
     const cardImage = getProjectCardImage(project);
-    return '<button type="button" class="featured-card" onclick="openProject(\'' + project.id + '\')" aria-label="View ' + item.name + ' project">' +
+    const kind = isGerman() ? item.kindDe : item.kind;
+    return '<button type="button" class="featured-card" onclick="openProject(\'' + project.id + '\')" aria-label="' + escapeHtml(t('viewProject')) + ': ' + item.name + '">' +
       '<span class="featured-media">' +
-        (cardImage ? '<img src="' + getImmediatePreferredImage(cardImage) + '"' + storyKeyAttr(cardImage) + ' alt="' + item.name + ' — ' + item.kind + '" loading="lazy" decoding="async" fetchpriority="low">' : '') +
+        (cardImage ? '<img src="' + getImmediatePreferredImage(cardImage) + '"' + storyKeyAttr(cardImage) + ' alt="' + item.name + ' — ' + kind + '" loading="lazy" decoding="async" fetchpriority="low">' : '') +
         '<span class="featured-year">' + (project.year || '') + '</span>' +
       '</span>' +
       '<span class="featured-body">' +
         '<span class="featured-name">' + item.name + '</span>' +
-        '<span class="featured-kind">' + item.kind + ' <span aria-hidden="true">→</span></span>' +
+        '<span class="featured-kind">' + kind + ' <span aria-hidden="true">→</span></span>' +
       '</span>' +
     '</button>';
   }).join('');
@@ -3249,15 +3584,17 @@ function initFeaturedStrip() {
   const track = document.getElementById('featuredGrid');
   if (!track || track.dataset.stripReady) return;
   track.dataset.stripReady = '1';
-  const cards = Array.from(track.children);
   const counter = document.getElementById('featuredCounter');
   const bar = document.getElementById('featuredProgressBar');
   const dotsWrap = document.getElementById('featuredDots');
   const hint = document.getElementById('featuredHint');
-  if (dotsWrap) dotsWrap.innerHTML = cards.map(() => '<span></span>').join('');
-  const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
   const pad = (n) => String(n).padStart(2, '0');
   function update() {
+    const cards = Array.from(track.children);
+    if (dotsWrap && dotsWrap.children.length !== cards.length) {
+      dotsWrap.innerHTML = cards.map(() => '<span></span>').join('');
+    }
+    const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
     const max = Math.max(1, track.scrollWidth - track.clientWidth);
     const ratio = Math.min(1, Math.max(0, track.scrollLeft / max));
     let idx = 0, best = Infinity;
@@ -3277,7 +3614,7 @@ function initFeaturedStrip() {
     requestAnimationFrame(() => { update(); ticking = false; });
   }, { passive: true });
   const step = () => {
-    const card = cards[0];
+    const card = track.children[0];
     return card ? card.offsetWidth + 14 : track.clientWidth * 0.8;
   };
   const prev = document.getElementById('featuredPrev');
@@ -3334,12 +3671,12 @@ function renderProjectCardMarkup(project, index) {
   const metaHtml = toolsHtml && yearHtml
     ? toolsHtml + '<span class="card-meta-sep" aria-hidden="true">&middot;</span>' + yearHtml
     : (toolsHtml || yearHtml);
-  return '<div class="project-card" onclick="openProject(\''+project.id+'\')" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div>'+(cardImage ? '<button type="button" class="card-expand-btn" aria-label="View fullscreen" onclick="event.stopPropagation(); openProjectLightbox(\''+project.id+'\', \''+String(project.image||'').replace(/'/g,'')+'\')">⤢</button>' : '')+'</div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+project.title+'</div><div class="card-desc">'+project.description+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
+  return '<div class="project-card" role="button" tabindex="0" aria-label="' + escapeHtml(t('viewProject')) + ': ' + escapeHtml(localizedProjectTitle(project)) + '" onclick="openProject(\''+project.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProject(\''+project.id+'\')}" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+escapeHtml(localizedProjectTitle(project))+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div>'+(cardImage ? '<button type="button" class="card-expand-btn" aria-label="' + escapeHtml(t('viewFullscreen')) + '" onclick="event.stopPropagation(); openProjectLightbox(\''+project.id+'\', \''+String(project.image||'').replace(/'/g,'')+'\')">⤢</button>' : '')+'</div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+escapeHtml(localizedProjectTitle(project))+'</div><div class="card-desc">'+escapeHtml(localizedProjectDescription(project))+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
 }
 
 function renderRelatedProjectCardMarkup(project) {
   const cardImage = getProjectCardImage(project);
-  return '<article class="related-card" onclick="openProject(\''+project.id+'\')"><div class="related-thumb">'+(cardImage ? '<img src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="lazy" decoding="async" fetchpriority="low">' : '')+'</div><div class="related-name">'+project.title+'</div></article>';
+  return '<article class="related-card" role="button" tabindex="0" aria-label="' + escapeHtml(t('viewProject')) + ': ' + escapeHtml(localizedProjectTitle(project)) + '" onclick="openProject(\''+project.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProject(\''+project.id+'\')}"><div class="related-thumb">'+(cardImage ? '<img src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+escapeHtml(localizedProjectTitle(project))+'" loading="lazy" decoding="async" fetchpriority="low">' : '')+'</div><div class="related-name">'+escapeHtml(localizedProjectTitle(project))+'</div></article>';
 }
 
 // --- RENDER ---
@@ -3355,7 +3692,7 @@ function renderProjects(filteredProjects, responseHtml) {
       html += '<div class="response-header" id="responseHeader"><div class="response-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="response-text">'+responseHtml+'</div></div>';
     }
     if (filteredProjects.length === 0) {
-      html += '<div class="no-results"><h3>No matches found</h3><p>Try a different query or browse by category above.</p></div>';
+      html += '<div class="no-results"><h3>' + escapeHtml(t('noMatchesTitle')) + '</h3><p>' + escapeHtml(t('noMatchesText')) + '</p></div>';
     } else {
       html += '<div class="project-grid">';
       filteredProjects.forEach((p, i) => {
@@ -3382,8 +3719,9 @@ async function handleQuery() {
   setFeaturedProjectsVisible(false);
   setAnswerLoading(query);
   try {
-    const normalized = normalizeQuery(query);
-    const navCategory = detectNavigationalCategory(normalized);
+    const canonicalQuery = canonicalPrompt(query);
+    const normalized = normalizeQuery(canonicalQuery);
+    const navCategory = detectNavigationalCategory(canonicalQuery);
     let answerText = "";
     let followups = aiFallbackFollowups;
     let shouldUseLocalFallback = false;
@@ -3391,7 +3729,24 @@ async function handleQuery() {
     let localKbMatch = null;
     let preferLocalKb = false;
 
-    localKbMatch = matchKbIntent(query, inlinePriorityKb);
+    if (isGerman()) {
+      const germanLocal = getGermanLocalAnswer(query);
+      const germanKnown = canonicalQuery !== query ||
+        /wer ist fatih|kontakt|erfahrung|studiert|ki tools|comfyui|huawei|projekte zeigen|vr ar erfahrung/.test(normalizeQuery(query));
+      if (germanKnown) {
+        renderAiAnswer(query, germanLocal.answer, germanLocal.followups);
+        if (navCategory) { applyCategoryFilter(navCategory, { keepInput: true }); return; }
+        setHeroMotion(false);
+        const germanResults = searchProjects(canonicalQuery);
+        renderProjects(germanResults, germanResults.length ? generateResponse(query, germanResults.length) : null);
+        document.querySelectorAll('.cat-pill').forEach(pill => pill.classList.remove('active'));
+        renderSuggestedPrompts();
+        updateUrlForView({ replace: true });
+        applySeoMeta(buildHomeSeoMeta());
+        return;
+      }
+    }
+    localKbMatch = matchKbIntent(canonicalQuery, inlinePriorityKb);
     preferLocalKb = shouldPreferLocalKbMatch(localKbMatch);
     if (preferLocalKb && localKbMatch && localKbMatch.entry && Array.isArray(localKbMatch.entry.responses) && localKbMatch.entry.responses.length) {
       answerText = pickRandom(localKbMatch.entry.responses);
@@ -3403,7 +3758,7 @@ async function handleQuery() {
     try {
       if (!localKbMatch) {
         const kb = await loadAiKb();
-        localKbMatch = matchKbIntent(query, kb);
+        localKbMatch = matchKbIntent(canonicalQuery, kb);
       }
       preferLocalKb = shouldPreferLocalKbMatch(localKbMatch);
       if (preferLocalKb && localKbMatch && localKbMatch.entry && Array.isArray(localKbMatch.entry.responses) && localKbMatch.entry.responses.length) {
@@ -3465,7 +3820,7 @@ async function handleQuery() {
       try {
         if (!localKbMatch) {
           const kb = await loadAiKb();
-          localKbMatch = matchKbIntent(query, kb);
+          localKbMatch = matchKbIntent(canonicalQuery, kb);
         }
         if (localKbMatch && localKbMatch.entry && Array.isArray(localKbMatch.entry.responses) && localKbMatch.entry.responses.length) {
           answerText = pickRandom(localKbMatch.entry.responses);
@@ -3478,7 +3833,7 @@ async function handleQuery() {
       }
       if (!answerText) {
         const mappedReason = fallbackReason === "quota_limited" ? "rate_limited" : fallbackReason;
-        const grounded = getQueryAwareFallback(query, mappedReason);
+        const grounded = getQueryAwareFallback(canonicalQuery, mappedReason);
         answerText = grounded.answer;
         followups = grounded.followups;
       }
@@ -3492,9 +3847,11 @@ async function handleQuery() {
     }
 
     setHeroMotion(false);
-    const results = searchProjects(query);
+    const results = searchProjects(canonicalQuery);
     const response = results.length > 0 ? generateResponse(query, results.length) : null;
-    renderProjects(results, response || 'No matches for "' + query + '" - try broader terms or pick a category.');
+    renderProjects(results, response || (isGerman()
+      ? 'Keine Treffer für „' + query + '“ – versuchen Sie allgemeinere Begriffe oder wählen Sie eine Kategorie.'
+      : 'No matches for "' + query + '" - try broader terms or pick a category.'));
     prefetchProjectCardImages(results, 6);
     document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
     renderSuggestedPrompts();
@@ -3604,7 +3961,7 @@ function resetView(options = {}) {
     answerContainer.classList.remove("visible");
     answerContainer.hidden = true;
   }
-  document.getElementById('responseArea').innerHTML = '<div class="initial-state" id="initialState">Select a category or type a query to explore projects. Press <span class="keystroke">Enter</span> to search.</div>';
+  document.getElementById('responseArea').innerHTML = '<div class="initial-state" id="initialState" data-i18n-html="initialState">' + t('initialState') + '</div>';
   if (!options.skipUrl) {
     updateUrlForView({ replace: Boolean(options.replaceUrl) });
   }
@@ -3612,6 +3969,7 @@ function resetView(options = {}) {
 }
 
 normalizeProjectCategories();
+applyLanguage(getSiteLanguage(), { skipStore: true, skipRerender: true });
 syncCategoryCounts();
 renderFeaturedProjects();
 initFeaturedStrip();
@@ -3662,7 +4020,7 @@ renderProjects = function(filteredProjects, responseHtml, relatedProjects = []) 
       html += '<div class="response-header" id="responseHeader"><div class="response-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="response-text">'+responseHtml+'</div></div>';
     }
     if (filteredProjects.length === 0) {
-      html += '<div class="no-results"><h3>No matches found</h3><p>Try a different query or browse by category above.</p></div>';
+      html += '<div class="no-results"><h3>' + escapeHtml(t('noMatchesTitle')) + '</h3><p>' + escapeHtml(t('noMatchesText')) + '</p></div>';
     } else {
       html += '<div class="project-grid">';
       filteredProjects.forEach((p, i) => {
@@ -3670,7 +4028,7 @@ renderProjects = function(filteredProjects, responseHtml, relatedProjects = []) 
       });
       html += '</div>';
       if (relatedProjects && relatedProjects.length) {
-        html += '<section class="related-works"><h4>Related Works</h4><div class="related-grid">';
+        html += '<section class="related-works"><h4>' + escapeHtml(t('relatedWorks')) + '</h4><div class="related-grid">';
         relatedProjects.forEach((p) => {
           html += renderRelatedProjectCardMarkup(p);
         });
@@ -3788,6 +4146,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     {
       target: '#categories .cat-pill[data-cat="vr-ar"]',
       content: 'Start here: <strong>category filters</strong> narrow projects to VR/AR, AI, or Interior Design.',
+      contentDe: 'Starten Sie hier: <strong>Kategoriefilter</strong> grenzen Projekte auf VR/AR, KI oder Innenarchitektur ein.',
       pad: 4,
       radius: 10,
       scroll: 'center'
@@ -3795,6 +4154,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     {
       targetAll: '#suggestedPrompts .suggest-chip',
       content: 'These ready prompts adapt to the active category: <span class="tour-highlight">Interior Design</span> shows villa and office questions, <span class="tour-highlight">AI</span> shows tool and workflow questions, and <span class="tour-highlight">VR/AR</span> shows immersive work.',
+      contentDe: 'Diese fertigen Fragen passen sich der aktiven Kategorie an: <span class="tour-highlight">Innenarchitektur</span> zeigt Villa- und Bürofragen, <span class="tour-highlight">KI</span> Tool- und Workflow-Fragen und <span class="tour-highlight">VR/AR</span> immersive Arbeiten.',
       pad: 4,
       radius: 10,
       scroll: 'center'
@@ -3802,6 +4162,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     {
       target: '.chat-input-container',
       content: 'Type your own query in <strong>search</strong>. Example: <span class="tour-highlight">"villa interior projects"</span>.',
+      contentDe: 'Geben Sie Ihre eigene Frage in die <strong>Suche</strong> ein. Beispiel: <span class="tour-highlight">„Villa-Innenarchitektur“</span>.',
       pad: 6,
       radius: 12,
       scroll: 'center'
@@ -3809,6 +4170,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     {
       target: 'footer',
       content: 'The <strong>footer section</strong> gives direct access to LinkedIn and email, and the Contact button in the header opens an email to Fatih.',
+      contentDe: 'Der <strong>Fußbereich</strong> bietet direkten Zugang zu LinkedIn und E-Mail, und die Kontakt-Schaltfläche oben öffnet eine E-Mail an Fatih.',
       pad: 6,
       radius: 16,
       scroll: 'end'
@@ -3816,6 +4178,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     {
       target: '#aboutTrigger',
       content: '<strong>About</strong> opens profile photo, bio, and contact links.',
+      contentDe: '<strong>Über mich</strong> öffnet Profilfoto, Biografie und Kontaktlinks.',
       pad: 4,
       radius: 10,
       scroll: 'start'
@@ -4113,17 +4476,17 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     ).join('');
 
     document.getElementById('tourStepContent').innerHTML =
-      `<span class="tour-step-num">Step ${idx + 1} of ${tourSteps.length}</span>${step.content}`;
+      `<span class="tour-step-num">${isGerman() ? 'Schritt' : 'Step'} ${idx + 1} ${isGerman() ? 'von' : 'of'} ${tourSteps.length}</span>${isGerman() && step.contentDe ? step.contentDe : step.content}`;
 
     const footer = document.getElementById('tourFooter');
-    let footerHtml = `<button class="tour-btn tour-btn-skip" onclick="closeTour()">Skip</button><div style="display:flex;gap:8px;">`;
+    let footerHtml = `<button class="tour-btn tour-btn-skip" onclick="closeTour()">${isGerman() ? 'Überspringen' : 'Skip'}</button><div style="display:flex;gap:8px;">`;
     if (idx > 0) {
-      footerHtml += `<button class="tour-btn tour-btn-back" onclick="tourNav(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Back</button>`;
+      footerHtml += `<button class="tour-btn tour-btn-back" onclick="tourNav(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> ${isGerman() ? 'Zurück' : 'Back'}</button>`;
     }
     if (idx < tourSteps.length - 1) {
-      footerHtml += `<button class="tour-btn tour-btn-next" onclick="tourNav(1)">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`;
+      footerHtml += `<button class="tour-btn tour-btn-next" onclick="tourNav(1)">${isGerman() ? 'Weiter' : 'Next'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`;
     } else {
-      footerHtml += `<button class="tour-btn tour-btn-next" onclick="closeTour()">Got it!</button>`;
+      footerHtml += `<button class="tour-btn tour-btn-next" onclick="closeTour()">${isGerman() ? 'Verstanden!' : 'Got it!'}</button>`;
     }
     footerHtml += '</div>';
     footer.innerHTML = footerHtml;

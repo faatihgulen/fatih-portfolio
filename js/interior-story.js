@@ -62,13 +62,45 @@
     }
   };
 
+  var DE = {
+    catalogTitle: 'Der Katalog', swipe: 'Wischen zum Entdecken', viewProject: 'Projekt ansehen',
+    previous: 'Vorheriges Projekt', next: 'Nächstes Projekt', goTo: 'Zu',
+    fullscreen: 'im Vollbild ansehen',
+    catalogs: {
+      'architecture': { eyebrow: 'Innenarchitektur', listTitle: 'Alle Innenarchitektur-Projekte', aria: 'Innenarchitektur-Katalog', trackAria: 'Innenarchitektur-Projekte, seitlich scrollen' },
+      'ai': { eyebrow: 'KI', listTitle: 'Alle KI-Projekte', aria: 'KI-Katalog', trackAria: 'KI-Projekte, seitlich scrollen' },
+      'vr-ar': { eyebrow: 'VR / AR', listTitle: 'Alle VR/AR-Projekte', aria: 'VR- und AR-Katalog', trackAria: 'VR- und AR-Projekte, seitlich scrollen' }
+    },
+    items: {
+      p06: { kind: 'Villendesign', line: 'Travertinfassaden, Bogenbalkone, Olivenbäume — eine Steinvilla, komponiert um Licht und Garten.' },
+      p07: { kind: 'Büroinnenraum', line: 'Tageslicht, Pflanzen, Fokus. Jalousien streifen Licht über den Teppich, Terrakotta-Stühle bringen Menschen zusammen.' },
+      p13: { kind: 'Villa-Büro', line: 'Holz, Licht, Fokus. Ein walnussverkleideter Besprechungsraum, in dem die Jalousien Linien über den Tisch zeichnen.', lineVr: 'Begehen Sie das Gebäude vor dem Bau und testen Sie Farben, Objekte und Licht in Echtzeit.' },
+      p20: { kind: 'Fitnesscenter', line: 'Ein Fitnesscenter mit Atmosphäre — Geräte für guten Fluss angeordnet, Licht als Motivation.' },
+      p14: { kind: 'Wohninnenraum', line: 'Beton, Stadt, Sonnenuntergang. Ein ruhiges Schlafzimmer über der Stadt, das Abendlicht als Dekoration.' },
+      p01: { kind: 'EV-Dashboard', line: 'Konzept für ein Elektroauto-Dashboard — Fahrmodi, Ladebildschirme und das Display im Innenraum.' },
+      p08: { kind: 'ComfyUI-Pipeline', line: 'Eine Pipeline zur Charaktergenerierung, die einen Charakter über Bilder und Animationen hinweg konsistent hält.' },
+      p15: { kind: 'Forschungsprojekt', line: 'Spieler beschreiben Änderungen in Text-Prompts, und das Spiel generiert Teile seiner Welt daraus.' },
+      p17: { kind: 'AR-Effekt', line: 'Ein Augmented-Reality-Effekt in TikTok Effect House, live per QR-Code.' },
+      p12: { kind: 'VR-Spielprojekte', line: 'VR-Spielprototypen bei Huawei R&D — Konzept, 3D-Umgebungen, Licht und Engine-Integration.' }
+    }
+  };
+  function isDe() { return document.documentElement.dataset.lang === 'de'; }
+  function locItem(item, catalogKey) {
+    if (!isDe()) return item;
+    var de = DE.items[item.project] || {};
+    return Object.assign({}, item, {
+      kind: de.kind || item.kind,
+      line: (catalogKey === 'vr-ar' && de.lineVr) ? de.lineVr : (de.line || item.line)
+    });
+  }
+
   var loading = null;
   function loadImages() {
     if (window.INTERIOR_STORY_IMAGES) return Promise.resolve();
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226am';
+      s.src = 'js/interior-story-images.js?v=20261226an';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -81,49 +113,52 @@
     return (window.INTERIOR_STORY_IMAGES || {})[item.img] || '';
   }
 
-  function build(area, catalog) {
+  function build(area, catalog, catalogKey) {
     if (!area || area.querySelector('.interior-catalog')) return;
-    var items = catalog.items;
+    var deCatalog = isDe() ? (DE.catalogs[catalogKey] || {}) : {};
+    var catalogEyebrow = deCatalog.eyebrow || catalog.eyebrow;
+    var catalogListTitle = deCatalog.listTitle || catalog.listTitle;
+    var items = catalog.items.map(function (item) { return locItem(item, catalogKey); });
     var total = ('0' + items.length).slice(-2);
     var section = document.createElement('section');
     section.className = 'interior-catalog';
-    section.setAttribute('aria-label', catalog.aria);
+    section.setAttribute('aria-label', deCatalog.aria || catalog.aria);
 
     var cardsHtml = items.map(function (item) {
-      return '<article class="catalog-card" data-project="' + item.project + '">' +
+      return '<article class="catalog-card" data-project="' + item.project + '" tabindex="0" role="button" aria-label="' + (isDe() ? DE.viewProject : 'View project') + ': ' + item.name + '">' +
         '<div class="catalog-media">' +
           '<img src="' + imgSrc(item) + '" alt="' + item.name + ' — ' + item.kind + '" decoding="async" draggable="false">' +
           '<span class="catalog-year">' + item.year + '</span>' +
-          '<button type="button" class="catalog-expand-btn" data-expand="' + item.project + '" aria-label="View ' + item.name + ' fullscreen">⤢</button>' +
+          '<button type="button" class="catalog-expand-btn" data-expand="' + item.project + '" aria-label="' + (isDe() ? item.name + ' ' + DE.fullscreen : 'View ' + item.name + ' fullscreen') + '">⤢</button>' +
         '</div>' +
         '<div class="catalog-body">' +
           '<div class="catalog-kicker"><span>' + item.index + '</span>' + item.kind + '</div>' +
           '<h3>' + item.name + '</h3>' +
           '<p>' + item.line + '</p>' +
-          '<button type="button" class="catalog-cta">View project <span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="catalog-cta">' + (isDe() ? DE.viewProject : 'View project') + ' <span aria-hidden="true">→</span></button>' +
         '</div>' +
       '</article>';
     }).join('');
 
     var dotsHtml = items.map(function (item, i) {
       return '<button type="button" class="catalog-dot' + (i === 0 ? ' active' : '') +
-        '" data-i="' + i + '" aria-label="Go to ' + item.name + '"></button>';
+        '" data-i="' + i + '" aria-label="' + (isDe() ? DE.goTo + ' ' + item.name : 'Go to ' + item.name) + '"></button>';
     }).join('');
 
     section.innerHTML =
       '<div class="catalog-head">' +
         '<div class="catalog-title-wrap">' +
-          '<div class="catalog-eyebrow">' + catalog.eyebrow + '</div>' +
-          '<h2 class="catalog-title">The catalog</h2>' +
+          '<div class="catalog-eyebrow">' + catalogEyebrow + '</div>' +
+          '<h2 class="catalog-title">' + (isDe() ? DE.catalogTitle : 'The catalog') + '</h2>' +
         '</div>' +
         '<div class="catalog-tools">' +
-          '<span class="catalog-hint">Swipe to explore <span class="catalog-hint-arrow" aria-hidden="true">→</span></span>' +
+          '<span class="catalog-hint">' + (isDe() ? DE.swipe : 'Swipe to explore') + ' <span class="catalog-hint-arrow" aria-hidden="true">→</span></span>' +
           '<span class="catalog-counter">01 / ' + total + '</span>' +
-          '<button type="button" class="catalog-arrow catalog-prev" aria-label="Previous project">←</button>' +
-          '<button type="button" class="catalog-arrow catalog-next" aria-label="Next project">→</button>' +
+          '<button type="button" class="catalog-arrow catalog-prev" aria-label="' + (isDe() ? DE.previous : 'Previous project') + '">←</button>' +
+          '<button type="button" class="catalog-arrow catalog-next" aria-label="' + (isDe() ? DE.next : 'Next project') + '">→</button>' +
         '</div>' +
       '</div>' +
-      '<div class="catalog-track" tabindex="0" aria-label="' + catalog.trackAria + '">' + cardsHtml + '</div>' +
+      '<div class="catalog-track" tabindex="0" aria-label="' + (deCatalog.trackAria || catalog.trackAria) + '">' + cardsHtml + '</div>' +
       '<div class="catalog-foot">' +
         '<div class="catalog-progress"><div class="catalog-progress-bar"></div></div>' +
         '<div class="catalog-dots">' + dotsHtml + '</div>' +
@@ -136,8 +171,8 @@
     if (grid) {
       var indexNav = document.createElement('nav');
       indexNav.className = 'catalog-index';
-      indexNav.setAttribute('aria-label', catalog.listTitle);
-      indexNav.innerHTML = '<div class="catalog-index-title">' + catalog.listTitle + '</div>' + items.map(function (item) {
+      indexNav.setAttribute('aria-label', catalogListTitle);
+      indexNav.innerHTML = '<div class="catalog-index-title">' + catalogListTitle + '</div>' + items.map(function (item) {
         return '<button type="button" class="catalog-index-row" data-project="' + item.project + '">' +
           '<span class="catalog-index-num">' + item.index + '</span>' +
           '<span class="catalog-index-name">' + item.name + '</span>' +
@@ -242,6 +277,12 @@
     track.addEventListener('pointerleave', endDrag);
 
     cards.forEach(function (card) {
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (typeof window.openProject === 'function') window.openProject(card.dataset.project);
+        }
+      });
       card.addEventListener('click', function (e) {
         if (dragMoved) return;
         var expandBtn = e.target.closest ? e.target.closest('[data-expand]') : null;
@@ -258,9 +299,13 @@
 
     // Bring the catalog into view once; after that the page is the
     // user's — no locks, no snap, nothing intercepts scrolling.
-    requestAnimationFrame(function () {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    if (window.__suppressCatalogScrollOnce) {
+      window.__suppressCatalogScrollOnce = false;
+    } else {
+      requestAnimationFrame(function () {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   }
 
   var mountSeq = 0;
@@ -276,7 +321,7 @@
         if (seq !== mountSeq) return;
         var activePill = document.querySelector('.cat-pill.active');
         if (!activePill || activePill.dataset.cat !== catId) return;
-        if (area.querySelector('.project-grid') || tries++ > 40) { build(area, catalog); return; }
+        if (area.querySelector('.project-grid') || tries++ > 40) { build(area, catalog, catId); return; }
         requestAnimationFrame(wait);
       })();
     }).catch(function () { /* catalog is an enhancement; grid still works */ });

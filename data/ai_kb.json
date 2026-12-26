@@ -3,8 +3,8 @@
     "intent": "about_fatih",
     "keywords": ["who is fatih", "about fatih", "tell me about fatih", "fatih profile", "who is he"],
     "responses": [
-      "Fatih Gülen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
-      "Fatih Gülen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI tools and VR/AR to develop and present them. German B2, English C1, EU Blue Card."
+      "Fatih Gulen is an interior designer based in Frankfurt am Main, with nearly 5 years of experience: Net Mimarlık, DHK, Huawei R&D, freelance work, and now NSI. He uses AI tools and VR/AR visualization in his design process.",
+      "Fatih Gulen is an interior designer in Frankfurt am Main. He designs residential and commercial interiors and uses AI tools and VR/AR to develop and present them. German B2, English C1, EU Blue Card."
     ],
     "followups": ["Show interior design projects", "What AI tools does he use?", "VR/AR experience?", "Contact details"]
   },
