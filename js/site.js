@@ -4071,71 +4071,45 @@ if ('requestIdleCallback' in window) {
 syncViewWithLocation({ replaceUrl: true });
 window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: true }));
 
-// =========== 3D NEON CURSOR ===========
-(function() {
-  const cursor = document.getElementById('neonCursor');
-  if (!cursor || window.matchMedia('(max-width: 768px)').matches || 'ontouchstart' in window) {
-    if (cursor) cursor.style.display = 'none';
-    document.body.classList.remove('cursor-enabled');
-    return;
+// =========== SHARED FRAME LOOP ===========
+// One requestAnimationFrame drives every continuous effect (stars, cursor,
+// sun drift). Tasks return false when they are done; the loop sleeps when
+// no task is active and while the tab is hidden.
+const siteFrame = (function() {
+  const tasks = new Set();
+  let raf = 0;
+  let last = 0;
+  function tick(now) {
+    raf = 0;
+    const dt = last ? Math.min(64, now - last) : 16.7;
+    last = now;
+    tasks.forEach((task) => {
+      let keep = false;
+      try { keep = task(dt, now) !== false; } catch (e) { keep = false; }
+      if (!keep) tasks.delete(task);
+    });
+    if (tasks.size && !document.hidden) raf = window.requestAnimationFrame(tick);
+    else last = 0;
   }
-  document.body.classList.add('cursor-enabled');
-
-  let mouseX = -100, mouseY = -100, curX = -100, curY = -100;
-  const trails = [];
-  const TRAIL_COUNT = 5;
-
-  for (let i = 0; i < TRAIL_COUNT; i++) {
-    const trail = document.createElement('div');
-    trail.className = 'neon-cursor-trail';
-    trail.style.opacity = '0';
-    document.body.appendChild(trail);
-    trails.push({ el: trail, x: -100, y: -100 });
+  function wake() {
+    if (!raf && tasks.size && !document.hidden) raf = window.requestAnimationFrame(tick);
   }
-
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  document.addEventListener('mouseover', e => {
-    const tag = e.target.tagName;
-    const isClickable = e.target.closest('a, button, [onclick], .cat-pill, .suggest-chip, .project-card, .modal-link, .pm-nav-btn, .tour-bot-avatar, .tour-btn, input');
-    cursor.classList.toggle('hovering', !!isClickable);
-  });
-
-  document.addEventListener('mousedown', () => cursor.classList.add('clicking'));
-  document.addEventListener('mouseup', () => cursor.classList.remove('clicking'));
-
-  function animate() {
-    const ease = 0.15;
-    curX += (mouseX - curX) * ease;
-    curY += (mouseY - curY) * ease;
-    cursor.style.left = curX + 'px';
-    cursor.style.top = curY + 'px';
-
-    for (let i = 0; i < trails.length; i++) {
-      const target = i === 0 ? { x: curX, y: curY } : trails[i - 1];
-      trails[i].x += (target.x - trails[i].x) * (0.12 - i * 0.015);
-      trails[i].y += (target.y - trails[i].y) * (0.12 - i * 0.015);
-      trails[i].el.style.left = trails[i].x + 'px';
-      trails[i].el.style.top = trails[i].y + 'px';
-      trails[i].el.style.opacity = (0.35 - i * 0.06).toString();
-      trails[i].el.style.width = (5 - i * 0.6) + 'px';
-      trails[i].el.style.height = (5 - i * 0.6) + 'px';
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    } else {
+      wake();
     }
-    requestAnimationFrame(animate);
-  }
-  animate();
-
-  document.addEventListener('mouseleave', () => {
-    cursor.style.opacity = '0';
-    trails.forEach(t => t.el.style.opacity = '0');
   });
-  document.addEventListener('mouseenter', () => {
-    cursor.style.opacity = '1';
-  });
+  return {
+    add(task) { tasks.add(task); wake(); },
+    remove(task) { tasks.delete(task); },
+    has(task) { return tasks.has(task); }
+  };
 })();
+// The lantern cursor lives in the LIGHT SYSTEM section at the end of this file.
 
 // =========== 3D BOT ONBOARDING TOUR ===========
 (function() {
@@ -4562,14 +4536,37 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     h = canvas.height = window.innerHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) return;
+    resizeFrame = window.requestAnimationFrame(() => { resizeFrame = 0; resize(); updateFocus(); });
+  }, { passive: true });
 
-  const STAR_COUNT = 64;
-  const OBJECT_COUNT = 6;
+  // Phones get a lighter field so scrolling never stutters.
+  const lightweight = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 769;
+  const STAR_COUNT = lightweight ? 30 : 64;
+  const OBJECT_COUNT = lightweight ? 3 : 6;
+  let focusY = window.innerHeight * 0.45;
+  function updateFocus() {
+    const hero = document.querySelector('.hero');
+    const heroRect = hero ? hero.getBoundingClientRect() : null;
+    focusY = heroRect ? Math.min(h * 0.56, heroRect.top + heroRect.height * 0.6) : h * 0.45;
+  }
+  window.addEventListener('scroll', updateFocus, { passive: true });
+  let paletteCache = null;
+  let paletteLight = false;
+  document.addEventListener('site-theme-change', () => { paletteCache = null; });
   const stars = [];
   const objects = [];
 
   function getSpacePalette() {
+    if (!paletteCache) {
+      paletteLight = document.documentElement.dataset.theme === 'light';
+      paletteCache = buildSpacePalette();
+    }
+    return paletteCache;
+  }
+  function buildSpacePalette() {
     return document.documentElement.dataset.theme === 'light'
       ? [
           { r: 163, g: 78, b: 40 },   // terracotta
@@ -4646,7 +4643,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
   function drawStar(star) {
     const palette = getSpacePalette();
-    const lightMode = document.documentElement.dataset.theme === 'light';
+    const lightMode = paletteLight;
     const color = palette[star.colorIndex % palette.length];
     const a = star.alpha * (lightMode ? 1.08 : 1);
     if (a < 0.01) return;
@@ -4674,7 +4671,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
   function drawObject(obj, focusY) {
     const palette = getSpacePalette();
-    const lightMode = document.documentElement.dataset.theme === 'light';
+    const lightMode = paletteLight;
     const color = palette[obj.colorIndex % palette.length];
     const accentColor = palette[(obj.colorIndex + 1) % palette.length];
     const highlightColor = palette[(obj.colorIndex + 2) % palette.length];
@@ -4764,21 +4761,23 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
   let time = 0;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function animate() {
-    if (prefersReducedMotion.matches) return;
+  function animate(dt) {
+    if (prefersReducedMotion.matches) {
+      ctx.clearRect(0, 0, w, h);
+      return false;
+    }
+    // Frame-rate independent: 120 Hz screens move at the same speed as 60 Hz.
+    const k = (dt || 16.7) / 16.7;
     ctx.clearRect(0, 0, w, h);
-    time += 0.016;
-    const hero = document.querySelector('.hero');
-    const heroRect = hero ? hero.getBoundingClientRect() : null;
-    const focusY = heroRect ? Math.min(h * 0.56, heroRect.top + heroRect.height * 0.6) : h * 0.45;
+    time += 0.016 * k;
 
     for (const star of stars) {
       // Twinkle
       star.alpha = star.baseAlpha * (0.5 + 0.5 * Math.sin(time * star.twinkleSpeed * 60 + star.twinklePhase));
 
       // Slow drift
-      star.x += star.driftX;
-      star.y += star.driftY;
+      star.x += star.driftX * k;
+      star.y += star.driftY * k;
 
       // Wrap around
       if (star.x < -20) star.x = w + 20;
@@ -4791,9 +4790,9 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
     for (const obj of objects) {
       const speed = 0.35 + obj.z * 0.8;
-      obj.x += obj.vx * speed;
-      obj.y += (obj.vy * speed) + (Math.sin(time * 1.1 + obj.wobblePhase) * 0.1);
-      obj.rotation += obj.rotSpeed * (0.4 + obj.z);
+      obj.x += obj.vx * speed * k;
+      obj.y += ((obj.vy * speed) + (Math.sin(time * 1.1 + obj.wobblePhase) * 0.1)) * k;
+      obj.rotation += obj.rotSpeed * (0.4 + obj.z) * k;
 
       let wrapped = false;
       if (obj.x < -100) {
@@ -4822,13 +4821,17 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
 
       drawObject(obj, focusY);
     }
-    requestAnimationFrame(animate);
+    return true;
   }
 
-  if (!prefersReducedMotion.matches) animate();
+  updateFocus();
+  if (!prefersReducedMotion.matches) siteFrame.add(animate);
   prefersReducedMotion.addEventListener('change', () => {
-    if (!prefersReducedMotion.matches) animate();
-    else ctx.clearRect(0, 0, w, h);
+    if (!prefersReducedMotion.matches) siteFrame.add(animate);
+    else {
+      siteFrame.remove(animate);
+      ctx.clearRect(0, 0, w, h);
+    }
   });
 })();
 
@@ -4839,122 +4842,428 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
    ============================================================ */
 (function initLightSystem() {
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const body = document.body;
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fineQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const narrowQuery = window.matchMedia('(max-width: 768px)');
+  const canAnimate = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
+  const EASE = 'cubic-bezier(.2,.75,.15,1)';
+  let reduced = reduceQuery.matches;
 
+  function layer(className, parent) {
+    const el = document.createElement('div');
+    el.className = className;
+    el.setAttribute('aria-hidden', 'true');
+    (parent || body).appendChild(el);
+    return el;
+  }
+  // Web Animations never leave styles behind: when an animation is
+  // cancelled or finishes (fill: none) the element returns to its CSS rest
+  // state, which for every light layer is opacity 0.
+  function play(el, frames, options) {
+    if (!canAnimate) return null;
+    const anim = el.animate(frames, Object.assign({ fill: 'none', easing: EASE }, options));
+    anim.onfinish = () => anim.cancel();
+    return anim;
+  }
+  function stop(anim) {
+    if (anim) { try { anim.cancel(); } catch (e) {} }
+    return null;
+  }
+
+  /* ---- Daypart temperature: morning / noon / evening / night ---- */
   function setDaypart() {
     const hour = new Date().getHours();
     const daypart = hour >= 5 && hour < 11 ? 'morning'
       : hour >= 11 && hour < 17 ? 'noon'
       : hour >= 17 && hour < 21 ? 'evening' : 'night';
-    root.dataset.daypart = daypart;
+    if (root.dataset.daypart !== daypart) root.dataset.daypart = daypart;
   }
   setDaypart();
-  window.setInterval(setDaypart, 15 * 60 * 1000);
+  window.setInterval(setDaypart, 5 * 60 * 1000);
 
-  /* One sun: pointer movement shifts every highlight/shadow together. */
-  let sunFrame = 0;
-  let sunX = 72;
-  let sunY = 18;
-  function paintSun() {
-    sunFrame = 0;
-    root.style.setProperty('--light-x', sunX.toFixed(2) + '%');
-    root.style.setProperty('--light-y', sunY.toFixed(2) + '%');
-    root.style.setProperty('--sun-shadow-x', ((72 - sunX) * 0.55 - 6).toFixed(1) + 'px');
-    root.style.setProperty('--sun-shadow-y', (8 + Math.max(0, sunY - 18) * 0.16).toFixed(1) + 'px');
+  /* ---- One sun: a single compositor layer. Its anchor comes from the
+     daypart tokens; a fine pointer drifts it a few pixels (transform only,
+     no CSS-variable writes, so nothing else repaints). ---- */
+  const sun = layer('sun-layer');
+  body.prepend(sun);
+  let sunTX = 0, sunTY = 0, sunX = 0, sunY = 0;
+  function sunTask(dt) {
+    const f = 1 - Math.pow(1 - 0.06, dt / 16.7);
+    sunX += (sunTX - sunX) * f;
+    sunY += (sunTY - sunY) * f;
+    sun.style.transform = 'translate3d(' + sunX.toFixed(1) + 'px,' + sunY.toFixed(1) + 'px,0)';
+    return Math.abs(sunTX - sunX) > 0.2 || Math.abs(sunTY - sunY) > 0.2;
   }
-  document.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-    sunX = 62 + (event.clientX / Math.max(1, window.innerWidth)) * 20;
-    sunY = 10 + (event.clientY / Math.max(1, window.innerHeight)) * 18;
-    if (!sunFrame) sunFrame = window.requestAnimationFrame(paintSun);
-  }, { passive: true });
+  function sunDriftEnabled() { return fineQuery.matches && !reduced; }
+  sun.classList.toggle('is-tracking', sunDriftEnabled());
+  function resetSun() {
+    sunTX = sunTY = sunX = sunY = 0;
+    siteFrame.remove(sunTask);
+    sun.style.transform = '';
+  }
+  // Blur / mouse leaving: glide back to the daypart anchor instead of jumping.
+  function relaxSun() {
+    sunTX = sunTY = 0;
+    if (sunDriftEnabled() && (sunX || sunY)) siteFrame.add(sunTask);
+    else resetSun();
+  }
 
-  /* Theme changes sweep like sunrise/sunset, without moving content. */
-  const sweep = document.createElement('div');
-  sweep.className = 'theme-sun-sweep';
-  sweep.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(sweep);
+  /* ---- Theme change: a sunrise/sunset sweep, content never moves ---- */
+  const sweep = layer('theme-sun-sweep');
+  let sweepAnim = null;
   let lastTheme = root.dataset.theme || 'dark';
-  let sweepTimer = 0;
-  new MutationObserver(() => {
-    const nextTheme = root.dataset.theme || 'dark';
+  document.addEventListener('site-theme-change', (event) => {
+    const nextTheme = (event.detail && event.detail.theme) || root.dataset.theme || 'dark';
     if (nextTheme === lastTheme) return;
     lastTheme = nextTheme;
-    sweep.classList.remove('is-sweeping');
-    void sweep.offsetWidth;
-    sweep.classList.add('is-sweeping');
-    window.clearTimeout(sweepTimer);
-    sweepTimer = window.setTimeout(() => sweep.classList.remove('is-sweeping'), reducedMotion.matches ? 500 : 950);
-  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    sweepAnim = stop(sweepAnim);
+    sweepAnim = reduced
+      ? play(sweep, [{ opacity: 0 }, { opacity: 0.55 }, { opacity: 0 }], { duration: 420, easing: 'ease' })
+      : play(sweep, [
+          { opacity: 0, transform: 'translate3d(-70%,0,0)' },
+          { opacity: 1, transform: 'translate3d(-20%,0,0)', offset: 0.25 },
+          { opacity: 0, transform: 'translate3d(70%,0,0)' }
+        ], { duration: 900 });
+  });
 
-  /* A single light layer slides behind the active category window. */
+  /* ---- Categories: matte niches; the active one is a lit window. One
+     light slides between windows (FLIP on transform, never width). ---- */
   const categories = document.getElementById('categories');
+  let placeCategoryLight = null;
   if (categories) {
     const light = document.createElement('span');
     light.className = 'cat-light';
     light.setAttribute('aria-hidden', 'true');
     categories.prepend(light);
+    let lastBox = null;
+    let lightAnim = null;
     let lightFrame = 0;
-    const paintCategoryLight = () => {
-      lightFrame = 0;
+    let animateNext = false;
+    const measure = () => {
       const active = categories.querySelector('.cat-pill.active');
-      if (!active) {
+      if (!active || !active.offsetWidth) return null;
+      return { x: active.offsetLeft, y: active.offsetTop, w: active.offsetWidth, h: active.offsetHeight };
+    };
+    placeCategoryLight = (animate) => {
+      const box = measure();
+      if (!box) {
+        lightAnim = stop(lightAnim);
         light.classList.remove('is-visible');
+        categories.classList.remove('has-light');
+        lastBox = null;
         return;
       }
-      light.style.width = active.offsetWidth + 'px';
-      light.style.height = active.offsetHeight + 'px';
-      light.style.transform = 'translate(' + active.offsetLeft + 'px,' + active.offsetTop + 'px)';
+      const prev = lastBox;
+      const wasVisible = light.classList.contains('is-visible');
+      light.style.width = box.w + 'px';
+      light.style.height = box.h + 'px';
+      light.style.transform = 'translate3d(' + box.x + 'px,' + box.y + 'px,0)';
       light.classList.add('is-visible');
+      categories.classList.add('has-light');
+      lastBox = box;
+      const moved = prev && (prev.x !== box.x || prev.y !== box.y || prev.w !== box.w);
+      if (!animate || !wasVisible || !moved || reduced) { lightAnim = stop(lightAnim); return; }
+      lightAnim = stop(lightAnim);
+      lightAnim = play(light, [
+        { transform: 'translate3d(' + prev.x + 'px,' + prev.y + 'px,0) scale(' + (prev.w / box.w).toFixed(3) + ',' + (prev.h / box.h).toFixed(3) + ')' },
+        { transform: 'translate3d(' + box.x + 'px,' + box.y + 'px,0) scale(1,1)' }
+      ], { duration: 520 });
     };
-    const queueCategoryLight = () => {
-      if (!lightFrame) lightFrame = window.requestAnimationFrame(paintCategoryLight);
+    const queue = (animate) => {
+      animateNext = animateNext || animate;
+      if (lightFrame) return;
+      lightFrame = window.requestAnimationFrame(() => {
+        lightFrame = 0;
+        const doAnimate = animateNext;
+        animateNext = false;
+        placeCategoryLight(doAnimate);
+      });
     };
-    new MutationObserver(queueCategoryLight).observe(categories, {
+    // Only react to pill changes; the light's own class writes must not
+    // re-trigger the observer (that would spin a rAF loop forever).
+    new MutationObserver((records) => {
+      if (records.some((r) => r.target !== light && r.target !== categories)) queue(true);
+    }).observe(categories, {
       attributes: true, subtree: true, attributeFilter: ['class']
     });
-    categories.addEventListener('click', queueCategoryLight);
-    window.addEventListener('resize', queueCategoryLight, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(queueCategoryLight).observe(categories);
-    queueCategoryLight();
+    if ('ResizeObserver' in window) new ResizeObserver(() => queue(false)).observe(categories);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => queue(false));
+    queue(false);
   }
 
-  /* Lantern cursor states: aperture, image light and text line. */
+  /* ---- Threshold: opening a modal / panel / lightbox is like stepping
+     through a doorway into light. One slit layer, transform + opacity. ---- */
+  const threshold = layer('threshold-light');
+  let thresholdAnim = null;
+  function crossThreshold() {
+    thresholdAnim = stop(thresholdAnim);
+    thresholdAnim = reduced
+      ? play(threshold, [{ opacity: 0 }, { opacity: 0.4 }, { opacity: 0 }], { duration: 360, easing: 'ease' })
+      : play(threshold, [
+          { opacity: 0, transform: 'scale3d(.015,1,1)' },
+          { opacity: 1, transform: 'scale3d(.18,1,1)', offset: 0.3 },
+          { opacity: 0, transform: 'scale3d(1.1,1,1)' }
+        ], { duration: 640 });
+  }
+  ['aboutModal', 'projectModal', 'imageLightbox'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let wasOpen = el.classList.contains('open');
+    new MutationObserver(() => {
+      const isOpen = el.classList.contains('open');
+      if (isOpen === wasOpen) return;
+      wasOpen = isOpen;
+      if (isOpen) crossThreshold();
+      else thresholdAnim = stop(thresholdAnim);
+    }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  /* ---- Lantern cursor: aperture closes on buttons, opens on images,
+     becomes a caret line on inputs. Transform-only, sleeps when still. ---- */
   const cursor = document.getElementById('neonCursor');
+  let cursorEnabled = false;
+  let hideCursor = () => {};
   if (cursor) {
-    document.addEventListener('mouseover', (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (!target) return;
-      const onImage = Boolean(target.closest('img,video,.featured-card,.catalog-card,.project-card,.pm-hero,.pm-gallery-thumb'));
-      const onText = !onImage && Boolean(target.closest('input,textarea,[contenteditable="true"],p,h1,h2,h3,.hero-sub,.closing-sub,.service-item'));
-      cursor.classList.toggle('on-image', onImage);
+    const trails = [];
+    let mx = -200, my = -200, cx = -200, cy = -200;
+    let visible = false;
+    let currentTarget = null;
+    const CLICKABLE = 'a,button,[onclick],[role="button"],label,select,summary,.cat-pill,.suggest-chip,.ai-followup-chip,.project-card,.modal-link,.pm-nav-btn,.tour-bot-avatar,.tour-btn';
+    const MEDIA = 'img,video,.pm-hero,.pm-gallery-thumb,.featured-card-media,.catalog-card-media';
+    const TEXT = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"]';
+    const setState = (target) => {
+      if (target === currentTarget) return;
+      currentTarget = target;
+      const el = target instanceof Element ? target : null;
+      const onText = Boolean(el && el.closest(TEXT));
+      const onImage = !onText && Boolean(el && el.closest(MEDIA));
+      const hovering = !onText && !onImage && Boolean(el && el.closest(CLICKABLE));
       cursor.classList.toggle('on-text', onText);
+      cursor.classList.toggle('on-image', onImage);
+      cursor.classList.toggle('hovering', hovering);
+    };
+    const cursorTask = (dt) => {
+      const f = reduced ? 1 : 1 - Math.pow(1 - 0.32, dt / 16.7);
+      cx += (mx - cx) * f;
+      cy += (my - cy) * f;
+      cursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      let moving = Math.abs(mx - cx) > 0.1 || Math.abs(my - cy) > 0.1;
+      for (let i = 0; i < trails.length; i++) {
+        const t = trails[i];
+        const lead = i === 0 ? { x: cx, y: cy } : trails[i - 1];
+        const tf = 1 - Math.pow(1 - (0.24 - i * 0.04), dt / 16.7);
+        t.x += (lead.x - t.x) * tf;
+        t.y += (lead.y - t.y) * tf;
+        t.el.style.transform = 'translate3d(' + t.x.toFixed(1) + 'px,' + t.y.toFixed(1) + 'px,0)';
+        if (Math.abs(lead.x - t.x) > 0.1 || Math.abs(lead.y - t.y) > 0.1) moving = true;
+      }
+      return moving;
+    };
+    const buildTrails = () => {
+      trails.splice(0).forEach((t) => t.el.remove());
+      if (reduceQuery.matches) return;
+      for (let i = 0; i < 3; i++) {
+        const el = layer('neon-cursor-trail');
+        el.style.setProperty('--trail-i', String(i));
+        trails.push({ el, x: cx, y: cy });
+      }
+    };
+    hideCursor = () => {
+      visible = false;
+      cursor.classList.add('is-hidden');
+      cursor.classList.remove('clicking');
+      body.classList.remove('cursor-visible');
+      currentTarget = null;
+    };
+    const enable = () => {
+      if (cursorEnabled) return;
+      cursorEnabled = true;
+      cursor.style.display = '';
+      body.classList.add('cursor-enabled');
+      cursor.classList.add('is-hidden');
+      buildTrails();
+    };
+    const disable = () => {
+      cursorEnabled = false;
+      hideCursor();
+      siteFrame.remove(cursorTask);
+      trails.splice(0).forEach((t) => t.el.remove());
+      body.classList.remove('cursor-enabled');
+      cursor.style.display = 'none';
+    };
+    const syncCursorSupport = () => {
+      if (fineQuery.matches && !narrowQuery.matches) enable();
+      else disable();
+    };
+    syncCursorSupport();
+    fineQuery.addEventListener?.('change', syncCursorSupport);
+    narrowQuery.addEventListener?.('change', syncCursorSupport);
+    reduceQuery.addEventListener?.('change', () => { if (cursorEnabled) buildTrails(); });
+
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') {
+        if (visible) hideCursor();
+        return;
+      }
+      if (sunDriftEnabled()) {
+        sunTX = ((event.clientX / Math.max(1, window.innerWidth)) - 0.5) * 36;
+        sunTY = ((event.clientY / Math.max(1, window.innerHeight)) - 0.5) * 22;
+        siteFrame.add(sunTask);
+      }
+      if (!cursorEnabled) return;
+      mx = event.clientX;
+      my = event.clientY;
+      if (!visible) {
+        // Appear in place instead of flying in from the last position.
+        visible = true;
+        cx = mx; cy = my;
+        trails.forEach((t) => { t.x = mx; t.y = my; });
+        cursor.classList.remove('is-hidden');
+        body.classList.add('cursor-visible');
+      }
+      setState(event.target);
+      siteFrame.add(cursorTask);
+    }, { passive: true });
+    document.addEventListener('pointerover', (event) => {
+      if (cursorEnabled && event.pointerType === 'mouse') setState(event.target);
+    }, { passive: true });
+    document.addEventListener('pointerdown', (event) => {
+      if (cursorEnabled && event.pointerType === 'mouse') cursor.classList.add('clicking');
+    }, { passive: true });
+    const release = () => cursor.classList.remove('clicking');
+    document.addEventListener('pointerup', release, { passive: true });
+    document.addEventListener('pointercancel', release, { passive: true });
+    document.addEventListener('mouseout', (event) => {
+      if (event.relatedTarget) return;
+      hideCursor();
+      relaxSun();
+    }, { passive: true });
+    // Content can scroll under a still mouse: re-read the target once it settles.
+    let scrollCheck = 0;
+    window.addEventListener('scroll', () => {
+      if (!visible || scrollCheck) return;
+      scrollCheck = window.setTimeout(() => {
+        scrollCheck = 0;
+        if (visible) { currentTarget = null; setState(document.elementFromPoint(mx, my)); }
+      }, 120);
     }, { passive: true });
   }
 
-  /* Touch pool + a short haptic tick where supported. */
-  let lastVibration = 0;
+  /* ---- Touch: a pool of sunlight under the finger. Three reusable
+     layers, so nothing is ever left in the DOM; each pool has a hard
+     lifetime cap and is cleared on scroll, resize, blur and page hide. ---- */
+  const POOL_SIZE = 3;
+  const pools = [];
+  for (let i = 0; i < POOL_SIZE; i++) pools.push({ el: layer('touch-light-pool'), anim: null, id: null, timer: 0, x: 0, y: 0 });
+  let poolCursor = 0;
+  const activeTouches = new Map();
+  const INTERACTIVE = 'a,button,[onclick],[role="button"],label,select,summary,input,textarea';
+  function poolAt(x, y) { return 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)'; }
+  function releasePool(pool, quick) {
+    window.clearTimeout(pool.timer);
+    pool.timer = 0;
+    if (pool.id !== null) activeTouches.delete(pool.id);
+    pool.id = null;
+    if (!pool.anim) return;
+    const from = getComputedStyle(pool.el);
+    const startOpacity = Number(from.opacity) || 0;
+    const startTransform = from.transform && from.transform !== 'none' ? from.transform : poolAt(pool.x, pool.y) + ' scale(.6)';
+    pool.anim = stop(pool.anim);
+    if (startOpacity < 0.02) return;
+    pool.anim = reduced
+      ? play(pool.el, [{ opacity: startOpacity, transform: poolAt(pool.x, pool.y) }, { opacity: 0, transform: poolAt(pool.x, pool.y) }], { duration: quick ? 140 : 320, easing: 'ease-out' })
+      : play(pool.el, [
+          { opacity: startOpacity, transform: startTransform },
+          { opacity: 0, transform: poolAt(pool.x, pool.y) + ' scale(' + (quick ? 0.9 : 1.25) + ')' }
+        ], { duration: quick ? 160 : 460 });
+    if (pool.anim) {
+      const anim = pool.anim;
+      anim.onfinish = () => { anim.cancel(); if (pool.anim === anim) pool.anim = null; };
+    }
+  }
+  function clearPools() { pools.forEach((pool) => { window.clearTimeout(pool.timer); pool.timer = 0; pool.id = null; pool.anim = stop(pool.anim); }); activeTouches.clear(); }
+  function fadePools() { pools.forEach((pool) => { if (pool.anim) releasePool(pool, true); }); }
+
+  // iOS only paints :active feedback when a touch listener exists.
+  document.addEventListener('touchstart', () => {}, { passive: true });
   document.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
-    const pool = document.createElement('span');
-    pool.className = 'touch-light-pool';
-    pool.setAttribute('aria-hidden', 'true');
-    pool.style.left = event.clientX + 'px';
-    pool.style.top = event.clientY + 'px';
-    document.body.appendChild(pool);
-    const heldTimer = window.setTimeout(() => pool.classList.add('is-held'), 320);
-    const cleanup = () => {
-      window.clearTimeout(heldTimer);
-      window.setTimeout(() => pool.remove(), reducedMotion.matches ? 600 : 780);
-      window.removeEventListener('pointerup', cleanup);
-      window.removeEventListener('pointercancel', cleanup);
-    };
-    window.addEventListener('pointerup', cleanup, { passive: true });
-    window.addEventListener('pointercancel', cleanup, { passive: true });
+    if (activeTouches.size >= 1) { fadePools(); return; } // pinch / multi-touch: no pools
+    const pool = pools[poolCursor];
+    poolCursor = (poolCursor + 1) % POOL_SIZE;
+    releasePool(pool, true);
+    pool.anim = stop(pool.anim);
+    pool.x = event.clientX;
+    pool.y = event.clientY;
+    pool.id = event.pointerId;
+    activeTouches.set(event.pointerId, pool);
+    pool.anim = canAnimate ? pool.el.animate(reduced
+      ? [{ opacity: 0, transform: poolAt(pool.x, pool.y) }, { opacity: 0.8, transform: poolAt(pool.x, pool.y) }]
+      : [{ opacity: 0, transform: poolAt(pool.x, pool.y) + ' scale(.3)' }, { opacity: 0.95, transform: poolAt(pool.x, pool.y) + ' scale(.85)' }],
+      { duration: reduced ? 120 : 260, easing: EASE, fill: 'forwards' }) : null;
+    // Long press keeps the pool lit, but never longer than 1.6 s.
+    pool.timer = window.setTimeout(() => releasePool(pool, false), 1600);
+  }, { passive: true });
+  let lastTick = 0;
+  document.addEventListener('pointerup', (event) => {
+    const pool = activeTouches.get(event.pointerId);
+    if (!pool) return;
+    releasePool(pool, false);
+    const target = event.target instanceof Element ? event.target.closest(INTERACTIVE) : null;
     const now = Date.now();
-    if (event.pointerType === 'touch' && navigator.vibrate && now - lastVibration > 300) {
-      lastVibration = now;
-      navigator.vibrate(8);
+    if (target && event.pointerType === 'touch' && navigator.vibrate && now - lastTick > 250) {
+      lastTick = now;
+      try { navigator.vibrate(6); } catch (e) {}
     }
   }, { passive: true });
+  document.addEventListener('pointercancel', (event) => {
+    // The browser took over (scroll / zoom): fade quickly, no tick.
+    const pool = activeTouches.get(event.pointerId);
+    if (pool) releasePool(pool, true);
+  }, { passive: true });
+
+  /* ---- Global cleanup: no effect may outlive its moment. ---- */
+  let scrollFade = 0;
+  window.addEventListener('scroll', () => {
+    if (scrollFade) return;
+    scrollFade = window.requestAnimationFrame(() => { scrollFade = 0; fadePools(); });
+  }, { passive: true });
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) return;
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      clearPools();
+      thresholdAnim = stop(thresholdAnim);
+      if (placeCategoryLight) placeCategoryLight(false);
+    });
+  }, { passive: true });
+  function resetTransient() {
+    clearPools();
+    sweepAnim = stop(sweepAnim);
+    thresholdAnim = stop(thresholdAnim);
+    hideCursor();
+    relaxSun();
+  }
+  window.addEventListener('blur', resetTransient);
+  window.addEventListener('pagehide', resetTransient);
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    resetTransient();
+    setDaypart();
+    if (placeCategoryLight) placeCategoryLight(false);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetTransient();
+    else setDaypart();
+  });
+  const onMotionChange = () => {
+    reduced = reduceQuery.matches;
+    sun.classList.toggle('is-tracking', sunDriftEnabled());
+    resetTransient();
+    if (!sunDriftEnabled()) resetSun();
+  };
+  reduceQuery.addEventListener?.('change', onMotionChange);
+  fineQuery.addEventListener?.('change', onMotionChange);
 })();

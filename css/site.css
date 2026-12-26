@@ -3017,170 +3017,200 @@ button.header-link,.theme-toggle{min-width:var(--btn-m);justify-content:center}
 
 
 /* ============================================================
-   LIGHT SYSTEM (2026-12-27)
-   One sun, material buttons, lit-window categories, lantern
-   cursor, threshold transitions and touch light pools.
+   LIGHT SYSTEM v2 (2026-12-27)
+   One sun · niche buttons · lit-window categories · material
+   chips · lantern cursor · threshold · touch light pools ·
+   daypart temperature.
+   Rules: only transform/opacity animate; every transient layer
+   rests at opacity 0 (JS uses Web Animations, fill:none), so
+   nothing can stay on screen after its moment.
    ============================================================ */
 :root{
-  --light-x:72%; --light-y:18%;
   --sun-rgb:227,162,74; --sun-soft-rgb:242,192,122;
+  --sun-x:80%; --sun-y:6%; --sun-strength:.15;
   --sun-shadow-x:-6px; --sun-shadow-y:10px;
-  --niche-inset:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -12px 22px rgba(0,0,0,.22),inset 10px 0 18px rgba(0,0,0,.10);
-  --niche-lit:inset 0 1px 0 rgba(var(--sun-soft-rgb),.55),inset 0 14px 26px rgba(var(--sun-rgb),.20),inset 0 -10px 20px rgba(0,0,0,.16);
-  --niche-deep:inset 0 3px 8px rgba(0,0,0,.38),inset 0 -6px 14px rgba(var(--sun-rgb),.10);
+  --light-ease:cubic-bezier(.2,.75,.15,1);
+  --light-fast:.16s; --light-mid:.3s; --light-slow:.52s;
+  --window-ink:#2a1c12;
+  --niche-rest:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -10px 18px rgba(0,0,0,.20),inset 8px 0 14px rgba(0,0,0,.08);
+  --niche-lit:inset 0 1px 0 rgba(var(--sun-soft-rgb),.5),inset 0 12px 22px rgba(var(--sun-rgb),.18),inset 0 -8px 16px rgba(0,0,0,.14);
+  --niche-press:inset 0 3px 8px rgba(0,0,0,.36),inset 0 -4px 10px rgba(var(--sun-rgb),.10);
+  --niche-drop:var(--sun-shadow-x) 5px 14px rgba(0,0,0,.14);
 }
-html[data-daypart="morning"]{--sun-rgb:216,190,150;--sun-soft-rgb:238,220,190}
-html[data-daypart="noon"]{--sun-rgb:232,205,166;--sun-soft-rgb:250,236,205}
-html[data-daypart="evening"]{--sun-rgb:227,150,62;--sun-soft-rgb:246,184,96}
-html[data-daypart="night"]{--sun-rgb:205,116,58;--sun-soft-rgb:232,158,92}
+/* Daypart: colour temperature, sun anchor and shadow direction move together. */
+html[data-daypart="morning"]{--sun-rgb:222,186,140;--sun-soft-rgb:244,222,190;--sun-x:16%;--sun-y:12%;--sun-strength:.13;--sun-shadow-x:7px;--sun-shadow-y:9px}
+html[data-daypart="noon"]{--sun-rgb:232,204,162;--sun-soft-rgb:250,236,208;--sun-x:52%;--sun-y:-8%;--sun-strength:.12;--sun-shadow-x:0px;--sun-shadow-y:12px}
+html[data-daypart="evening"]{--sun-rgb:226,146,62;--sun-soft-rgb:246,186,104;--sun-x:86%;--sun-y:14%;--sun-strength:.18;--sun-shadow-x:-9px;--sun-shadow-y:9px}
+html[data-daypart="night"]{--sun-rgb:200,114,60;--sun-soft-rgb:230,160,98;--sun-x:78%;--sun-y:4%;--sun-strength:.10;--sun-shadow-x:-5px;--sun-shadow-y:10px}
 html[data-theme="light"]{
-  --niche-inset:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -12px 22px rgba(105,76,45,.13),inset 10px 0 18px rgba(105,76,45,.07);
-  --niche-lit:inset 0 1px 0 rgba(255,255,255,.95),inset 0 14px 26px rgba(var(--sun-rgb),.24),inset 0 -10px 20px rgba(105,76,45,.10);
-  --niche-deep:inset 0 3px 8px rgba(105,76,45,.28),inset 0 -6px 14px rgba(var(--sun-rgb),.14);
+  --niche-rest:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -10px 18px rgba(105,76,45,.12),inset 8px 0 14px rgba(105,76,45,.06);
+  --niche-lit:inset 0 1px 0 rgba(255,255,255,.95),inset 0 12px 22px rgba(var(--sun-rgb),.22),inset 0 -8px 16px rgba(105,76,45,.09);
+  --niche-press:inset 0 3px 8px rgba(105,76,45,.26),inset 0 -4px 10px rgba(var(--sun-rgb),.14);
+  --niche-drop:var(--sun-shadow-x) 5px 14px rgba(105,76,45,.12);
 }
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at var(--light-x) var(--light-y),rgba(var(--sun-rgb),.16),rgba(var(--sun-rgb),.05) 28%,transparent 58%);
-  transition:background .8s ease;
+
+/* ---- One sun: a single fixed compositor layer ---- */
+.sun-layer{
+  position:fixed;left:var(--sun-x);top:var(--sun-y);z-index:0;pointer-events:none;
+  width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;border-radius:50%;
+  background:radial-gradient(circle closest-side,rgba(var(--sun-rgb),var(--sun-strength)) 0%,rgba(var(--sun-rgb),calc(var(--sun-strength) * .35)) 45%,rgba(var(--sun-rgb),0) 100%);
+  contain:strict;
 }
-.ambient-glow{
-  background:radial-gradient(circle,rgba(var(--sun-rgb),.30) 0%,transparent 70%);
-  transform:translate(calc((var(--light-x) - 72%) * .22),calc((var(--light-y) - 18%) * .22));
-}
-.bg-orb{box-shadow:var(--sun-shadow-x) var(--sun-shadow-y) 48px rgba(var(--sun-rgb),.10)}
-header{box-shadow:var(--sun-shadow-x) 8px 24px rgba(0,0,0,.14)}
+.sun-layer.is-tracking{will-change:transform}
+.ambient-glow{background:radial-gradient(circle,rgba(var(--sun-rgb),.26) 0%,transparent 70%)}
+header{box-shadow:var(--sun-shadow-x) 8px 24px rgba(0,0,0,.12)}
 .project-card,.featured-card,.catalog-card,.ai-answer-container,.chat-input-container{
-  box-shadow:var(--sun-shadow-x) var(--sun-shadow-y) 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(var(--sun-soft-rgb),.10);
+  box-shadow:var(--sun-shadow-x) var(--sun-shadow-y) 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(var(--sun-soft-rgb),.10);
+}
+html[data-theme="light"] :is(.project-card,.featured-card,.catalog-card,.ai-answer-container,.chat-input-container){
+  box-shadow:var(--sun-shadow-x) var(--sun-shadow-y) 30px rgba(105,76,45,.12),inset 0 1px 0 rgba(255,255,255,.7);
 }
 
-/* Theme change: sunlight sweeps across the room. */
+/* ---- Theme change: one sunrise/sunset sweep (JS plays it) ---- */
 .theme-sun-sweep{
-  position:fixed;inset:-12% -35%;z-index:12000;pointer-events:none;opacity:0;
-  background:linear-gradient(100deg,transparent 18%,rgba(var(--sun-rgb),.10) 38%,rgba(var(--sun-soft-rgb),.42) 50%,rgba(var(--sun-rgb),.12) 62%,transparent 82%);
-  transform:translateX(-72%);mix-blend-mode:screen;
+  position:fixed;inset:0;z-index:12000;pointer-events:none;opacity:0;contain:strict;
+  background:linear-gradient(100deg,transparent 22%,rgba(var(--sun-rgb),.12) 40%,rgba(var(--sun-soft-rgb),.32) 50%,rgba(var(--sun-rgb),.12) 60%,transparent 78%);
 }
-.theme-sun-sweep.is-sweeping{animation:sunSweep .9s cubic-bezier(.2,.7,.1,1) both}
-@keyframes sunSweep{0%{opacity:0;transform:translateX(-72%)}18%{opacity:1}100%{opacity:0;transform:translateX(72%)}}
 
-/* Buttons are niches cut into a plaster wall: depth comes from light. */
-:where(button,.header-contact,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta){
-  box-shadow:var(--niche-inset),var(--sun-shadow-x) 6px 18px rgba(0,0,0,.14);
-  transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,opacity .35s ease;
+/* ---- Niche buttons: cut into plaster, lit from inside on hover,
+   pressed deeper on tap. Header Contact keeps its own style. ---- */
+:is(.theme-toggle,.lang-toggle,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta,.featured-arrow,.tour-btn,.modal-close,.pm-close,.tour-dialog-close,.card-expand-btn,.catalog-expand-btn,.pm-gallery-chip){
+  box-shadow:var(--niche-rest),var(--niche-drop);
+  transition:background-color var(--light-mid) ease,border-color var(--light-mid) ease,color var(--light-mid) ease,box-shadow var(--light-fast) ease,opacity var(--light-mid) ease;
+  -webkit-tap-highlight-color:transparent;
 }
-:where(button,.header-contact,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta):hover{
-  box-shadow:var(--niche-lit),var(--sun-shadow-x) 8px 22px rgba(var(--sun-rgb),.16);
+@media (hover:hover){
+  :is(.theme-toggle,.lang-toggle,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta,.featured-arrow,.tour-btn,.modal-close,.pm-close,.tour-dialog-close,.card-expand-btn,.catalog-expand-btn,.pm-gallery-chip):hover{
+    box-shadow:var(--niche-lit),var(--sun-shadow-x) 7px 18px rgba(var(--sun-rgb),.16);
+    transform:none;
+  }
 }
-:where(button,.header-contact,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta):active{
-  box-shadow:var(--niche-deep),var(--sun-shadow-x) 3px 10px rgba(0,0,0,.18);
+:is(.theme-toggle,.lang-toggle,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta,.featured-arrow,.tour-btn,.modal-close,.pm-close,.tour-dialog-close,.card-expand-btn,.catalog-expand-btn,.pm-gallery-chip):active{
+  box-shadow:var(--niche-press),var(--sun-shadow-x) 2px 6px rgba(0,0,0,.16);
+  transition-duration:.06s;
 }
-:where(button,.header-contact,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta):focus-visible{
+:is(.theme-toggle,.lang-toggle,.hero-contact-main,.hero-contact-link,.modal-link,.catalog-cta,.featured-arrow,.tour-btn,.modal-close,.pm-close,.tour-dialog-close,.card-expand-btn,.catalog-expand-btn,.pm-gallery-chip):focus-visible{
   outline:none;
-  box-shadow:inset 0 2px 0 rgba(var(--sun-soft-rgb),.95),inset 0 14px 26px rgba(var(--sun-rgb),.20),0 0 0 3px rgba(var(--sun-rgb),.28);
+  box-shadow:var(--niche-lit),0 0 0 3px rgba(var(--sun-rgb),.5);
 }
-.theme-toggle:hover,.cat-pill:hover,.suggest-chip:hover,.ai-followup-chip:hover,
-.tour-btn-next:hover,.header-contact:hover,.hero-contact-main:hover,.hero-contact-link:hover,
-.modal-link:hover,.catalog-cta:hover,.card-expand-btn:hover,.catalog-expand-btn:hover,
-.modal-close:hover,.pm-close:hover,.tour-dialog-close:hover{transform:none}
-.cat-pill:active,.suggest-chip:active,.ai-followup-chip:active{transform:none}
-.chat-submit:hover,.chat-submit:active{transform:translateY(-50%)}
 .logo,.header-link{background:transparent;box-shadow:none}
-.logo:hover,.header-link:hover{box-shadow:inset 0 -2px 0 rgba(var(--sun-rgb),.75)}
+@media (hover:hover){.logo:hover,.header-link:hover{box-shadow:inset 0 -2px 0 rgba(var(--sun-rgb),.75)}}
 
-/* Category pills: matte plaster, the selected one is a lit window.
-   A single light layer slides from window to window. */
+/* ---- Categories: matte niches, the active one is a lit window.
+   One light (.cat-light) slides between them; it sits above pill
+   backgrounds and below their labels. ---- */
 .categories{position:relative;isolation:isolate}
+.cat-pill,.cat-pill:hover,.cat-pill:active{transform:none}
+.cat-pill{
+  z-index:auto;animation:none;will-change:auto;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.10)),var(--surface-2);
+  box-shadow:var(--niche-rest);
+  transition:border-color var(--light-mid) ease,color var(--light-mid) ease,box-shadow var(--light-fast) ease,background-color var(--light-mid) ease;
+}
+.cat-pill > span{position:relative;z-index:2}
+.cat-pill::before{background:radial-gradient(circle at 50% 0%,rgba(var(--sun-soft-rgb),.7),transparent 72%);opacity:0;transition:opacity var(--light-mid) ease}
+@media (hover:hover){
+  .cat-pill:hover{border-color:rgba(var(--sun-rgb),.55);box-shadow:var(--niche-lit)}
+  .cat-pill:hover::before{opacity:.3}
+}
+.cat-pill:active{box-shadow:var(--niche-press);transition-duration:.06s}
+.cat-pill:focus-visible{box-shadow:var(--niche-lit),0 0 0 3px rgba(var(--sun-rgb),.5)}
+.categories.has-light .cat-pill.active{background:transparent;border-color:rgba(var(--sun-soft-rgb),.75);color:var(--window-ink);box-shadow:none}
+.categories.has-light .cat-pill.active::before{opacity:0}
 .cat-light{
-  position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:var(--radius-pill);
-  background:radial-gradient(circle at var(--light-x) 0%,rgba(var(--sun-soft-rgb),.98),rgba(var(--sun-rgb),.94) 52%,var(--accent) 100%);
-  box-shadow:0 0 24px rgba(var(--sun-rgb),.42),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -12px 20px rgba(0,0,0,.16);
-  opacity:0;transition:transform .55s cubic-bezier(.2,.7,.1,1),width .55s cubic-bezier(.2,.7,.1,1),height .55s cubic-bezier(.2,.7,.1,1),opacity .3s ease;
+  position:absolute;left:0;top:0;z-index:1;pointer-events:none;border-radius:var(--radius-pill);
+  transform-origin:0 0;opacity:0;transition:opacity var(--light-mid) ease;
+  background:linear-gradient(180deg,rgba(var(--sun-soft-rgb),.98),rgba(var(--sun-rgb),.95) 58%,rgba(var(--sun-rgb),.88));
+  box-shadow:0 0 22px rgba(var(--sun-rgb),.38),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 18px rgba(0,0,0,.12);
 }
 .cat-light.is-visible{opacity:1}
-.cat-pill{z-index:1;animation:none;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.10)),var(--surface-2)}
-.cat-pill::before{background:radial-gradient(circle at var(--light-x) 0%,rgba(var(--sun-soft-rgb),.75),transparent 72%);opacity:0}
-.cat-pill:hover::before{opacity:.34}
-.cat-pill.active{background:transparent;border-color:rgba(var(--sun-soft-rgb),.8);color:var(--accent-contrast);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -12px 20px rgba(0,0,0,.14)}
 .cat-pill .pill-count{position:relative;padding-left:var(--space-2)}
 .cat-pill .pill-count::before{content:'';position:absolute;left:0;top:12%;bottom:12%;width:1px;background:currentColor;opacity:.35}
 
-/* Suggestion chips are material samples under raking light. */
+/* ---- Material chips: plaster, olive lime, clay, travertine, walnut.
+   A raking-light sheen crosses once on hover (one direction only). ---- */
 .suggest-chip,.ai-followup-chip{
-  animation:none;
+  position:relative;overflow:hidden;isolation:isolate;animation:none;will-change:auto;-webkit-tap-highlight-color:transparent;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
     linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.08));
-  background-color:var(--surface-2);
+  background-size:140px 140px,100% 100%;background-color:var(--surface-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -6px 12px rgba(0,0,0,.12),var(--sun-shadow-x) 4px 12px rgba(0,0,0,.10);
+  transition:border-color var(--light-mid) ease,color var(--light-mid) ease,box-shadow var(--light-fast) ease,background-color var(--light-mid) ease;
 }
 .suggest-chip:nth-of-type(5n+2),.ai-followup-chip:nth-of-type(5n+2){background-color:rgba(150,152,92,.20)}
 .suggest-chip:nth-of-type(5n+3),.ai-followup-chip:nth-of-type(5n+3){background-color:rgba(154,105,72,.24)}
 .suggest-chip:nth-of-type(5n+4),.ai-followup-chip:nth-of-type(5n+4){background-color:rgba(190,170,145,.20)}
 .suggest-chip:nth-of-type(5n),.ai-followup-chip:nth-of-type(5n){background-color:rgba(112,82,62,.26)}
 .suggest-chip::after,.ai-followup-chip::after{
-  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:linear-gradient(105deg,transparent 12%,rgba(var(--sun-soft-rgb),.42) 48%,transparent 78%);
-  transform:translateX(-65%);transition:opacity .35s ease,transform .55s cubic-bezier(.2,.7,.1,1);
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 15%,rgba(var(--sun-soft-rgb),.38) 50%,transparent 85%);
+  transform:translate3d(-110%,0,0);
+  transition:opacity .2s ease,transform 0s linear .2s;
 }
-.suggest-chip:hover::after,.ai-followup-chip:hover::after{opacity:1;transform:translateX(65%)}
+.suggest-chip:hover,.ai-followup-chip:hover,.cat-pill:hover{transform:none}
+@media (hover:hover){
+  .suggest-chip:hover,.ai-followup-chip:hover{border-color:rgba(var(--sun-rgb),.5);box-shadow:inset 0 1px 0 rgba(var(--sun-soft-rgb),.4),inset 0 -6px 12px rgba(0,0,0,.10),var(--sun-shadow-x) 6px 16px rgba(var(--sun-rgb),.14)}
+  .suggest-chip:hover::after,.ai-followup-chip:hover::after{opacity:1;transform:translate3d(110%,0,0);transition:opacity .2s ease,transform .62s var(--light-ease)}
+}
+.suggest-chip:active,.ai-followup-chip:active{transform:none;box-shadow:var(--niche-press);transition-duration:.06s}
 
-/* Cursor as a lantern / aperture. */
-.neon-cursor{width:34px;height:34px;transition:width .28s ease,height .28s ease,opacity .25s ease}
+/* ---- Lantern cursor: positioned by transform only, states scale the
+   aperture (no width/height/filter animation). ---- */
+body.cursor-enabled:not(.cursor-visible) *{cursor:revert !important}
+.neon-cursor{
+  left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;
+  transform:translate3d(-200px,-200px,0);will-change:transform;
+  transition:opacity var(--light-mid) ease;opacity:1;
+}
+.neon-cursor.is-hidden{opacity:0}
 .neon-cursor-core{
-  background:radial-gradient(circle,rgba(var(--sun-soft-rgb),.98) 0%,rgba(var(--sun-rgb),.58) 38%,transparent 72%);
-  box-shadow:0 0 18px 5px rgba(var(--sun-rgb),.34),0 0 46px 16px rgba(var(--sun-rgb),.14);
+  animation:none;transform:scale(1);opacity:1;
+  transition:transform var(--light-mid) var(--light-ease),opacity var(--light-mid) ease,border-radius var(--light-mid) ease;
+  background:radial-gradient(circle,rgba(var(--sun-soft-rgb),.98) 0%,rgba(var(--sun-rgb),.55) 38%,transparent 72%);
+  box-shadow:0 0 16px 4px rgba(var(--sun-rgb),.30),0 0 40px 12px rgba(var(--sun-rgb),.12);
 }
-.neon-cursor-ring{inset:-7px;border-color:rgba(var(--sun-rgb),.34);box-shadow:0 0 18px rgba(var(--sun-rgb),.14)}
-.neon-cursor.hovering{width:24px;height:24px}
-.neon-cursor.hovering .neon-cursor-core{transform:none;background:radial-gradient(circle,#fff3d6 0%,rgba(var(--sun-rgb),.92) 42%,transparent 74%);box-shadow:0 0 10px 3px rgba(var(--sun-rgb),.72),0 0 30px 9px rgba(var(--sun-rgb),.28)}
-.neon-cursor.hovering .neon-cursor-ring{inset:-4px;border-color:rgba(var(--sun-soft-rgb),.72)}
-.neon-cursor.on-image{width:64px;height:64px}
-.neon-cursor.on-image .neon-cursor-core{background:radial-gradient(circle,rgba(255,243,214,.72),rgba(var(--sun-rgb),.28) 48%,transparent 74%);box-shadow:0 0 34px 14px rgba(var(--sun-rgb),.22)}
-.neon-cursor.on-image .neon-cursor-ring{inset:-5px;opacity:.45}
-.neon-cursor.on-text{width:3px;height:30px}
-.neon-cursor.on-text .neon-cursor-core{border-radius:var(--radius-pill);background:rgba(var(--sun-soft-rgb),.95);box-shadow:0 0 10px 2px rgba(var(--sun-rgb),.45)}
-.neon-cursor.on-text .neon-cursor-ring{opacity:0}
-.neon-cursor.clicking .neon-cursor-core{transform:none;filter:brightness(1.35)}
-.neon-cursor-trail{background:rgba(var(--sun-rgb),.42);box-shadow:0 0 10px 2px rgba(var(--sun-rgb),.20)}
+.neon-cursor-ring{
+  inset:-6px;animation:none;transform:scale(1);opacity:.9;
+  border:1px solid rgba(var(--sun-rgb),.36);box-shadow:0 0 16px rgba(var(--sun-rgb),.12);
+  transition:transform var(--light-mid) var(--light-ease),opacity var(--light-mid) ease,border-color var(--light-mid) ease;
+}
+.neon-cursor-ring::before{display:none}
+.neon-cursor.hovering .neon-cursor-core{transform:scale(.62);background:radial-gradient(circle,#fff3d6 0%,rgba(var(--sun-rgb),.92) 42%,transparent 74%)}
+.neon-cursor.hovering .neon-cursor-ring{transform:scale(.74);border-color:rgba(var(--sun-soft-rgb),.8);opacity:1}
+.neon-cursor.on-image .neon-cursor-core{transform:scale(1.9);opacity:.5}
+.neon-cursor.on-image .neon-cursor-ring{transform:scale(1.7);opacity:.45}
+.neon-cursor.on-text .neon-cursor-core{transform:scale(.09,.9);border-radius:2px;opacity:.95}
+.neon-cursor.on-text .neon-cursor-ring{transform:scale(.5);opacity:0}
+.neon-cursor.clicking .neon-cursor-core{transform:scale(.45);transition-duration:.08s}
+.neon-cursor.clicking .neon-cursor-ring{transform:scale(.56);transition-duration:.08s}
+.neon-cursor-trail{
+  left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
+  transform:translate3d(-200px,-200px,0);will-change:transform;
+  opacity:calc(.32 - var(--trail-i,0) * .09);transition:opacity var(--light-mid) ease;
+  background:rgba(var(--sun-rgb),.5);box-shadow:0 0 8px 2px rgba(var(--sun-rgb),.18);
+}
+body:not(.cursor-visible) .neon-cursor-trail{opacity:0}
 
-/* Modal / lightbox: crossing a threshold into light. */
-.modal-overlay,.project-overlay,.image-lightbox{isolation:isolate}
-.modal-overlay::before,.project-overlay::before,.image-lightbox::before{
-  content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;z-index:4;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,transparent,rgba(var(--sun-soft-rgb),.98),transparent);
-  box-shadow:0 0 34px 12px rgba(var(--sun-rgb),.42);transform:translateX(-50%) scaleY(.72);
-}
-.modal-overlay.open::before,.project-overlay.open::before,.image-lightbox.open::before{animation:thresholdSlit .72s cubic-bezier(.2,.7,.1,1) both}
-@keyframes thresholdSlit{0%{opacity:0;transform:translateX(-50%) scaleY(.55)}28%{opacity:1}100%{opacity:0;transform:translateX(-50%) scaleY(1.04);width:46vw}}
-.modal-overlay.open .modal,.project-overlay.open .project-modal{animation:thresholdEnter .68s cubic-bezier(.2,.7,.1,1) both}
-.image-lightbox.open img,.image-lightbox.open video{animation:thresholdEnter .68s cubic-bezier(.2,.7,.1,1) both}
-@keyframes thresholdEnter{
-  0%{clip-path:inset(0 49.5% 0 49.5%);filter:brightness(1.55) saturate(.82)}
-  55%{filter:brightness(1.18) saturate(.94)}
-  100%{clip-path:inset(0 0 0 0);filter:brightness(1) saturate(1)}
+/* ---- Threshold: a doorway of light opens when a dialog opens ---- */
+.threshold-light{
+  position:fixed;inset:0;z-index:11050;pointer-events:none;opacity:0;contain:strict;transform:scale3d(.015,1,1);
+  background:linear-gradient(90deg,transparent 0%,rgba(var(--sun-rgb),.08) 32%,rgba(var(--sun-soft-rgb),.42) 50%,rgba(var(--sun-rgb),.08) 68%,transparent 100%);
 }
 
-/* Touch leaves a pool of sunlight on the floor. */
+/* ---- Touch: a pool of sunlight (3 reusable layers, JS-driven) ---- */
 .touch-light-pool{
-  position:fixed;z-index:11900;width:118px;height:118px;border-radius:50%;pointer-events:none;
-  transform:translate(-50%,-50%) scale(.28);opacity:0;mix-blend-mode:screen;
-  background:radial-gradient(circle,rgba(255,243,214,.88) 0%,rgba(var(--sun-rgb),.42) 38%,rgba(var(--sun-rgb),.12) 62%,transparent 74%);
-  animation:touchPool .72s cubic-bezier(.2,.7,.1,1) both;
+  position:fixed;left:0;top:0;z-index:11900;width:120px;height:120px;margin:-60px 0 0 -60px;
+  border-radius:50%;pointer-events:none;opacity:0;contain:strict;
+  transform:translate3d(-400px,-400px,0);
+  background:radial-gradient(circle,rgba(255,243,214,.55) 0%,rgba(var(--sun-rgb),.30) 36%,rgba(var(--sun-rgb),.10) 60%,transparent 72%);
 }
-.touch-light-pool.is-held{animation-duration:1.15s;filter:brightness(1.28)}
-@keyframes touchPool{0%{opacity:0;transform:translate(-50%,-50%) scale(.28)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.22)}}
+html[data-theme="light"] .touch-light-pool{background:radial-gradient(circle,rgba(var(--sun-rgb),.40) 0%,rgba(var(--sun-rgb),.18) 40%,transparent 70%)}
 
 @media (prefers-reduced-motion:reduce){
-  .theme-sun-sweep{transform:none;transition:opacity .45s ease}
-  .theme-sun-sweep.is-sweeping{animation:none;opacity:.34}
-  .cat-light{transition:opacity .25s ease}
-  .suggest-chip::after,.ai-followup-chip::after{transform:none;transition:opacity .25s ease}
-  .suggest-chip:hover::after,.ai-followup-chip:hover::after{transform:none}
-  .modal-overlay.open::before,.project-overlay.open::before,.image-lightbox.open::before{animation:none;opacity:.5;width:2px;transform:translateX(-50%)}
-  .modal-overlay.open .modal,.project-overlay.open .project-modal,
-  .image-lightbox.open img,.image-lightbox.open video{animation:thresholdBrightness .45s ease both;clip-path:none}
-  @keyframes thresholdBrightness{from{filter:brightness(1.28)}to{filter:brightness(1)}}
-  .touch-light-pool{animation:touchPoolFade .55s ease both;transform:translate(-50%,-50%) scale(1)}
-  @keyframes touchPoolFade{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
-  .neon-cursor,.neon-cursor-core,.neon-cursor-ring{transition:opacity .2s ease,filter .2s ease}
+  .suggest-chip::after,.ai-followup-chip::after{transform:none !important;transition:opacity .2s ease !important}
+  .cat-light{transition:opacity .2s ease}
+  .neon-cursor-core,.neon-cursor-ring{transition:opacity .15s ease,border-color .15s ease}
 }
 
 html{background:var(--bg)}
