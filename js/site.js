@@ -372,7 +372,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226c';
+    s.src = 'js/interior-story-images.js?v=20261226l';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -3051,8 +3051,8 @@ function applyCategoryFilter(catId, options = {}) {
     });
   }
   applySeoMeta(buildCategorySeoMeta(normalizedCatId));
-  if (normalizedCatId === 'architecture' && typeof window.mountInteriorStory === 'function') {
-    window.mountInteriorStory();
+  if (normalizedCatId === 'architecture' && typeof window.mountInteriorCatalog === 'function') {
+    window.mountInteriorCatalog();
   }
 }
 
@@ -4108,12 +4108,6 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function animate() {
     if (prefersReducedMotion.matches) return;
-    // Story on screen: canvas is hidden behind it; skip the redraw
-    // entirely so scrolling stays smooth.
-    if (document.documentElement.classList.contains('story-snap')) {
-      requestAnimationFrame(animate);
-      return;
-    }
     ctx.clearRect(0, 0, w, h);
     time += 0.016;
     const hero = document.querySelector('.hero');
