@@ -2935,3 +2935,15 @@ button.header-link{font-family:var(--font-mono);font-size:.66rem;letter-spacing:
   .theme-toggle{padding:4px}
   .theme-toggle-icon{width:20px;height:20px}
 }
+
+/* Search above Selected work */
+.hero{padding-bottom:34px}
+.chat-input-wrap{animation-delay:.4s}
+.suggested{padding-bottom:38px;animation-delay:.5s}
+.featured-projects{margin-top:0;margin-bottom:48px}
+.categories{animation-delay:.75s;padding-bottom:28px}
+@media (max-width:768px){
+  .hero{padding-bottom:26px}
+  .suggested{padding-bottom:32px}
+  .featured-projects{margin-bottom:42px}
+}

@@ -102,7 +102,7 @@
     document.documentElement.dataset.lang = lang;
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226ar" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226as" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -352,32 +352,6 @@
     </div>
   </section>
 
-<section class="featured-projects" id="featuredProjects" aria-label="Featured projects" data-i18n-aria="featuredProjects">
-    <div class="featured-head">
-      <span class="featured-eyebrow" data-i18n="selectedWork">Selected work</span>
-      <span class="featured-note featured-hint" id="featuredHint" data-i18n-html="swipeExplore">Swipe to explore <span aria-hidden="true">→</span></span>
-      <span class="featured-controls">
-        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects" data-i18n-aria="previousProjects">←</button>
-        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects" data-i18n-aria="nextProjects">→</button>
-      </span>
-    </div>
-    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways" data-i18n-aria="selectedProjectsScroll"></div>
-    <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
-  </section>
-
-  <!-- =========== TOUR BOT (below hero) =========== -->
-  <div class="tour-bot" id="tourBot">
-    <button class="tour-bot-avatar" type="button" onclick="startTour()" aria-label="Start quick tour" data-i18n-aria="startTour">
-      <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7v1H3v-1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2H5zm4 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
-    </button>
-  </div>
-
-  <div class="categories" id="categories">
-    <button class="cat-pill" data-cat="vr-ar" onclick="filterCategory(this)"><span data-i18n="catVr">VR / AR</span> <span class="pill-count">0</span></button>
-    <button class="cat-pill" data-cat="ai" onclick="filterCategory(this)"><span data-i18n="catAi">AI</span> <span class="pill-count">0</span></button>
-    <button class="cat-pill" data-cat="architecture" onclick="filterCategory(this)"><span data-i18n="catInterior">Interior Design</span> <span class="pill-count">0</span></button>
-  </div>
-
   <div class="chat-input-wrap">
     <div class="chat-input-container">
       <input class="chat-input" id="chatInput" type="text"
@@ -401,6 +375,7 @@
     <button class="suggest-chip" onclick="usePrompt(this)">Who is Fatih?</button>
     <button class="suggest-chip" onclick="usePrompt(this)">Contact details</button>
   </div>
+
 
 
   <section class="ai-answer-container" id="aiAnswerContainer" aria-live="polite" hidden>
@@ -434,6 +409,33 @@
     </div>
   </section>
 
+
+<section class="featured-projects" id="featuredProjects" aria-label="Featured projects" data-i18n-aria="featuredProjects">
+    <div class="featured-head">
+      <span class="featured-eyebrow" data-i18n="selectedWork">Selected work</span>
+      <span class="featured-note featured-hint" id="featuredHint" data-i18n-html="swipeExplore">Swipe to explore <span aria-hidden="true">→</span></span>
+      <span class="featured-controls">
+        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects" data-i18n-aria="previousProjects">←</button>
+        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects" data-i18n-aria="nextProjects">→</button>
+      </span>
+    </div>
+    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways" data-i18n-aria="selectedProjectsScroll"></div>
+    <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
+  </section>
+
+  <!-- =========== TOUR BOT (below hero) =========== -->
+  <div class="tour-bot" id="tourBot">
+    <button class="tour-bot-avatar" type="button" onclick="startTour()" aria-label="Start quick tour" data-i18n-aria="startTour">
+      <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7v1H3v-1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2H5zm4 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+    </button>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="cat-pill" data-cat="vr-ar" onclick="filterCategory(this)"><span data-i18n="catVr">VR / AR</span> <span class="pill-count">0</span></button>
+    <button class="cat-pill" data-cat="ai" onclick="filterCategory(this)"><span data-i18n="catAi">AI</span> <span class="pill-count">0</span></button>
+    <button class="cat-pill" data-cat="architecture" onclick="filterCategory(this)"><span data-i18n="catInterior">Interior Design</span> <span class="pill-count">0</span></button>
+  </div>
+
   <div class="response-area" id="responseArea">
     <div class="initial-state" id="initialState" data-i18n-html="initialState">
       Select a category or type a query to explore projects. Press <span class="keystroke">Enter</span> to search.
@@ -461,8 +463,8 @@
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226ar" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226ar" defer></script>
-<script src="js/interior-story.js?v=20261226ar" defer></script>
+<script src="js/site.js?v=20261226as" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226as" defer></script>
+<script src="js/interior-story.js?v=20261226as" defer></script>
 </body>
 </html>
