@@ -2919,3 +2919,21 @@ header{padding-top:20px;padding-bottom:20px}
   button.logo{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.03em;text-transform:uppercase}
   button.header-link{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.02em;text-transform:uppercase}
 }
+
+/* --- Header type scale: compact and balanced --- */
+header{padding:14px 36px}
+button.logo{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+button.header-link{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.header-meta{gap:20px;flex-wrap:nowrap}
+.header-contact{font-size:.62rem;padding:7px 14px;white-space:nowrap}
+.theme-toggle{font-size:.6rem;padding:5px 10px;gap:7px}
+.theme-toggle-icon{width:20px;height:20px}
+@media (max-width:768px){
+  header{padding:10px 12px;gap:6px}
+  button.logo{font-size:.52rem;letter-spacing:.025em}
+  .header-meta{gap:6px}
+  button.header-link{font-size:.5rem;letter-spacing:.015em}
+  .header-contact{font-size:.5rem;padding:5px 8px}
+  .theme-toggle{padding:4px}
+  .theme-toggle-icon{width:19px;height:19px}
+}
