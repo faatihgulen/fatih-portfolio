@@ -2991,6 +2991,9 @@ function applyCategoryFilter(catId, options = {}) {
     });
   }
   applySeoMeta(buildCategorySeoMeta(normalizedCatId));
+  if (normalizedCatId === 'architecture' && typeof window.mountInteriorStory === 'function') {
+    window.mountInteriorStory();
+  }
 }
 
 function generateResponse(query, count) {
