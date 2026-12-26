@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226g';
+      s.src = 'js/interior-story-images.js?v=20261226h';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -80,20 +80,23 @@
       }
       var card = cards[i];
       if (card) {
-        // Text tucks away under the image as its step ends (slides
-        // down, clipped from the top, fading); the next text rises
-        // in from below. Transform/opacity/clip only, no jank.
+        // Text slides UP and tucks under the image: the card moves
+        // up by its full height while a top clip anchored at its
+        // settled top edge eats it, so it reads as sliding behind
+        // the photo. The next card emerges the same way in reverse,
+        // sliding down out from under the image. e = visible share.
         var cd = Math.abs(d);
-        var e = smooth(cd / 0.85);
-        var ty2 = d > 0 ? e * (mobile ? 200 : 120) : e * 72;
-        card.style.opacity = (d > 0
-          ? 1 - smooth((cd - 0.05) / 0.35)
-          : 1 - smooth((cd - 0.18) / 0.5)).toFixed(3);
-        card.style.transform = 'translateY(' + ty2.toFixed(1) + 'px) scale(' + (1 - e * 0.02).toFixed(3) + ')';
-        card.style.clipPath = d > 0
-          ? 'inset(' + (e * 55).toFixed(1) + '% 0 0 0)'
-          : 'inset(0 0 ' + (e * 35).toFixed(1) + '% 0)';
-        card.style.pointerEvents = i === active ? 'auto' : 'none';
+        var e = 1 - smooth((cd - 0.10) / 0.48);
+        var h = card.offsetHeight || 300;
+        card.style.opacity = smooth(e / 0.4).toFixed(3);
+        card.style.visibility = e <= 0.001 ? 'hidden' : 'visible';
+        card.style.transform = 'translateY(' + (-(1 - e) * h).toFixed(1) + 'px) scale(' + (1 - (1 - e) * 0.03).toFixed(3) + ')';
+        // Mobile: the card is literally behind the image band
+        // (z-index), so the photo itself occludes it — no clip.
+        // Desktop full-bleed: anchored top clip fakes the tuck.
+        card.style.clipPath = mobile ? 'none' : 'inset(' + ((1 - e) * 100).toFixed(1) + '% 0 0 0)';
+        card.style.zIndex = i === active ? 2 : 1;
+        card.style.pointerEvents = i === active && e > 0.6 ? 'auto' : 'none';
       }
       if (dots[i]) dots[i].classList.toggle('active', i === active);
     }
@@ -113,11 +116,14 @@
       return '<img class="story-img" data-i="' + i + '" src="' + (images[s.img] || '') + '" alt="' + s.kicker + '" decoding="async" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>';
     }).join('');
     var stepsHtml = STEPS.map(function (s, i) {
-      return '<div class="story-step" data-i="' + i + '"><article class="story-card' + (i % 2 ? ' right' : '') + '">' +
+      return '<div class="story-step" data-i="' + i + '"></div>';
+    }).join('');
+    var cardsHtml = STEPS.map(function (s, i) {
+      return '<article class="story-card' + (i % 2 ? ' right' : '') + '" data-i="' + i + '">' +
         '<div class="story-kicker"><span>' + s.chapter + '</span>' + s.kicker + '</div>' +
         '<h3>' + s.title + '</h3><p>' + s.text + '</p>' +
         '<button type="button" class="story-cta" onclick="' + (s.ctaAction ? s.ctaAction + '()' : 'openProject(\'' + s.project + '\')') + '">' + s.cta + ' <span aria-hidden="true">→</span></button>' +
-        '</article></div>';
+        '</article>';
     }).join('');
     var dotsHtml = STEPS.map(function (s, i) {
       return '<button type="button" class="story-dot" data-i="' + i + '" aria-label="Go to ' + s.kicker + '"></button>';
@@ -125,6 +131,7 @@
     section.innerHTML =
       '<div class="story-stage">' + stageImgs +
       '<div class="story-vignette"></div>' +
+      '<div class="story-cards">' + cardsHtml + '</div>' +
       '<div class="story-head"><span>Interior Design</span><span class="story-counter">01 / 04</span></div>' +
       '<div class="story-progress"><div class="story-progress-bar"></div></div>' +
       '<div class="story-dots">' + dotsHtml + '</div>' +
