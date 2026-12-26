@@ -479,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226y';
+    s.src = 'js/interior-story-images.js?v=20261226z';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -714,6 +714,7 @@ const galleryConfig = {
   ],
   p13: [
     'story:dollvetFacade',
+    'story:dollvetRealFacade',
     'images/Architecture/Dollvet/9c55d376-8336-49a0-83d9-45f38b9067a3_rw_1920.webp',
     'story:meeting',
     'story:lounge',
