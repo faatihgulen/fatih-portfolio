@@ -2945,12 +2945,12 @@ button.header-link{font-family:var(--font-mono);font-size:var(--text-11);letter-
   .theme-toggle-icon{width:20px;height:20px}
 }
 
-/* Search and categories above Selected work */
+/* Categories first, then search, above Selected work */
 .hero{padding-bottom:var(--space-8)}
-.chat-input-wrap{animation-delay:.4s}
-.suggested{padding-bottom:var(--space-8);animation-delay:.5s}
+.categories{animation-delay:.35s;padding-bottom:var(--space-6)}
+.chat-input-wrap{animation-delay:.45s}
+.suggested{padding-bottom:var(--space-8);animation-delay:.55s}
 .featured-projects{margin-top:0;margin-bottom:var(--space-12)}
-.categories{animation-delay:.6s;padding-bottom:var(--space-8)}
 @media (max-width:768px){
   .hero{padding-bottom:var(--space-6)}
   .suggested{padding-bottom:var(--space-8)}
@@ -3019,7 +3019,7 @@ button.header-link,.theme-toggle{min-width:var(--btn-m);justify-content:center}
 /* ============================================================
    LIGHT SYSTEM v2 (2026-12-27)
    One sun · niche buttons · lit-window categories · material
-   chips · lantern cursor · threshold · touch light pools ·
+   chips · lantern cursor · depth opening · touch light pools ·
    daypart temperature.
    Rules: only transform/opacity animate; every transient layer
    rests at opacity 0 (JS uses Web Animations, fill:none), so
@@ -3192,10 +3192,20 @@ body.cursor-enabled:not(.cursor-visible) *{cursor:revert !important}
 }
 body:not(.cursor-visible) .neon-cursor-trail{opacity:0}
 
-/* ---- Threshold: a doorway of light opens when a dialog opens ---- */
-.threshold-light{
-  position:fixed;inset:0;z-index:11050;pointer-events:none;opacity:0;contain:strict;transform:scale3d(.015,1,1);
-  background:linear-gradient(90deg,transparent 0%,rgba(var(--sun-rgb),.08) 32%,rgba(var(--sun-soft-rgb),.42) 50%,rgba(var(--sun-rgb),.08) 68%,transparent 100%);
+/* ---- Depth opening: broad warm light crosses the material as the
+   dialog comes forward out of the room's depth (JS-driven). ---- */
+.depth-light-wash{
+  position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;border-radius:inherit;contain:strict;
+  background:
+    radial-gradient(circle at 22% 10%,rgba(255,243,214,.5),rgba(var(--sun-rgb),.24) 36%,transparent 70%),
+    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.2),transparent 58%);
+  mix-blend-mode:screen;
+}
+html[data-theme="light"] .depth-light-wash{
+  background:
+    radial-gradient(circle at 22% 10%,rgba(255,250,238,.72),rgba(var(--sun-rgb),.2) 38%,transparent 72%),
+    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.24),transparent 58%);
+  mix-blend-mode:normal;
 }
 
 /* ---- Touch: a pool of sunlight (3 reusable layers, JS-driven) ---- */

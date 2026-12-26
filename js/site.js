@@ -265,6 +265,8 @@ function applyLanguage(lang, options = {}) {
   }
   const privacyLink = document.getElementById('privacyLink');
   if (privacyLink) privacyLink.setAttribute('href', nextLang === 'de' ? '/datenschutz.html' : '/privacy.html');
+  const legalNoticeLink = document.getElementById('legalNoticeLink');
+  if (legalNoticeLink) legalNoticeLink.setAttribute('href', nextLang === 'de' ? '/impressum.html' : '/legal-notice.html');
   syncThemeToggle(getActiveTheme());
   if (typeof catLabels !== 'undefined') {
     catLabels.architecture = t('catInterior');
@@ -4992,19 +4994,94 @@ const siteFrame = (function() {
     queue(false);
   }
 
-  /* ---- Threshold: opening a modal / panel / lightbox is like stepping
-     through a doorway into light. One slit layer, transform + opacity. ---- */
-  const threshold = layer('threshold-light');
-  let thresholdAnim = null;
-  function crossThreshold() {
-    thresholdAnim = stop(thresholdAnim);
-    thresholdAnim = reduced
-      ? play(threshold, [{ opacity: 0 }, { opacity: 0.4 }, { opacity: 0 }], { duration: 360, easing: 'ease' })
-      : play(threshold, [
-          { opacity: 0, transform: 'scale3d(.015,1,1)' },
-          { opacity: 1, transform: 'scale3d(.18,1,1)', offset: 0.3 },
-          { opacity: 0, transform: 'scale3d(1.1,1,1)' }
-        ], { duration: 640 });
+  /* ---- Depth opening: a project arrives like entering a room.
+     The surface comes forward from dimmer, cooler depth; the hero
+     settles with parallax and a broad warm wash crosses the material.
+     No slit, no line: light, scale and perspective do the work. ---- */
+  let depthAnims = [];
+  let depthWash = null;
+  function stopDepthOpening() {
+    depthAnims.forEach((anim) => stop(anim));
+    depthAnims = [];
+    if (depthWash) { depthWash.remove(); depthWash = null; }
+  }
+  function addDepthAnim(el, frames, options) {
+    if (!el) return null;
+    const anim = play(el, frames, options);
+    if (anim) depthAnims.push(anim);
+    return anim;
+  }
+  function playDepthOpening(el) {
+    stopDepthOpening();
+    const isLightbox = el.id === 'imageLightbox';
+    const dialog = isLightbox ? el : el.querySelector('.project-modal,.modal');
+    if (!dialog) return;
+    const media = isLightbox
+      ? Array.from(el.querySelectorAll('img,video')).find((node) => node.style.display !== 'none')
+      : dialog.querySelector('.pm-hero-img,.pm-hero-video,.modal-avatar img');
+    const surface = isLightbox && media ? media : dialog;
+
+    if (reduced) {
+      addDepthAnim(surface, [{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      return;
+    }
+
+    depthWash = layer('depth-light-wash', dialog);
+    const wash = depthWash;
+    const washAnim = addDepthAnim(wash, [
+      { opacity: 0, transform: 'translate3d(-16%,-10%,0) scale(1.18)' },
+      { opacity: 0.95, transform: 'translate3d(0,0,0) scale(1.04)', offset: 0.42 },
+      { opacity: 0, transform: 'translate3d(13%,9%,0) scale(1)' }
+    ], { duration: 920 });
+    if (washAnim) {
+      washAnim.onfinish = () => {
+        washAnim.cancel();
+        if (depthWash === wash) { wash.remove(); depthWash = null; }
+      };
+    } else if (depthWash === wash) {
+      wash.remove();
+      depthWash = null;
+    }
+
+    addDepthAnim(surface, [
+      {
+        opacity: 0.16,
+        transformOrigin: '50% 42%',
+        transform: 'perspective(1300px) translate3d(0,36px,-130px) rotateX(4.5deg) scale(.94)',
+        filter: 'brightness(.66) saturate(.76)'
+      },
+      {
+        opacity: 1,
+        transformOrigin: '50% 42%',
+        transform: 'perspective(1300px) translate3d(0,-4px,20px) rotateX(-.6deg) scale(1.008)',
+        filter: 'brightness(1.07) saturate(1.05)',
+        offset: 0.68
+      },
+      {
+        opacity: 1,
+        transformOrigin: '50% 42%',
+        transform: 'perspective(1300px) translate3d(0,0,0) rotateX(0deg) scale(1)',
+        filter: 'brightness(1) saturate(1)'
+      }
+    ], { duration: 800 });
+
+    if (!isLightbox && media) {
+      addDepthAnim(media, [
+        { transform: 'scale(1.13) translate3d(0,-14px,0)', filter: 'brightness(.8) saturate(.86)' },
+        { transform: 'scale(1.015) translate3d(0,2px,0)', filter: 'brightness(1.05) saturate(1.03)', offset: 0.72 },
+        { transform: 'scale(1) translate3d(0,0,0)', filter: 'brightness(1) saturate(1)' }
+      ], { duration: 980, delay: 40, fill: 'backwards' });
+    }
+
+    const reveals = isLightbox
+      ? el.querySelectorAll('.image-lightbox-nav,.image-lightbox-close,.image-lightbox-counter,.image-lightbox-hint')
+      : dialog.querySelectorAll('.pm-body,.modal-header,.modal-body');
+    reveals.forEach((node, index) => {
+      addDepthAnim(node, [
+        { opacity: 0, transform: 'translate3d(0,18px,0)' },
+        { opacity: 1, transform: 'translate3d(0,0,0)' }
+      ], { duration: 620, delay: 150 + index * 80, fill: 'backwards' });
+    });
   }
   ['aboutModal', 'projectModal', 'imageLightbox'].forEach((id) => {
     const el = document.getElementById(id);
@@ -5014,8 +5091,8 @@ const siteFrame = (function() {
       const isOpen = el.classList.contains('open');
       if (isOpen === wasOpen) return;
       wasOpen = isOpen;
-      if (isOpen) crossThreshold();
-      else thresholdAnim = stop(thresholdAnim);
+      if (isOpen) playDepthOpening(el);
+      else stopDepthOpening();
     }).observe(el, { attributes: true, attributeFilter: ['class'] });
   });
 
@@ -5235,14 +5312,13 @@ const siteFrame = (function() {
     resizeFrame = window.requestAnimationFrame(() => {
       resizeFrame = 0;
       clearPools();
-      thresholdAnim = stop(thresholdAnim);
       if (placeCategoryLight) placeCategoryLight(false);
     });
   }, { passive: true });
   function resetTransient() {
     clearPools();
     sweepAnim = stop(sweepAnim);
-    thresholdAnim = stop(thresholdAnim);
+    stopDepthOpening();
     hideCursor();
     relaxSun();
   }
