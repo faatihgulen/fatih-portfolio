@@ -27,7 +27,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226l';
+      s.src = 'js/interior-story-images.js?v=20261226m';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -51,6 +51,7 @@
         '<div class="catalog-media">' +
           '<img src="' + imgSrc(item) + '" alt="' + item.name + ' — ' + item.kind + '" decoding="async" draggable="false">' +
           '<span class="catalog-year">' + item.year + '</span>' +
+          '<button type="button" class="catalog-expand-btn" data-expand="' + item.project + '" aria-label="View ' + item.name + ' fullscreen">⤢</button>' +
         '</div>' +
         '<div class="catalog-body">' +
           '<div class="catalog-kicker"><span>' + item.index + '</span>' + item.kind + '</div>' +
@@ -177,8 +178,16 @@
     track.addEventListener('pointerleave', endDrag);
 
     cards.forEach(function (card) {
-      card.addEventListener('click', function () {
+      card.addEventListener('click', function (e) {
         if (dragMoved) return;
+        var expandBtn = e.target.closest ? e.target.closest('[data-expand]') : null;
+        if (expandBtn) {
+          e.stopPropagation();
+          var item = ITEMS.filter(function (it) { return it.project === expandBtn.dataset.expand; })[0];
+          var src = item ? (item.img.indexOf('/') !== -1 ? item.img : 'story:' + item.img) : '';
+          if (typeof window.openProjectLightbox === 'function') window.openProjectLightbox(expandBtn.dataset.expand, src);
+          return;
+        }
         if (typeof window.openProject === 'function') window.openProject(card.dataset.project);
       });
     });

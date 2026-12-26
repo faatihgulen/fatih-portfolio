@@ -106,7 +106,7 @@
     document.documentElement.dataset.theme = getGermanyTheme(new Date());
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226l" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226m" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -218,7 +218,9 @@
   <button class="image-lightbox-nav prev" id="imageLightboxPrev" onclick="navImageLightbox(-1)" aria-label="Previous image">&#8249;</button>
   <button class="image-lightbox-nav next" id="imageLightboxNext" onclick="navImageLightbox(1)" aria-label="Next image">&#8250;</button>
   <button class="image-lightbox-close" onclick="closeImageLightbox()" aria-label="Close image viewer">&times;</button>
-  <img id="imageLightboxImg" src="" alt="Expanded preview">
+  <div class="image-lightbox-counter" id="imageLightboxCounter"></div>
+  <div class="image-lightbox-hint">Double-tap or pinch to zoom &middot; swipe for next</div>
+  <img id="imageLightboxImg" src="" alt="Expanded preview" draggable="false">
   <video id="imageLightboxVideo" controls playsinline style="display:none;"></video>
 </div>
 
@@ -376,8 +378,8 @@
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226l" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226l" defer></script>
-<script src="js/interior-story.js?v=20261226l" defer></script>
+<script src="js/site.js?v=20261226m" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226m" defer></script>
+<script src="js/interior-story.js?v=20261226m" defer></script>
 </body>
 </html>

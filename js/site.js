@@ -131,7 +131,8 @@ function closeAbout() {
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    closeImageLightbox();
+    const lb = document.getElementById('imageLightbox');
+    if (lb && lb.classList.contains('open')) { closeImageLightbox(); return; }
     closeAbout();
     closeProject();
     return;
@@ -175,22 +176,26 @@ function toggleProjectExpanded() {
   overlay.classList.toggle('expanded');
 }
 
-function openImageLightbox(src) {
+function openImageLightbox(src, galleryOverride) {
   if (!src) return;
   const lightbox = document.getElementById('imageLightbox');
   const img = document.getElementById('imageLightboxImg');
   const video = document.getElementById('imageLightboxVideo');
   if (!lightbox || !img || !video) return;
   const mediaSrc = normalizeImagePath(src);
-  imageLightboxSources = (Array.isArray(currentProjectGallery) && currentProjectGallery.length)
-    ? [...currentProjectGallery]
-    : [mediaSrc];
+  imageLightboxSources = (Array.isArray(galleryOverride) && galleryOverride.length)
+    ? [...galleryOverride]
+    : ((Array.isArray(currentProjectGallery) && currentProjectGallery.length)
+      ? [...currentProjectGallery]
+      : [mediaSrc]);
   const hitIndex = findLightboxIndexBySrc(mediaSrc, imageLightboxSources);
   imageLightboxIndex = hitIndex >= 0 ? hitIndex : 0;
   if (hitIndex < 0 && mediaSrc) {
     imageLightboxSources = [mediaSrc, ...imageLightboxSources.filter(s => normalizeImagePath(s) !== mediaSrc)];
     imageLightboxIndex = 0;
   }
+  resetLightboxZoom();
+  lightbox.classList.remove('lb-interacted');
   renderLightboxCurrentMedia();
   updateLightboxNavControls();
   lightbox.classList.add('open');
@@ -210,6 +215,7 @@ function closeImageLightbox() {
   imageLightboxSources = [];
   imageLightboxIndex = 0;
   imageLightboxRequestId += 1;
+  resetLightboxZoom();
   if (lightbox) lightbox.classList.remove('open');
   if (document.getElementById('projectModal').classList.contains('open')) {
     document.body.style.overflow = 'hidden';
@@ -299,32 +305,133 @@ function updateLightboxNavControls() {
   const show = imageLightboxSources.length > 1;
   if (prev) prev.style.display = show ? 'inline-flex' : 'none';
   if (next) next.style.display = show ? 'inline-flex' : 'none';
+  const counter = document.getElementById('imageLightboxCounter');
+  if (counter) counter.textContent = imageLightboxSources.length
+    ? (imageLightboxIndex + 1) + ' / ' + imageLightboxSources.length : '';
 }
 
 function navImageLightbox(dir) {
   if (!imageLightboxSources.length) return;
   if (imageLightboxSources.length === 1) return;
   imageLightboxIndex = (imageLightboxIndex + dir + imageLightboxSources.length) % imageLightboxSources.length;
+  resetLightboxZoom();
   renderLightboxCurrentMedia();
+  updateLightboxNavControls();
 }
 
+/* --- Lightbox zoom: pinch, double-tap/click, drag pan, swipe nav --- */
+let lbScale = 1, lbX = 0, lbY = 0;
+function applyLightboxTransform() {
+  const img = document.getElementById('imageLightboxImg');
+  if (!img) return;
+  img.style.transform = 'translate(' + lbX + 'px,' + lbY + 'px) scale(' + lbScale + ')';
+  img.classList.toggle('lb-zoomed', lbScale > 1.01);
+}
+function resetLightboxZoom() {
+  lbScale = 1; lbX = 0; lbY = 0;
+  applyLightboxTransform();
+}
+function clampLightboxPan() {
+  const img = document.getElementById('imageLightboxImg');
+  if (!img || lbScale <= 1) { lbX = 0; lbY = 0; return; }
+  const maxX = (img.clientWidth * lbScale - window.innerWidth) / 2 + 60;
+  const maxY = (img.clientHeight * lbScale - window.innerHeight) / 2 + 60;
+  lbX = Math.max(-Math.max(maxX, 0), Math.min(Math.max(maxX, 0), lbX));
+  lbY = Math.max(-Math.max(maxY, 0), Math.min(Math.max(maxY, 0), lbY));
+}
 function setupImageLightboxSwipe() {
   const lightbox = document.getElementById('imageLightbox');
-  if (!lightbox) return;
-  let startX = 0;
-  let startY = 0;
-  lightbox.addEventListener('touchstart', (e) => {
-    if (!lightbox.classList.contains('open') || !e.changedTouches || !e.changedTouches.length) return;
-    startX = e.changedTouches[0].clientX;
-    startY = e.changedTouches[0].clientY;
-  }, { passive: true });
-  lightbox.addEventListener('touchend', (e) => {
-    if (!lightbox.classList.contains('open') || !e.changedTouches || !e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-    navImageLightbox(dx < 0 ? 1 : -1);
-  }, { passive: true });
+  const img = document.getElementById('imageLightboxImg');
+  if (!lightbox || !img) return;
+  const pointers = new Map();
+  let pinchStartDist = 0, pinchStartScale = 1;
+  let dragStart = null, swipeStart = null, lastTap = 0, moved = false;
+
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  lightbox.addEventListener('pointerdown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.target.closest('button')) return;
+    lightbox.classList.add('lb-interacted');
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false;
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      pinchStartDist = dist(pts[0], pts[1]) || 1;
+      pinchStartScale = lbScale;
+      dragStart = null; swipeStart = null;
+    } else if (pointers.size === 1) {
+      dragStart = { x: e.clientX, y: e.clientY, lbX, lbY };
+      swipeStart = { x: e.clientX, y: e.clientY, t: Date.now() };
+    }
+  });
+  lightbox.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      lbScale = Math.max(1, Math.min(4, pinchStartScale * dist(pts[0], pts[1]) / pinchStartDist));
+      if (lbScale <= 1.01) { lbScale = 1; lbX = 0; lbY = 0; }
+      clampLightboxPan();
+      applyLightboxTransform();
+      moved = true;
+    } else if (dragStart && lbScale > 1.01) {
+      const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      lbX = dragStart.lbX + dx; lbY = dragStart.lbY + dy;
+      clampLightboxPan();
+      applyLightboxTransform();
+    } else if (swipeStart && Math.abs(e.clientX - swipeStart.x) > 6) {
+      moved = true;
+    }
+  });
+  function endPointer(e) {
+    const wasPinch = pointers.size >= 2;
+    pointers.delete(e.pointerId);
+    if (pointers.size > 0) { dragStart = null; swipeStart = null; return; }
+    if (wasPinch) { dragStart = null; swipeStart = null; return; }
+    const now = Date.now();
+    if (!moved && swipeStart) {
+      // tap: double-tap toggles zoom
+      if (now - lastTap < 320) {
+        lastTap = 0;
+        if (lbScale > 1.01) resetLightboxZoom();
+        else {
+          lbScale = 2.5;
+          lbX = (window.innerWidth / 2 - e.clientX) * 1.2;
+          lbY = (window.innerHeight / 2 - e.clientY) * 1.2;
+          clampLightboxPan();
+          applyLightboxTransform();
+        }
+      } else lastTap = now;
+    } else if (swipeStart && lbScale <= 1.01) {
+      const dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        navImageLightbox(dx < 0 ? 1 : -1);
+      }
+    }
+    dragStart = null; swipeStart = null;
+  }
+  lightbox.addEventListener('pointerup', endPointer);
+  lightbox.addEventListener('pointercancel', endPointer);
+  lightbox.addEventListener('wheel', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.ctrlKey) {
+      e.preventDefault();
+      lbScale = Math.max(1, Math.min(4, lbScale * (e.deltaY < 0 ? 1.12 : 0.89)));
+      if (lbScale <= 1.01) { lbScale = 1; lbX = 0; lbY = 0; }
+      clampLightboxPan();
+      applyLightboxTransform();
+    }
+  }, { passive: false });
+  img.addEventListener('dblclick', (e) => { e.preventDefault(); });
+}
+
+/* Open the fullscreen lightbox for a project straight from a card. */
+function openProjectLightbox(projectId, src) {
+  const p = (typeof getProjectById === 'function') ? getProjectById(projectId) : null;
+  const gallery = p ? getProjectGallery(p) : null;
+  openImageLightbox(src || (p && p.image) || '', gallery);
 }
 
 function setProjectExpanded(expanded) {
@@ -372,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226l';
+    s.src = 'js/interior-story-images.js?v=20261226m';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -1517,7 +1624,7 @@ function renderProjectModal(p) {
     ${currentProjectGallery.length > 1 ? `
     <div class="pm-gallery">
       ${currentProjectGallery.map((img, i) => `
-        <button class="pm-gallery-thumb ${i === currentProjectImageIndex ? 'active' : ''}" onclick="setProjectImage(${i})">
+        <button class="pm-gallery-thumb ${i === currentProjectImageIndex ? 'active' : ''}" onclick="setProjectImage(${i}); openImageLightbox(currentProjectGallery[${i}])" aria-label="View image ${i + 1} fullscreen">
           ${isVideoMedia(img)
             ? `<div class="pm-gallery-video-thumb" role="img" aria-label="${p.title + ' video ' + (i + 1)}"><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span><span class="pm-video-thumb-badge">Video</span></div>`
             : `<img src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${p.title + ' ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low">`
@@ -3080,7 +3187,7 @@ function renderProjectCardMarkup(project, index) {
   const metaHtml = toolsHtml && yearHtml
     ? toolsHtml + '<span class="card-meta-sep" aria-hidden="true">&middot;</span>' + yearHtml
     : (toolsHtml || yearHtml);
-  return '<div class="project-card" onclick="openProject(\''+project.id+'\')" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div></div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+project.title+'</div><div class="card-desc">'+project.description+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
+  return '<div class="project-card" onclick="openProject(\''+project.id+'\')" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div>'+(cardImage ? '<button type="button" class="card-expand-btn" aria-label="View fullscreen" onclick="event.stopPropagation(); openProjectLightbox(\''+project.id+'\', \''+String(project.image||'').replace(/'/g,'')+'\')">⤢</button>' : '')+'</div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+project.title+'</div><div class="card-desc">'+project.description+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
 }
 
 function renderRelatedProjectCardMarkup(project) {
