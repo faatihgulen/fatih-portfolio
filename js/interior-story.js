@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226f';
+      s.src = 'js/interior-story-images.js?v=20261226g';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -32,40 +32,67 @@
     return loading;
   }
 
-  var raf = 0, storyEl = null, imgs = [], cards = [], dots = [], counterEl = null, barEl = null;
+  var raf = 0, storyEl = null, imgs = [], cards = [], dots = [], stepEls = [], counterEl = null, barEl = null;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+
+  // Scroll targets: each step's own top, so a step is fully settled
+  // (pos === its index) exactly where scroll-snap aligns it.
+  function targets() {
+    return stepEls.map(function (el) { return el.offsetTop; });
+  }
 
   function update() {
     raf = 0;
     if (!storyEl || !storyEl.isConnected) return;
     var rect = storyEl.getBoundingClientRect();
-    var vh = window.innerHeight || 1;
-    var total = storyEl.offsetHeight - vh;
-    var progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-    var pos = progress * (STEPS.length - 1);
+    var y = -rect.top;
+    var t = targets();
+    var pos;
+    if (y <= t[0]) pos = 0;
+    else if (y >= t[t.length - 1]) pos = t.length - 1;
+    else {
+      pos = t.length - 1;
+      for (var k = 0; k < t.length - 1; k++) {
+        if (y < t[k + 1]) { pos = k + (y - t[k]) / Math.max(1, t[k + 1] - t[k]); break; }
+      }
+    }
+    var progress = pos / (STEPS.length - 1);
     var active = Math.round(pos);
+    var mobile = window.matchMedia('(max-width: 768px)').matches;
     for (var i = 0; i < STEPS.length; i++) {
       var d = pos - i;
       var img = imgs[i];
       if (img) {
-        // Hold each image fully opaque, crossfade only near the boundary,
-        // so every facade gets its own clear moment while scrolling.
-        var op = clamp(1 - Math.max(0, Math.abs(d) - 0.32) / 0.36, 0, 1);
+        // Image holds fully opaque, then crossfades with a soft ease
+        // near the boundary; incoming settles from a slight zoom,
+        // outgoing drifts down and shrinks a touch as it leaves.
+        var op = 1 - smooth((Math.abs(d) - 0.30) / 0.42);
         img.style.opacity = op.toFixed(3);
-        var mobile = window.matchMedia('(max-width: 768px)').matches;
-        var scale = mobile
-          ? 1.01 + 0.025 * clamp(1 - Math.abs(d), 0, 1)
-          : 1.04 + 0.05 * clamp(1 - Math.abs(d), 0, 1) + 0.02 * clamp(d + 0.5, 0, 1);
-        var tx = d * (mobile ? -0.6 : -1.6);
-        img.style.transform = 'scale(' + scale.toFixed(3) + ') translateX(' + tx.toFixed(2) + '%)';
+        var near = smooth(1 - Math.abs(d));
+        var scale = (mobile ? 1.005 : 1.02) + (mobile ? 0.02 : 0.045) * near
+          + (d < 0 ? -d * 0.03 : -d * 0.015);
+        var ty = d * (mobile ? 0.8 : 1.4);
+        img.style.transform = 'scale(' + scale.toFixed(3) + ') translateY(' + ty.toFixed(2) + '%)';
         img.style.zIndex = i === active ? 2 : 1;
       }
       var card = cards[i];
       if (card) {
+        // Text tucks away under the image as its step ends (slides
+        // down, clipped from the top, fading); the next text rises
+        // in from below. Transform/opacity/clip only, no jank.
         var cd = Math.abs(d);
-        card.style.opacity = clamp(1.15 - cd * 1.6, 0, 1).toFixed(3);
-        card.style.transform = 'translateY(' + (clamp(d, -1, 1) * -36).toFixed(1) + 'px)';
+        var e = smooth(cd / 0.85);
+        var ty2 = d > 0 ? e * (mobile ? 200 : 120) : e * 72;
+        card.style.opacity = (d > 0
+          ? 1 - smooth((cd - 0.05) / 0.35)
+          : 1 - smooth((cd - 0.18) / 0.5)).toFixed(3);
+        card.style.transform = 'translateY(' + ty2.toFixed(1) + 'px) scale(' + (1 - e * 0.02).toFixed(3) + ')';
+        card.style.clipPath = d > 0
+          ? 'inset(' + (e * 55).toFixed(1) + '% 0 0 0)'
+          : 'inset(0 0 ' + (e * 35).toFixed(1) + '% 0)';
         card.style.pointerEvents = i === active ? 'auto' : 'none';
       }
       if (dots[i]) dots[i].classList.toggle('active', i === active);
@@ -109,16 +136,21 @@
     imgs = Array.prototype.slice.call(section.querySelectorAll('.story-img'));
     cards = Array.prototype.slice.call(section.querySelectorAll('.story-card'));
     dots = Array.prototype.slice.call(section.querySelectorAll('.story-dot'));
+    stepEls = Array.prototype.slice.call(section.querySelectorAll('.story-step'));
     counterEl = section.querySelector('.story-counter');
     barEl = section.querySelector('.story-progress-bar');
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
         var i = Number(dot.dataset.i);
-        var total = section.offsetHeight - window.innerHeight;
         var top = section.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + total * (i / (STEPS.length - 1)), behavior: 'smooth' });
+        window.scrollTo({ top: top + targets()[i], behavior: 'smooth' });
       });
     });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        document.documentElement.classList.toggle('story-snap', entries[0].isIntersecting);
+      }, { threshold: 0.05 }).observe(section);
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     update();
