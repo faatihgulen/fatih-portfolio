@@ -2945,12 +2945,12 @@ button.header-link{font-family:var(--font-mono);font-size:var(--text-11);letter-
   .theme-toggle-icon{width:20px;height:20px}
 }
 
-/* Search above Selected work */
+/* Search and categories above Selected work */
 .hero{padding-bottom:var(--space-8)}
 .chat-input-wrap{animation-delay:.4s}
 .suggested{padding-bottom:var(--space-8);animation-delay:.5s}
 .featured-projects{margin-top:0;margin-bottom:var(--space-12)}
-.categories{animation-delay:.75s;padding-bottom:var(--space-8)}
+.categories{animation-delay:.6s;padding-bottom:var(--space-8)}
 @media (max-width:768px){
   .hero{padding-bottom:var(--space-6)}
   .suggested{padding-bottom:var(--space-8)}
