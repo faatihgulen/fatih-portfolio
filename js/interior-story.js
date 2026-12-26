@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226j';
+      s.src = 'js/interior-story-images.js?v=20261226k';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -37,12 +37,18 @@
   // read layout (offsetTop/offsetHeight/getBoundingClientRect after
   // style writes forces a synchronous reflow every frame).
   var geo = null, lastActive = -1, layerState = [];
-  // Snap state: the tuck-under completes at |d| = 0.58 of a step, so
-  // crossing frac 0.58 forward (or 0.42 backward) settles the scroll
-  // on the next/previous step; stopping between steps settles on the
-  // nearest one. No mandatory lock: touch cancels, and the snap only
-  // fires once the text has fully tucked under the image.
-  var lastPos = 0, lastDir = 1, snapping = false, snapTarget = -1, snapTimer = 0, touching = false;
+  // Gesture lock: ONE gesture = ONE step. While the story is engaged,
+  // wheel/touch/keyboard input is intercepted and a single swipe, flick
+  // or wheel burst moves exactly one step; the momentum tail of that
+  // same gesture is swallowed. A new step needs a new gesture (finger
+  // lifted and touching again, wheel quiet then restarted) plus a
+  // short cooldown after the step animation settles. Exiting the story
+  // (closing -> grid, first step -> hero) is a normal animated scroll
+  // and the rest of the page is never intercepted.
+  var lastPos = 0, prevSy = -1, prevT = 0;
+  var animating = false, animRaf = 0, lockUntil = 0;
+  var wheelAcc = 0, wheelUsed = false, wheelQuiet = 0;
+  var touchId = null, touchStartY = 0, touchStartX = 0, touchUsed = false, touchEngaged = false;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -61,16 +67,160 @@
     };
   }
 
+  function posNow() {
+    if (!geo) measure();
+    var y = window.scrollY - geo.top;
+    var t = geo.targets;
+    if (y <= t[0]) return 0;
+    if (y >= t[t.length - 1]) return t.length - 1;
+    for (var k = 0; k < t.length - 1; k++) {
+      if (y < t[k + 1]) return k + (y - t[k]) / Math.max(1, t[k + 1] - t[k]);
+    }
+    return t.length - 1;
+  }
+
+  function closingTop() { return geo.top + geo.targets[STEPS.length - 1]; }
+
+  // In the story proper, or close enough that a gesture towards it
+  // should land on the nearest end step instead of flying through.
+  function zoneState() {
+    if (!storyEl || !storyEl.isConnected) return 'out';
+    if (!geo) measure();
+    var sy = window.scrollY;
+    if (sy < geo.top - geo.vh * 0.6 || sy > geo.bottom + geo.vh * 0.3) return 'out';
+    if (sy < geo.top - 4) return 'above';
+    if (sy > closingTop() + 4) return 'below';
+    return 'in';
+  }
+
+  function inputBlocked(e) {
+    if (document.querySelector('#projectModal.open')) return true;
+    var t = e && e.target;
+    return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'));
+  }
+
+  function animateScrollTo(top) {
+    var startY = window.scrollY;
+    var dist = top - startY;
+    if (Math.abs(dist) < 4) { lockUntil = performance.now() + 250; return; }
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      window.scrollTo(0, top);
+      lockUntil = performance.now() + 200;
+      onScroll();
+      return;
+    }
+    cancelAnimationFrame(animRaf);
+    animating = true;
+    var dur = 500 + Math.min(250, Math.abs(dist) / Math.max(1, geo.vh) * 160);
+    var t0 = performance.now();
+    (function frame(now) {
+      var p = clamp((now - t0) / dur, 0, 1);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + dist * e);
+      if (p < 1) { animRaf = requestAnimationFrame(frame); return; }
+      animating = false;
+      lockUntil = performance.now() + 300; // cooldown after settle
+      onScroll();
+    })(t0);
+  }
+
   function snapTo(i) {
     i = clamp(i, 0, STEPS.length - 1);
     if (!geo) measure();
-    var top = geo.top + geo.targets[i];
-    if (Math.abs(window.scrollY - top) < 4) return;
-    snapping = true;
-    snapTarget = i;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
-    setTimeout(function () { snapping = false; }, 1100);
+    animateScrollTo(geo.top + geo.targets[i]);
+  }
+
+  function exitStory(dir) {
+    if (dir > 0) {
+      var grid = document.querySelector('.project-grid');
+      var top = grid ? grid.getBoundingClientRect().top + window.scrollY - 70 : geo.bottom;
+      animateScrollTo(top);
+    } else {
+      animateScrollTo(Math.max(0, geo.top - geo.vh * 0.92));
+    }
+  }
+
+  // One accepted gesture: move at most one step from the settled step.
+  function stepGesture(dir) {
+    if (animating || performance.now() < lockUntil) return;
+    var zone = zoneState();
+    if (zone === 'above') { if (dir > 0) snapTo(0); return; }
+    if (zone === 'below') { if (dir < 0) snapTo(STEPS.length - 1); return; }
+    if (zone !== 'in') return;
+    var pos = posNow();
+    var current = Math.round(pos);
+    if (Math.abs(pos - current) > 0.08) { snapTo(current); return; } // settle first, gesture consumed
+    var target = current + dir;
+    if (target < 0 || target > STEPS.length - 1) exitStory(dir);
+    else snapTo(target);
+  }
+
+  function onWheel(e) {
+    if (inputBlocked(e)) return;
+    var zone = zoneState();
+    if (zone === 'out') return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? geo.vh : 1);
+    if (Math.abs(dy) < 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var dir = dy > 0 ? 1 : -1;
+    if ((zone === 'above' && dir < 0) || (zone === 'below' && dir > 0)) return; // leaving: native
+    e.preventDefault();
+    // Momentum tail: keep resetting the quiet timer so the same flick
+    // can never retrigger; a fresh burst after 160ms of quiet can.
+    clearTimeout(wheelQuiet);
+    wheelQuiet = setTimeout(function () { wheelAcc = 0; wheelUsed = false; }, 200);
+    if (animating || performance.now() < lockUntil) { wheelUsed = true; return; } // burst born in lock is spent
+    if (wheelUsed) return;
+    wheelAcc += dy;
+    if (Math.abs(wheelAcc) >= 24) {
+      wheelUsed = true;
+      wheelAcc = 0;
+      stepGesture(dir);
+    }
+  }
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1 || inputBlocked(e)) { touchEngaged = false; touchId = null; return; }
+    var zone = zoneState();
+    touchEngaged = zone !== 'out';
+    touchUsed = animating || performance.now() < lockUntil; // touch born in lock is spent
+    touchId = e.touches[0].identifier;
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+  }
+
+  function onTouchMove(e) {
+    if (!touchEngaged || touchId === null) return;
+    var t = null;
+    for (var i = 0; i < e.touches.length; i++) if (e.touches[i].identifier === touchId) t = e.touches[i];
+    if (!t) return;
+    var dy = touchStartY - t.clientY; // swipe up = next
+    var dx = touchStartX - t.clientX;
+    if (Math.abs(dy) < 8 && Math.abs(dx) >= Math.abs(dy)) return;
+    var zone = zoneState();
+    if ((zone === 'above' && dy < 0) || (zone === 'below' && dy > 0)) { touchEngaged = false; return; }
+    e.preventDefault(); // no native scroll/momentum inside the story
+    if (animating || performance.now() < lockUntil) { touchUsed = true; return; }
+    if (touchUsed) return;
+    if (Math.abs(dy) >= 38) {
+      touchUsed = true; // rest of this touch is swallowed
+      stepGesture(dy > 0 ? 1 : -1);
+    }
+  }
+
+  function onTouchEnd() { touchEngaged = false; touchId = null; }
+
+  function onKey(e) {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || inputBlocked(e)) return;
+    var dir = 0;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') dir = 1;
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+    else return;
+    if (e.key === ' ' && e.target && e.target.closest && e.target.closest('button, a')) return;
+    if (zoneState() !== 'in') return;
+    e.preventDefault();
+    if (animating || performance.now() < lockUntil) return;
+    stepGesture(dir);
   }
 
   function update() {
@@ -78,42 +228,21 @@
     if (!storyEl || !storyEl.isConnected) return;
     if (!geo) measure();
     var sy = window.scrollY;
-    var y = sy - geo.top;
-    var t = geo.targets;
-    var pos;
-    if (y <= t[0]) pos = 0;
-    else if (y >= t[t.length - 1]) pos = t.length - 1;
-    else {
-      pos = t.length - 1;
-      for (var k = 0; k < t.length - 1; k++) {
-        if (y < t[k + 1]) { pos = k + (y - t[k]) / Math.max(1, t[k + 1] - t[k]); break; }
+    var pos = posNow();
+    // Entry guard: native momentum (e.g. a flick started above the
+    // story) must not fly through it — crossing into the story fast
+    // settles on the entry step and that gesture is spent.
+    var now = performance.now();
+    if (!animating && prevSy >= 0 && now > prevT) {
+      var speed = Math.abs(sy - prevSy) / (now - prevT); // px/ms
+      var wasIn = prevSy >= geo.top - 4 && prevSy <= closingTop() + 4;
+      var isIn = sy >= geo.top - 4 && sy <= closingTop() + 4;
+      if (!wasIn && isIn && speed > 1.2 && touchId === null) {
+        snapTo(sy > prevSy ? 0 : STEPS.length - 1);
       }
     }
-    // --- snap logic -------------------------------------------------
-    if (snapping && Math.abs(pos - snapTarget) < 0.01) snapping = false;
-    var engaged = sy >= geo.top - 4 && sy + geo.vh <= geo.bottom + 4;
-    if (engaged && !snapping && !touching && pos !== lastPos && Math.abs(pos - lastPos) < 0.25) {
-      var base = Math.floor(Math.min(lastPos, pos));
-      if (pos > lastPos && lastPos < base + 0.58 && pos >= base + 0.58 && base + 1 <= STEPS.length - 1) {
-        snapTo(base + 1);
-      } else if (pos < lastPos && lastPos > base + 0.42 && pos <= base + 0.42 && pos > 0) {
-        snapTo(base);
-      }
-    }
-    if (engaged && pos !== lastPos) {
-      clearTimeout(snapTimer);
-      snapTimer = setTimeout(function () {
-        if (touching || snapping || !storyEl || !geo) return;
-        var sy2 = window.scrollY;
-        if (sy2 < geo.top - 4 || sy2 + geo.vh > geo.bottom + 4) return;
-        var frac = lastPos - Math.floor(lastPos);
-        var nearest = frac > 0.52 ? Math.ceil(lastPos)
-          : frac < 0.48 ? Math.floor(lastPos)
-          : (lastDir > 0 ? Math.ceil(lastPos) : Math.floor(lastPos));
-        if (Math.abs(lastPos - nearest) > 0.02) snapTo(nearest);
-      }, 380);
-    }
-    if (pos !== lastPos) lastDir = pos > lastPos ? 1 : -1;
+    prevSy = sy;
+    prevT = now;
     lastPos = pos;
     var progress = pos / (STEPS.length - 1);
     var active = Math.round(pos);
@@ -239,8 +368,13 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () { measure(); onScroll(); }, 120);
     }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; snapping = false; }, { passive: true });
-    window.addEventListener('touchend', function () { touching = false; onScroll(); }, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKey);
+    lockUntil = performance.now() + 700; // entry scroll settles first
     update();
     // Bring the story into view so the narrative starts immediately.
     requestAnimationFrame(function () {
@@ -249,8 +383,11 @@
   }
 
   window.storyScrollToGrid = function () {
-    var grid = document.querySelector('.project-grid');
-    if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (storyEl && geo) exitStory(1);
+    else {
+      var grid = document.querySelector('.project-grid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   window.mountInteriorStory = function () {
