@@ -70,7 +70,7 @@
     "intent": "show_interior_projects",
     "keywords": ["interior design projects", "show interior design", "interior", "architecture", "villa", "office", "residential", "archviz"],
     "responses": [
-      "Interior design projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom residential interiors, Balikesir, and a gym / fitness center.",
+      "Interior design projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom residential interiors, and a gym / fitness center.",
       "The Interior Design section covers villas, offices, residential, and commercial spaces, for example Ogut Tarabya, BSH, Dollvet, and Istanbloom."
     ],
     "followups": ["Which tools does he use for interior design?", "VR/AR experience?", "Where did he study?", "Contact details"]

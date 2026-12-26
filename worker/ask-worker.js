@@ -250,7 +250,7 @@ const PROFILE_FACTS = {
   aiTools:
     "AI tools: ComfyUI (with Flux, ControlNet, LoRA), Midjourney, and Wan AI for image-to-video. Used for concept exploration and visual options early in the design process.",
   interiorProjects:
-    "Interior Design projects: Ogut Tarabya - Villa Design, BSH - Office Interior Design, Dollvet - Villa-Office Design, Istanbloom - Interior Design, Balikesir - Architectural Viz, Gym - Fitness Center Design.",
+    "Interior Design projects: Ogut Tarabya - Villa Design, BSH - Office Interior Design, Dollvet - Villa-Office Design, Istanbloom - Interior Design, Gym - Fitness Center Design.",
   aiProjects:
     "AI projects: AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI), AI Character - ComfyUI Pipeline, AI Thesis - Research Project.",
   vrProjects:
@@ -272,7 +272,7 @@ const FALLBACK_PATTERNS = [
   {
     keywords: ["interior", "villa", "office", "residential", "commercial", "space", "architecture", "design"],
     answer:
-      "Fatih is an interior designer in Frankfurt am Main. Interior projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom, Balikesir, and a gym."
+      "Fatih is an interior designer in Frankfurt am Main. Interior projects include Ogut Tarabya villa, BSH office, Dollvet villa-office, Istanbloom, and a gym."
   }
 ];
 

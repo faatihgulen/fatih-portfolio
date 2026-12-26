@@ -395,10 +395,11 @@
     },
     {
       "id": "p19",
+      "hidden": true,
       "title": "Balikesir - Architectural Viz",
       "description": "Architectural visualization for Balikesir residential project. Photorealistic renders from concept to final presentation.",
       "categories": ["architecture"],
-      "visibleCategories": ["architecture"],
+      "visibleCategories": [],
       "tags": ["parametric", "residential", "archviz", "grasshopper", "3dsmax", "rendering"],
       "tools": ["Blender", "Photoshop"],
       "thumbnail": "ARCH",

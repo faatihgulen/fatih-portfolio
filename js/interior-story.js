@@ -1,21 +1,21 @@
 /* Interior Design scrollytelling — lazy-loads its images only when opened. */
 (function () {
   var STEPS = [
-    { img: 'meeting', chapter: '01', label: 'Dollvet', kicker: 'Dollvet · Meeting Room', title: 'Wood, light, focus.',
-      text: 'I wrapped the room in walnut and let the blinds draw lines across the table. A meeting room should hold attention the way good light holds a room.',
-      project: 'p13', cta: 'View Dollvet project' },
-    { img: 'bedroom', chapter: '02', label: 'Istanbloom', kicker: 'Istanbloom · Bedroom', title: 'Concrete, city, sunset.',
-      text: 'A bedroom above the city, kept quiet on purpose. Raw concrete, one round mirror, and the sunset doing the decorating every evening.',
-      project: 'p14', cta: 'View Istanbloom project' },
-    { img: 'bshOffice', chapter: '03', label: 'BSH', kicker: 'BSH · Office', title: 'Daylight, plants, focus.',
-      text: 'An open office that breathes: blinds striping the carpet with light, plants softening the desks, terracotta chairs pulling people together.',
-      project: 'p07', cta: 'View BSH project' },
-    { img: 'villaStained', chapter: '04', label: 'Villa', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
+    { img: 'villaStained', chapter: '01', label: 'Villa', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
       text: 'The arches glow from inside at dusk, but the glass stays muted — earth tones, not a fairground. The pool doubles everything.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaStained', chapter: '04', label: 'Projects', kicker: 'Interior Design', title: 'The rest is below.',
-      text: 'Every room, facade and detail lives in the projects underneath. Keep scrolling to browse them all.',
-      project: 'p06', cta: 'Browse interior projects', ctaAction: 'storyScrollToGrid' }
+    { img: 'bshOffice', chapter: '02', label: 'BSH', kicker: 'BSH · Office', title: 'Daylight, plants, focus.',
+      text: 'An open office that breathes: blinds striping the carpet with light, plants softening the desks, terracotta chairs pulling people together.',
+      project: 'p07', cta: 'View BSH project' },
+    { img: 'meeting', chapter: '03', label: 'Dollvet', kicker: 'Dollvet · Meeting Room', title: 'Wood, light, focus.',
+      text: 'I wrapped the room in walnut and let the blinds draw lines across the table. A meeting room should hold attention the way good light holds a room.',
+      project: 'p13', cta: 'View Dollvet project' },
+    { img: 'bedroom', chapter: '04', label: 'Istanbloom', kicker: 'Istanbloom · Bedroom', title: 'Concrete, city, sunset.',
+      text: 'A bedroom above the city, kept quiet on purpose. Raw concrete, one round mirror, and the sunset doing the decorating every evening.',
+      project: 'p14', cta: 'View Istanbloom project' },
+    { img: 'bedroom', chapter: '04', label: 'Projects', kicker: 'Interior Design', title: 'The rest is below.',
+      text: 'Every room, facade and detail lives in the projects underneath, newest first. Keep scrolling to browse them all.',
+      project: 'p14', cta: 'Browse interior projects', ctaAction: 'storyScrollToGrid' }
   ];
 
   var loading = null;
@@ -24,7 +24,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226e';
+      s.src = 'js/interior-story-images.js?v=20261226f';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);

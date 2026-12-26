@@ -65,7 +65,6 @@ Interior Design:
 - BSH - Office Interior Design
 - Dollvet - Villa-Office Design (also VR/AR: Unreal Engine walkthrough)
 - Istanbloom - Interior Design
-- Balikesir - Architectural Viz
 - Gym - Fitness Center Design
 
 AI:

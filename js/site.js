@@ -551,8 +551,8 @@ const galleryConfig = {
     'story:bshOffice',
     'story:bshExecutive',
     'story:bshOpenOffice',
+    'story:bshBathroom',
     'images/Architecture/BSH/4fb15cfe-b554-4711-8bba-7dcf136a7cd7_rw_1920.webp',
-    'images/Architecture/BSH/792aea8b-993a-4724-bcca-b5434e2c2421_rw_1920.webp',
   ],
  p08: [
   'images/AI/Character_Comfyui/AnimateDiff_00007.mp4',
@@ -798,7 +798,7 @@ const allProjects = [
   { id:"p16", hidden:true, title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
   { id:"p17", title:"Gaze Garden - AR Tiktok Project", description:"This AR Project Was created using TikTok Effect House for TikTok effects. You can try it by scanning the QR code on the TikTok app.", categories:["vr-ar"], tags:["immersive","media design","tiktok","berlin"], tools:["Tiktok Studio","AR","image tracking"], thumbnail:"AR", image:"images/VR/GazeGarden/PHOTO-2024-06-18-17-28-53.jpg", year:2024 },
   { id:"p18", hidden:true, title:"3D Concept - 3D Bathroom Stylized", description:"Digital sculpture and concept art. High-poly modeling with detailed surface work and cinematic composition.", categories:["3d"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["ZBrush","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Concept/8089a030-25ee-409e-8036-c16b8cc426f4_rw_1920.webp", year:2020 },
-  { id:"p19", title:"Balikesir - Architectural Viz", description:"Architectural visualization for Balikesir residential project. Photorealistic renders from concept to final presentation.", categories:["architecture"], tags:["parametric","residential","archviz","grasshopper","3dsmax","rendering"], tools:["Blender","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Balikesir/12345678 (2).webp", year:2021 },
+  { id:"p19", hidden:true, title:"Balikesir - Architectural Viz", description:"Architectural visualization for Balikesir residential project. Photorealistic renders from concept to final presentation.", categories:["architecture"], tags:["parametric","residential","archviz","grasshopper","3dsmax","rendering"], tools:["Blender","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Balikesir/12345678 (2).webp", year:2021 },
   { id:"p20", title:"Gym - Fitness Center Design", description:"Architectural design and visualization for a modern fitness center. Interior layouts, equipment placement, and atmospheric renders.", categories:["architecture",], tags:["gym","fitness","interior","visualization","rendering","archviz","commercial"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Gym/2 (1) (2).webp", year:2022 },
   { id:"p21", hidden:true, title:"VFX - 3D Visual Effects", description:"Real-time visual effects and 3D compositing. Particle systems, shader development, and post-processing pipelines.", categories:["3d"], tags:["vfx","visual-effects","shaders","3d","particles","compositing",], tools:["Houdini","After Effects","Touchdesigner"], thumbnail:"VFX", image:"images/3D/VFX/posst.webp", year:2020 },
 
@@ -2002,11 +2002,17 @@ function searchProjects(query) {
     words.forEach(word => { if (word.length >= 2 && searchable.includes(word)) score += 2; });
     if (score > 0) scores[p.id] = score;
   });
-  return projects.filter(p=>scores[p.id]).sort((a,b)=>scores[b.id]-scores[a.id]);
+  return projects.filter(p=>scores[p.id]).sort((a,b)=>(scores[b.id]-scores[a.id])||((b.year||0)-(a.year||0)));
+}
+function sortByYearDesc(list) {
+  return list
+    .map((p, i) => [p, i])
+    .sort((a, b) => ((b[0].year || 0) - (a[0].year || 0)) || (a[1] - b[1]))
+    .map((pair) => pair[0]);
 }
 function filterByCategory(catId) {
   const normalizedCatId = normalizeCategoryId(catId);
-  return projects.filter((p) => p.categories.includes(normalizedCatId));
+  return sortByYearDesc(projects.filter((p) => p.categories.includes(normalizedCatId)));
 }
 
 const aiFallbackFollowups = [
