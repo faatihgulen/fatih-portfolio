@@ -479,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226p';
+    s.src = 'js/interior-story-images.js?v=20261226q';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -651,6 +651,7 @@ const galleryConfig = {
     'story:ogutFront',
     'story:ogutPool',
     'story:ogutSide',
+    'story:ogutView',
   ],
   p07: [
     'story:bshOffice',
