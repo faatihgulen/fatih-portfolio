@@ -27,7 +27,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226af';
+      s.src = 'js/interior-story-images.js?v=20261226ag';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -86,8 +86,29 @@
         '<div class="catalog-dots">' + dotsHtml + '</div>' +
       '</div>';
 
-    // Catalog first, the full project grid stays below it.
+    // Catalog first; below it a short index instead of repeating the
+    // same five projects as a full grid with long descriptions.
     area.insertBefore(section, area.firstChild);
+    var grid = area.querySelector('.project-grid');
+    if (grid) {
+      var indexNav = document.createElement('nav');
+      indexNav.className = 'catalog-index';
+      indexNav.setAttribute('aria-label', 'All interior design projects');
+      indexNav.innerHTML = '<div class="catalog-index-title">All interior projects</div>' + ITEMS.map(function (item) {
+        return '<button type="button" class="catalog-index-row" data-project="' + item.project + '">' +
+          '<span class="catalog-index-num">' + item.index + '</span>' +
+          '<span class="catalog-index-name">' + item.name + '</span>' +
+          '<span class="catalog-index-kind">' + item.kind + '</span>' +
+          '<span class="catalog-index-year">' + item.year + '</span>' +
+          '<span class="catalog-index-arrow" aria-hidden="true">→</span></button>';
+      }).join('');
+      grid.replaceWith(indexNav);
+      indexNav.querySelectorAll('.catalog-index-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          if (typeof window.openProject === 'function') window.openProject(row.dataset.project);
+        });
+      });
+    }
 
     var track = section.querySelector('.catalog-track');
     var cards = Array.prototype.slice.call(section.querySelectorAll('.catalog-card'));

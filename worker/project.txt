@@ -18,7 +18,7 @@ Recommended fields:
 - notes
 
 ## p01 | AERONIX - EV Dashboard UI
-current_portfolio_summary: End-to-end dashboard and interface design for an electric vehicle platform. Drive mode, charging screens, and immersive interior and HMI visualizations.
+current_portfolio_summary: Electric vehicle dashboard concept designed in 2026 with Figma, Vizcom AI, ComfyUI and Procreate. The set covers drive modes, charging screens and the in-car display in its interior setting.
 goal:
 problem:
 approach:
@@ -72,7 +72,7 @@ impact:
 notes:
 
 ## p08 | AI Character - ComfyUI Pipeline
-current_portfolio_summary: AI-assisted character creation pipeline using ComfyUI. Custom workflows for style-consistent character generation and animation.
+current_portfolio_summary: Character generation pipeline built in ComfyUI in 2026, using Flux, LoRA training, Wan AI and RunPod. The workflow keeps a character consistent across generated images and short animations.
 goal:
 problem:
 approach:

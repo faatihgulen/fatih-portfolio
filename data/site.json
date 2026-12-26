@@ -23,12 +23,6 @@
       "bio": "Interior designer with nearly 5 years of experience, from Net Mimarlık and DHK to experience and environment design at Huawei R&D, freelance interior work, and now NSI. I design residential and commercial interiors and use AI tools and VR/AR visualization in my process, to test ideas early and show clients the space. Based in Frankfurt am Main, Germany · German B2 · English C1 · EU Blue Card",
       "links": [
         {
-          "type": "website",
-          "label": "Website",
-          "value": "fatihgulen.com",
-          "url": "https://fatihgulen.com"
-        },
-        {
           "type": "linkedin",
           "label": "LinkedIn",
           "value": "in/faatihgulen",
@@ -54,15 +48,7 @@
         "url": "https://www.linkedin.com/in/faatihgulen/"
       },
       {
-        "label": "ArtStation",
-        "url": "https://www.artstation.com/fatihgulen"
-      },
-      {
-        "label": "Website",
-        "url": "https://fatihgulen.com"
-      },
-      {
-        "label": "Email",
+        "label": "faatihgulen@gmail.com",
         "url": "mailto:faatihgulen@gmail.com"
       }
     ]
@@ -135,7 +121,7 @@
     {
       "id": "p01",
       "title": "AERONIX - EV Dashboard UI",
-      "description": "End-to-end dashboard and interface design for an electric vehicle platform. Drive mode, charging screens, and immersive interior and HMI visualizations.",
+      "description": "Electric vehicle dashboard concept designed in 2026 with Figma, Vizcom AI, ComfyUI and Procreate. The set covers drive modes, charging screens and the in-car display in its interior setting.",
       "categories": ["ui-ux", "ai"],
       "visibleCategories": ["ai"],
       "tags": ["dashboard", "ev", "automotive", "dark-mode", "figma", "design-system", "car"],
@@ -209,7 +195,7 @@
     {
       "id": "p06",
       "title": "Ogut Tarabya - Villa Design ",
-      "description": "This project represents a holistic design approach that blends classic touches and, contemporary living requirements with a timeless design language. The spatial layout is shaped around user experience, creating open, balanced, and fluid environments. Beyond aesthetics, the design process prioritizes real-life usage scenarios. Each space is designed not only to be visually compelling but also to provide comfort, clarity, and long-term usability.",
+      "description": "Stone villa in Tarabya, Istanbul, designed and visualised in 2026 with 3ds Max, V-Ray and Photoshop. The presentation covers the travertine facades, arched balconies, pool terrace and landscaped garden overlooking the Bosphorus.",
       "categories": ["architecture"],
       "visibleCategories": ["architecture"],
       "tags": ["interior", "residential", "visualization", "rendering", "archviz", "istanbul"],
@@ -223,7 +209,7 @@
     {
       "id": "p07",
       "title": "BSH - Office Interior Design",
-      "description": "The BSH office project is a seamless blend of functionality, comfort, and modern aesthetics, designed to foster a dynamic and collaborative work environment. The open-plan workspace is meticulously arranged with ergonomic furniture and warm-toned seating areas, creating a balanced atmosphere that enhances productivity and well-being.",
+      "description": "Office interior for BSH, designed and visualised in Blender in 2025. The set covers the main seating area, executive office, open-plan workspace and bathrooms, with daylight, planting and terracotta accents carried through each room.",
       "categories": ["architecture"],
       "visibleCategories": ["architecture"],
       "tags": ["spatial", "architecture", "office", "BSH", "interior"],
@@ -237,7 +223,7 @@
     {
       "id": "p08",
       "title": "AI Character - ComfyUI Pipeline",
-      "description": "AI-assisted character creation pipeline using ComfyUI. Custom workflows for style-consistent character generation and animation.",
+      "description": "Character generation pipeline built in ComfyUI in 2026, using Flux, LoRA training, Wan AI and RunPod. The workflow keeps a character consistent across generated images and short animations.",
       "categories": ["ai"],
       "visibleCategories": ["ai"],
       "tags": ["ai", "creative-tool", "text-to-image", "comfyui", "character", "FLUX", "WanAI"],
@@ -296,7 +282,7 @@
     {
       "id": "p12",
       "title": "Huawei VR - VR Game Projects",
-      "description": "VR Game Prototyping (Huawei R&D), I handle the full production pipeline from concept to final engine integration. I work with both real-time and pre-rendered projects, ensuring visual quality, technical efficiency, and creative consistency.",
+      "description": "VR game prototypes built at Huawei R&D in 2023 with Unity, C# and Blender. I worked across the pipeline from concept and 3D environments to engine integration, including modelling, lighting and rendering.",
       "categories": ["vr-ar", "3d", "ui-ux"],
       "visibleCategories": ["vr-ar"],
       "tags": ["vr", "training", "unity", "immersive", "spatial-ui", "hand-tracking", "huawei"],
@@ -310,7 +296,7 @@
     {
       "id": "p13",
       "title": "Dollvet  - Villa-Office Design",
-      "description": "The building was completely designed using 3DsMax and imported into Unreal Engine to allow the client to see every detail of the building giving options to change the colors, objects, and lightnings depending on the needs.",
+      "description": "Villa-office for Dollvet in Levent, Istanbul, designed in 3ds Max in 2022 and rebuilt in Unreal Engine for a VR walkthrough. The client could walk the building before construction and test changes to colours, objects and lighting in real time.",
       "categories": ["architecture", "vr-ar"],
       "visibleCategories": ["architecture", "vr-ar"],
       "tags": ["concept", "sculpture", "3d", "digital", "modeling", "zbrush", "art"],
@@ -324,7 +310,7 @@
     {
       "id": "p14",
       "title": "Istanbloom - Interior Design",
-      "description": "Interior design and architectural visualization for Istanbloom residential project. Living spaces, bathrooms, and lifestyle renders.",
+      "description": "Residential interior for Istanbloom, designed and visualised in 2021 with 3ds Max, V-Ray and Photoshop. The presentation set covers the bedroom, living spaces and bathrooms.",
       "categories": ["architecture"],
       "visibleCategories": ["architecture"],
       "tags": ["interior", "residential", "visualization", "rendering", "archviz", "istanbul"],
@@ -338,7 +324,7 @@
     {
       "id": "p15",
       "title": "AI Thesis - Research Project",
-      "description": "The project aims to provide integrated innovative preferences that can enhance the gaming experience and benefit the user with advancing technologies, based theoretically on the historical development of in-game user preferences. This will provide users with the opportunity to build the game, making them a part of the design process, ensuring the production of an endless experience. This game leverages the capabilities of the AI, which allows players to create and customize their canvases through their prompt, offering a unique interactive experience.",
+      "description": "Master's research project from 2024, built in Unity with the OpenAI API and Hunyuan3D. Players describe changes in text prompts and the game generates and customises parts of its world from those prompts.",
       "categories": ["ai", "vr-ar"],
       "visibleCategories": ["ai", "vr-ar"],
       "tags": ["ai", "research", "thesis", "generative", "automation", "academic", "design"],
@@ -367,7 +353,7 @@
     {
       "id": "p17",
       "title": "Gaze Garden - AR Tiktok Project",
-      "description": "This AR Project Was created using TikTok Effect House for TikTok effects. You can try it by scanning the QR code on the TikTok app.",
+      "description": "Augmented reality effect built in TikTok Effect House in 2024, using image tracking. The effect is live on TikTok and opens by scanning the QR code in the gallery.",
       "categories": ["vr-ar"],
       "visibleCategories": ["vr-ar"],
       "tags": ["immersive", "media design", "tiktok", "berlin"],
@@ -411,7 +397,7 @@
     {
       "id": "p20",
       "title": "Gym - Fitness Center Design",
-      "description": "Architectural design and visualization for a modern fitness center. Interior layouts, equipment placement, and atmospheric renders.",
+      "description": "Fitness centre interior designed and visualised in 2022 with 3ds Max, V-Ray and Photoshop. The work covers the equipment layout, circulation through the training floor and the presentation renders.",
       "categories": ["architecture"],
       "visibleCategories": ["architecture"],
       "tags": ["gym", "fitness", "interior", "visualization", "rendering", "archviz", "commercial"],
