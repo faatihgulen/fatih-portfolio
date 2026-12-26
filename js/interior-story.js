@@ -27,7 +27,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226ab';
+      s.src = 'js/interior-story-images.js?v=20261226ac';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
