@@ -2587,8 +2587,8 @@ html[data-theme="light"] .hero-motion{--hm-m-g:#e8dccb;--hm-m-n:#fbf6ee;--hm-m-a
 
 /* --- Interior Design scrollytelling --- */
 .interior-story{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-bottom:64px;background:#14100d}
-.story-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.story-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.story-stage{position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden}
+.story-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;opacity:0;will-change:opacity,transform}
 .story-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(20,16,13,.42) 0%,transparent 22%,transparent 52%,rgba(20,16,13,.68) 100%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(20,16,13,.38) 100%)}
 html[data-theme="light"] .story-vignette{background:linear-gradient(180deg,rgba(43,31,22,.34) 0%,transparent 22%,transparent 52%,rgba(43,31,22,.6) 100%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(43,31,22,.3) 100%)}
 .story-head{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px);color:#f1e7d7;font-family:var(--font-mono,monospace);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.55)}
@@ -2601,7 +2601,7 @@ html[data-theme="light"] .story-vignette{background:linear-gradient(180deg,rgba(
 .story-scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;color:rgba(241,231,215,.85);font-family:var(--font-mono,monospace);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .story-scroll-hint span{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(180deg,#e3a24a,transparent);animation:storyHint 1.8s ease-in-out infinite}
 @keyframes storyHint{0%,100%{transform:scaleY(.55);opacity:.5}50%{transform:scaleY(1);opacity:1}}
-.story-steps{position:relative;z-index:4;margin-top:-100svh}
+.story-steps{position:relative;z-index:4;margin-top:-100svh;margin-top:-100dvh}
 .story-step{min-height:118svh;display:flex;align-items:flex-end;padding:0 clamp(20px,5vw,72px) 12svh;pointer-events:none}
 .story-card{max-width:520px;color:#f6ecdc;opacity:0;will-change:opacity,transform;text-shadow:0 2px 18px rgba(0,0,0,.65)}
 .story-card.right{margin-left:auto;text-align:left}
@@ -2612,9 +2612,18 @@ html[data-theme="light"] .story-vignette{background:linear-gradient(180deg,rgba(
 .story-cta{pointer-events:auto;background:rgba(28,20,16,.55);backdrop-filter:blur(8px);border:1px solid rgba(227,162,74,.7);color:#f6ecdc;border-radius:999px;padding:12px 22px;font-size:.92rem;cursor:pointer;transition:all .3s}
 .story-cta:hover{background:#d9774a;border-color:#d9774a;color:#fff7ea;transform:translateY(-2px)}
 @media (max-width:768px){
-  .story-step{padding:0 20px 14svh;min-height:112svh}
-  .story-card{max-width:100%}
-  .story-dots{right:12px;gap:10px}
+  /* Landscape renders must not be cover-cropped into a portrait screen:
+     show them as a full-width 3:2 band, text on solid ground below. */
+  .interior-story{background:linear-gradient(180deg,#1c1713 0%,#14100d 70%)}
+  .story-img{inset:auto;top:104px;left:0;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .story-vignette{inset:auto;top:104px;left:0;right:0;height:calc(100vw * 2 / 3);background:linear-gradient(180deg,transparent 58%,rgba(20,16,13,.5) 100%)}
+  html[data-theme="light"] .story-vignette{background:linear-gradient(180deg,transparent 58%,rgba(43,31,22,.42) 100%)}
+  .story-step{align-items:flex-start;padding:calc(122px + 66.7vw) 20px 5dvh;min-height:108dvh}
+  .story-card{max-width:100%;padding-right:58px}
+  .story-card h3{font-size:2.05rem;margin-bottom:10px}
+  .story-card p{font-size:.97rem;line-height:1.55;margin-bottom:16px}
+  .story-kicker{font-size:.6rem;letter-spacing:.14em;margin-bottom:10px}
+  .story-dots{right:12px;gap:9px;top:calc(104px + 33vw)}
   .story-scroll-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){

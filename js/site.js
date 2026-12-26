@@ -232,6 +232,7 @@ function findLightboxIndexBySrc(src, list) {
 }
 
 function buildLightboxOriginalCandidates(src) {
+  if (isStoryImage(src)) return [storyImageData(src) || STORY_PLACEHOLDER];
   const clean = normalizeImagePath(src);
   if (!clean || isVideoMedia(clean)) return [clean];
   const m = clean.match(/^(.*)\.([a-zA-Z0-9]+)(\?.*)?$/);
@@ -261,7 +262,8 @@ function renderLightboxCurrentMedia() {
   const img = document.getElementById('imageLightboxImg');
   const video = document.getElementById('imageLightboxVideo');
   if (!lightbox || !img || !video || !imageLightboxSources.length) return;
-  const activeSrc = normalizeImagePath(imageLightboxSources[imageLightboxIndex] || '');
+  const rawActiveSrc = imageLightboxSources[imageLightboxIndex] || '';
+  const activeSrc = isStoryImage(rawActiveSrc) ? rawActiveSrc : normalizeImagePath(rawActiveSrc);
   if (!activeSrc) return;
   if (isVideoMedia(activeSrc)) {
     img.style.display = 'none';
@@ -276,6 +278,12 @@ function renderLightboxCurrentMedia() {
   video.style.display = 'none';
   video.removeAttribute('src');
   img.style.display = 'block';
+  if (isStoryImage(activeSrc)) {
+    img.dataset.storyKey = storyImageKey(activeSrc);
+    img.src = storyImageData(activeSrc) || STORY_PLACEHOLDER;
+    ensureStoryImages();
+    return;
+  }
   img.src = activeSrc;
   const reqId = ++imageLightboxRequestId;
   resolveOriginalLightboxImage(activeSrc).then((bestSrc) => {
@@ -339,11 +347,45 @@ function normalizeImagePath(path) {
   return `/${normalized.replace(/^\.?\//, '')}`;
 }
 
+/* Story images live once in js/interior-story-images.js (base64 webp).
+   Galleries/covers reference them as "story:<key>" and hydrate lazily. */
+const STORY_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+let storyImagesLoading = null;
+function isStoryImage(src) { return String(src || '').startsWith('story:'); }
+function storyImageKey(src) { return isStoryImage(src) ? String(src).slice(6) : ''; }
+function storyImageData(src) {
+  const map = window.INTERIOR_STORY_IMAGES || {};
+  return map[storyImageKey(src)] || '';
+}
+function storyKeyAttr(src) {
+  const key = storyImageKey(src);
+  return key ? ' data-story-key="' + key + '"' : '';
+}
+function hydrateStoryImages() {
+  document.querySelectorAll('img[data-story-key]').forEach((img) => {
+    const data = (window.INTERIOR_STORY_IMAGES || {})[img.dataset.storyKey];
+    if (data && img.src !== data) img.src = data;
+  });
+}
+function ensureStoryImages() {
+  if (window.INTERIOR_STORY_IMAGES) { hydrateStoryImages(); return Promise.resolve(); }
+  if (storyImagesLoading) return storyImagesLoading;
+  storyImagesLoading = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'js/interior-story-images.js?v=20261226b';
+    s.onload = () => { hydrateStoryImages(); resolve(); };
+    s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+  return storyImagesLoading;
+}
+
 function isVideoMedia(src) {
   return /\.mp4(\?.*)?$/i.test(normalizeImagePath(src));
 }
 
 function buildPreferredCandidates(src) {
+  if (isStoryImage(src)) return [storyImageData(src) || STORY_PLACEHOLDER];
   const clean = normalizeImagePath(src);
   const m = clean.match(/^(.*)\.([a-zA-Z0-9]+)(\?.*)?$/);
   if (!m) return [clean];
@@ -358,6 +400,10 @@ function buildPreferredCandidates(src) {
 }
 
 function getImmediatePreferredImage(src) {
+  if (isStoryImage(src)) {
+    if (!storyImageData(src)) ensureStoryImages();
+    return storyImageData(src) || STORY_PLACEHOLDER;
+  }
   const candidates = buildPreferredCandidates(src);
   return candidates.length ? candidates[0] : normalizeImagePath(src);
 }
@@ -372,6 +418,7 @@ function probeImageExists(src) {
 }
 
 function resolvePreferredImage(src) {
+  if (isStoryImage(src)) return ensureStoryImages().then(() => storyImageData(src) || STORY_PLACEHOLDER);
   const clean = normalizeImagePath(src);
   if (!clean) return Promise.resolve(clean);
   if (preferredImageCache.has(clean)) return Promise.resolve(preferredImageCache.get(clean));
@@ -396,9 +443,11 @@ function resolvePreferredImage(src) {
 
 function setImageWithPreferredQuality(imgEl, source) {
   if (!imgEl) return;
-  const baseSrc = normalizeImagePath(source || imgEl.getAttribute('data-base-src') || imgEl.getAttribute('src') || '');
+  const rawSrc = source || imgEl.getAttribute('data-base-src') || imgEl.getAttribute('src') || '';
+  const baseSrc = isStoryImage(rawSrc) ? rawSrc : normalizeImagePath(rawSrc);
   if (!baseSrc) return;
   imgEl.dataset.baseSrc = baseSrc;
+  if (isStoryImage(baseSrc)) imgEl.dataset.storyKey = storyImageKey(baseSrc);
   imgEl.src = getImmediatePreferredImage(baseSrc);
   resolvePreferredImage(baseSrc).then((bestSrc) => {
     if (imgEl.dataset.baseSrc !== baseSrc) return;
@@ -492,7 +541,11 @@ const galleryConfig = {
     'images/3D/Material/e6f5edd8-5370-4f05-a00a-602fc3c4cd4e_rw_1920.webp',
   ],
   p06: [
-
+    'story:villaFront',
+    'story:villaStained',
+    'story:villaSide',
+    'story:villaRear',
+    'story:villaPool',
   ],
   p07: [
     'images/Architecture/BSH/4fb15cfe-b554-4711-8bba-7dcf136a7cd7_rw_1920.webp',
@@ -556,8 +609,8 @@ const galleryConfig = {
   p13: [
     'images/Architecture/Dollvet/12d667ec-bc78-4b14-8324-ac10d6783e76_rw_1920.webp',
     'images/Architecture/Dollvet/9c55d376-8336-49a0-83d9-45f38b9067a3_rw_1920.webp',
-    'images/Architecture/Dollvet/02738ee6-b568-4781-88c2-ca4c459f3e5c_rw_1920.webp',
-    'images/Architecture/Dollvet/20f1a349-0fd5-4ad2-bd22-25c811d2fc8f_rw_1920.webp',
+    'story:meeting',
+    'story:lounge',
     'images/Architecture/Dollvet/cb79d933-f8c3-4705-a249-353506df548c_rw_1920.webp',
     'images/Architecture/Dollvet/c8f2e1a5-c541-4e4f-8d8c-dbf6ffe0a39e_rw_1920.webp',
     'images/Architecture/Dollvet/8867060b-1e4f-4c5e-a43f-7bae23e99cca_rw_1920.webp',
@@ -565,7 +618,7 @@ const galleryConfig = {
     'images/Architecture/Dollvet/d1f1ac3b-4068-46d7-8f74-dbe68fdc6b4d_rw_1920.webp',
   ],
   p14: [
-    'images/Architecture/Istanbloom/ff1 (1).webp',
+    'story:bedroom',
     'images/Architecture/Istanbloom/ff2 (1).webp',
     'images/Architecture/Istanbloom/ff3 (1).webp',
     'images/Architecture/Istanbloom/Banyo (2).webp',
@@ -732,15 +785,15 @@ const allProjects = [
   { id:"p03", hidden:true, title:"Hipicon - Brand Identity", description:"Brand identity and UI design for Hipicon. Visual language, component system, and marketing collateral.", categories:["ui-ux"], tags:["branding","identity","ui","web","interaction","design"], tools:["Figma","Photoshop","Canva"], thumbnail:"BRAND", image:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", cardImage:"images/UI/Hipicon/296f373f-15a9-4417-b93f-2921529aa5c5_rw_1200.webp", year:2020 },
   { id:"p04", hidden:true, title:"3D Materials - Trim Sheet Material", description:"Featured by Adobe. Custom Trim Sheet material. This trim sheet was created for use in a fantasy-style castle environment set in a harsh winter landscape. Designed with rich ornamentation and classical motifs, it enhances architectural elements such as walls, road edges, and decorative corners. The material blends icy wear with intricate sculptural details and golden accents, giving a sense of both elegance and age in a frozen world.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/e2d7dd6b-e78f-44f8-9c6f-aa3b12e30d8f_rw_1920.webp", year:2025 },
   { id:"p05", hidden:true, title:"3D Materials - PBR Material", description:"This material artwork explores a stylized interpretation of a snow-covered, weathered stone path. Designed to emphasize the interplay between natural erosion and human interaction, the piece incorporates intricate surface details such as, bootprints, and scattered leaves. The contrast between snow accumulation and exposed rock highlights the passage of time and movement.", categories:["3d"], tags:["materials","textures","pbr","3d","substance","procedural","library"], tools:["Substance Painter","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Material/2d3133cf-a710-4b19-a40a-87e3d42f7656_rw_1920.webp", year:2025 },
-  { id:"p06", title:"Ogut Tarabya - Villa Design ", description:"This project represents a holistic design approach that blends classic touches and, contemporary living requirements with a timeless design language. The spatial layout is shaped around user experience, creating open, balanced, and fluid environments. Beyond aesthetics, the design process prioritizes real-life usage scenarios. Each space is designed not only to be visually compelling but also to provide comfort, clarity, and long-term usability.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Tarabya_Villa/1.png", year:2026 },
+  { id:"p06", title:"Ogut Tarabya - Villa Design ", description:"This project represents a holistic design approach that blends classic touches and, contemporary living requirements with a timeless design language. The spatial layout is shaped around user experience, creating open, balanced, and fluid environments. Beyond aesthetics, the design process prioritizes real-life usage scenarios. Each space is designed not only to be visually compelling but also to provide comfort, clarity, and long-term usability.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"story:villaFront", cardImage:"story:villaFront", year:2026 },
   { id:"p07", title:"BSH - Office Interior Design", description:"The BSH office project is a seamless blend of functionality, comfort, and modern aesthetics, designed to foster a dynamic and collaborative work environment. The open-plan workspace is meticulously arranged with ergonomic furniture and warm-toned seating areas, creating a balanced atmosphere that enhances productivity and well-being.", categories:["architecture"], tags:["spatial","architecture","office","BSH","interior"], tools:["Blender"], thumbnail:"ARCH", image:"images/Architecture/BSH/28301583-fd49-4757-a222-8bb93a0fa824_rw_1920.webp", year:2025 },
   { id:"p08", title:"AI Character - ComfyUI Pipeline", description:"AI-assisted character creation pipeline using ComfyUI. Custom workflows for style-consistent character generation and animation.", categories:["ai"], tags:["ai","creative-tool","text-to-image","comfyui","character","FLUX","WanAI"], tools:["ComfyUI","RunPod","Flux","LoRA","WanAI"], thumbnail:"AI", image:"images/AI/Character_Comfyui/Deliverables_1.webp", year:2026 },
   { id:"p09", hidden:true, title:"Resorsus - Platform UI", description:"UI/UX design for Resorsus platform. Clean, modern interface with comprehensive design system and dark theme.", categories:["ui-ux"], tags:["platform","saas","interface","dashboard","web","design","dark-mode"], tools:["Figma","HTML", "CSS"], thumbnail:"UI", image:"images/UI/Resorsus/8e50e9a5-ad79-47a9-8529-8128556506cf_rw_1920.webp", year:2025 },
   { id:"p10", hidden:true, title:"Whaf - 3D Product Visualization", description:"3D product visualization and rendering for Whaf. High-fidelity models with realistic materials and lighting.", categories:["3d"], tags:["3d","product","visualization","rendering","blender","materials","ecommerce"], tools:["Cinema4D","Substance Painter","Photoshop","After Effects"], thumbnail:"3D", image:"images/3D/Whaf/image (4).png", year:2022 },
   { id:"p11", hidden:true, title:"Mid poly 3D Assets", description:"Mid-poly asset collection presented with interactive Sketchfab embeds.", categories:["3d"], tags:["mid-poly","3d-assets","sketchfab","interactive","modeling"], tools:["Blender","Sketchfab"], thumbnail:"3D", image:"images/3D/Mid-Poly/midpoly.png", year:2022 },
   { id:"p12", title:"Huawei VR - VR Game Projects", description:"VR Game Prototyping (Huawei R&D), I handle the full production pipeline from concept to final engine integration. I work with both real-time and pre-rendered projects, ensuring visual quality, technical efficiency, and creative consistency.", categories:["vr-ar","3d","ui-ux"], tags:["vr","training","unity","immersive","spatial-ui","hand-tracking","huawei"], tools:["Unity","C#","VR","Blender"], thumbnail:"VR", image:"images/VR/Huawei/757b462a-61b6-452c-ae8d-ae7df9baddd0.webp", year:2023 },
-  { id:"p13", title:"Dollvet  - Villa-Office Design", description:"The building was completely designed using 3DsMax and imported into Unreal Engine to allow the client to see every detail of the building giving options to change the colors, objects, and lightnings depending on the needs.", categories:["architecture","vr-ar"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"images/Architecture/Dollvet/12d667ec-bc78-4b14-8324-ac10d6783e76_rw_1920.webp", year:2022 },
-  { id:"p14", title:"Istanbloom - Interior Design", description:"Interior design and architectural visualization for Istanbloom residential project. Living spaces, bathrooms, and lifestyle renders.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"images/Architecture/Istanbloom/ff1 (1).webp", year:2021 },
+  { id:"p13", title:"Dollvet  - Villa-Office Design", description:"The building was completely designed using 3DsMax and imported into Unreal Engine to allow the client to see every detail of the building giving options to change the colors, objects, and lightnings depending on the needs.", categories:["architecture","vr-ar"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"story:meeting", cardImage:"story:meeting", year:2022 },
+  { id:"p14", title:"Istanbloom - Interior Design", description:"Interior design and architectural visualization for Istanbloom residential project. Living spaces, bathrooms, and lifestyle renders.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"story:bedroom", cardImage:"story:bedroom", year:2021 },
   { id:"p15", title:"AI Thesis - Research Project", description:"The project aims to provide integrated innovative preferences that can enhance the gaming experience and benefit the user with advancing technologies, based theoretically on the historical development of in-game user preferences. This will provide users with the opportunity to build the game, making them a part of the design process, ensuring the production of an endless experience. This game leverages the capabilities of the AI, which allows players to create and customize their canvases through their prompt, offering a unique interactive experience.", categories:["ai","vr-ar"], tags:["ai","research","thesis","generative","automation","academic","design"], tools:["OpenAI - API","Unity","Hunyuan3D","C#"], thumbnail:"AI", image:"images/AI/Thesis/1 (1).webp", year:2024 },
   { id:"p16", hidden:true, title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
   { id:"p17", title:"Gaze Garden - AR Tiktok Project", description:"This AR Project Was created using TikTok Effect House for TikTok effects. You can try it by scanning the QR code on the TikTok app.", categories:["vr-ar"], tags:["immersive","media design","tiktok","berlin"], tools:["Tiktok Studio","AR","image tracking"], thumbnail:"AR", image:"images/VR/GazeGarden/PHOTO-2024-06-18-17-28-53.jpg", year:2024 },
@@ -851,7 +904,7 @@ function renderProjectStorySection(p) {
     <article class="pm-story-item ${i === currentProjectImageIndex ? 'active' : ''}" data-story-index="${i}" onclick="setProjectImage(${i})">
       ${isVideoMedia(img)
         ? `<div class="pm-story-media pm-story-video-thumb" role="img" aria-label="${p.title + ' video ' + (i + 1)}"><span class="pm-video-thumb-badge">Video</span><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span></div>`
-        : `<img class="pm-story-media pm-story-image" src="${getImmediatePreferredImage(img)}" data-base-src="${img}" alt="${p.title + ' visual ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low" onclick="event.stopPropagation(); openImageLightbox(this.getAttribute('data-base-src') || this.currentSrc || this.src)">`
+        : `<img class="pm-story-media pm-story-image" src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${p.title + ' visual ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low" onclick="event.stopPropagation(); openImageLightbox(this.getAttribute('data-base-src') || this.currentSrc || this.src)">`
       }
       ${currentProjectCaptions[img] ? `<div class="pm-story-caption">${currentProjectCaptions[img]}</div>` : ''}
     </article>
@@ -988,6 +1041,7 @@ function mountProjectEmbeds(projectId) {
 }
 
 function prefetchImageAsset(src) {
+  if (isStoryImage(src)) { ensureStoryImages(); return; }
   const normalizedSrc = normalizeImagePath(src);
   if (!normalizedSrc || prefetchedImageAssets.has(normalizedSrc) || isVideoMedia(normalizedSrc)) return;
   prefetchedImageAssets.add(normalizedSrc);
@@ -1440,7 +1494,7 @@ function renderProjectModal(p) {
         : (activeImage ? (
         activeIsVideo
           ? '<video class="pm-hero-video" id="pmHeroVideo" src="'+activeImage+'" playsinline muted loop autoplay controls preload="metadata" onclick="openImageLightbox(this.currentSrc || this.src)"></video>'
-          : '<img class="pm-hero-img" id="pmHeroImage" src="'+activePreviewImage+'" data-base-src="'+activeImage+'" alt="'+p.title+'" loading="eager" decoding="async" fetchpriority="high" onclick="openImageLightbox(this.getAttribute(\'data-base-src\') || this.currentSrc || this.src)">'
+          : '<img class="pm-hero-img" id="pmHeroImage" src="'+activePreviewImage+'" data-base-src="'+activeImage+'"'+storyKeyAttr(activeImage)+' alt="'+p.title+'" loading="eager" decoding="async" fetchpriority="high" onclick="openImageLightbox(this.getAttribute(\'data-base-src\') || this.currentSrc || this.src)">'
       ) : '<div class="pm-hero-emoji">'+p.thumbnail+'</div>')}
       <div class="pm-hero-gradient"></div>
       ${activeImage && !useEmbedAsCover ? `
@@ -1466,7 +1520,7 @@ function renderProjectModal(p) {
         <button class="pm-gallery-thumb ${i === currentProjectImageIndex ? 'active' : ''}" onclick="setProjectImage(${i})">
           ${isVideoMedia(img)
             ? `<div class="pm-gallery-video-thumb" role="img" aria-label="${p.title + ' video ' + (i + 1)}"><span class="pm-video-thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"></path></svg></span><span class="pm-video-thumb-badge">Video</span></div>`
-            : `<img src="${getImmediatePreferredImage(img)}" data-base-src="${img}" alt="${p.title + ' ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low">`
+            : `<img src="${getImmediatePreferredImage(img)}" data-base-src="${img}"${storyKeyAttr(img)} alt="${p.title + ' ' + (i + 1)}" loading="lazy" decoding="async" fetchpriority="low">`
           }
           ${currentProjectCaptions[img] ? `<div class="pm-gallery-caption">${currentProjectCaptions[img]}</div>` : ''}
         </button>
@@ -1678,7 +1732,7 @@ function buildCategorySeoMeta(catId) {
     title: seoCopy.title || `${catLabels[normalizedCatId] || normalizedCatId} Projects | Fatih Gulen`,
     description: seoCopy.description || SEO_DEFAULTS.description,
     url: toAbsoluteSiteUrl(getCategoryPath(normalizedCatId)),
-    image: toAbsoluteSiteUrl(getProjectCardImage(fallbackProject) || (fallbackProject && fallbackProject.image) || SEO_DEFAULTS.image),
+    image: toAbsoluteSiteUrl([getProjectCardImage(fallbackProject), fallbackProject && fallbackProject.image].find((s) => s && !isStoryImage(s)) || SEO_DEFAULTS.image),
     imageAlt: `${catLabels[normalizedCatId] || normalizedCatId} work by Fatih Gulen`
   };
 }
@@ -1689,7 +1743,7 @@ function buildProjectSeoMeta(project) {
     title: `${stripMetaFormatting(project.title)} | Fatih Gulen`,
     description: clampMetaDescription(project.description || SEO_DEFAULTS.description),
     url: toAbsoluteSiteUrl(getProjectSharePath(project)),
-    image: toAbsoluteSiteUrl(getProjectCardImage(project) || project.image || SEO_DEFAULTS.image),
+    image: toAbsoluteSiteUrl([getProjectCardImage(project), project.image].find((s) => s && !isStoryImage(s)) || SEO_DEFAULTS.image),
     imageAlt: `${stripMetaFormatting(project.title)} by Fatih Gulen`,
     category: primaryCategory
   };
@@ -2745,7 +2799,7 @@ function renderAiRelatedProject(project) {
     '<div class="ai-related-project-label">Related project</div>' +
     '<button type="button" class="ai-related-project-card" onclick="openProject(\'' + escapeJs(project.id) + '\')">' +
       (projectImage
-        ? '<span class="ai-related-project-thumb"><img src="' + escapeHtml(projectImage) + '" alt="' + escapeHtml(project.title) + '" loading="lazy" decoding="async"></span>'
+        ? '<span class="ai-related-project-thumb"><img src="' + escapeHtml(getImmediatePreferredImage(projectImage)) + '"' + storyKeyAttr(projectImage) + ' alt="' + escapeHtml(project.title) + '" loading="lazy" decoding="async"></span>'
         : '<span class="ai-related-project-thumb">Project</span>') +
       '<span class="ai-related-project-meta">' +
         '<span class="ai-related-project-title">Would you like to see this related project?</span>' +
@@ -3020,12 +3074,12 @@ function renderProjectCardMarkup(project, index) {
   const metaHtml = toolsHtml && yearHtml
     ? toolsHtml + '<span class="card-meta-sep" aria-hidden="true">&middot;</span>' + yearHtml
     : (toolsHtml || yearHtml);
-  return '<div class="project-card" onclick="openProject(\''+project.id+'\')" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+cardImage+'" alt="'+project.title+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div></div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+project.title+'</div><div class="card-desc">'+project.description+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
+  return '<div class="project-card" onclick="openProject(\''+project.id+'\')" style="transition-delay:'+Math.min(index, 5)*0.05+'s"><div class="card-thumbnail">'+(cardImage ? '<img class="card-thumbnail-img" src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="'+(eagerAboveFold ? 'eager' : 'lazy')+'" decoding="async" fetchpriority="'+fetchPriority+'">' : '<div class="card-thumbnail-inner">'+project.thumbnail+'</div>')+'<div class="card-gradient"></div></div><div class="card-body"><div class="card-tags">'+project.categories.map(c=>'<span class="card-tag">'+(catLabels[c]||c)+'</span>').join('')+'</div><div class="card-title">'+project.title+'</div><div class="card-desc">'+project.description+'</div><div class="card-meta"><div class="card-tools-wrap">'+metaHtml+'</div><div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div></div></div>';
 }
 
 function renderRelatedProjectCardMarkup(project) {
   const cardImage = getProjectCardImage(project);
-  return '<article class="related-card" onclick="openProject(\''+project.id+'\')"><div class="related-thumb">'+(cardImage ? '<img src="'+cardImage+'" alt="'+project.title+'" loading="lazy" decoding="async" fetchpriority="low">' : '')+'</div><div class="related-name">'+project.title+'</div></article>';
+  return '<article class="related-card" onclick="openProject(\''+project.id+'\')"><div class="related-thumb">'+(cardImage ? '<img src="'+getImmediatePreferredImage(cardImage)+'"'+storyKeyAttr(cardImage)+' alt="'+project.title+'" loading="lazy" decoding="async" fetchpriority="low">' : '')+'</div><div class="related-name">'+project.title+'</div></article>';
 }
 
 // --- RENDER ---

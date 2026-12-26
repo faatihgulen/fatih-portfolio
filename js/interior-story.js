@@ -1,30 +1,33 @@
 /* Interior Design scrollytelling — lazy-loads its images only when opened. */
 (function () {
   var STEPS = [
-    { img: 'meeting', chapter: '01', kicker: 'Dollvet · Meeting Room', title: 'Wood, light, focus.',
+    { img: 'meeting', chapter: '01', label: 'Meeting', kicker: 'Dollvet · Meeting Room', title: 'Wood, light, focus.',
       text: 'I wrapped the room in walnut and let the blinds draw lines across the table. A meeting room should hold attention the way good light holds a room.',
       project: 'p13', cta: 'View Dollvet project' },
-    { img: 'lounge', chapter: '02', kicker: 'Dollvet · Lounge', title: 'Leather, onyx, weight.',
+    { img: 'lounge', chapter: '02', label: 'Lounge', kicker: 'Dollvet · Lounge', title: 'Leather, onyx, weight.',
       text: 'Next door the tone drops: tufted leather, backlit onyx, a ceiling that presses gently down. Warmth here is not decoration, it is the material itself.',
       project: 'p13', cta: 'View Dollvet project' },
-    { img: 'bedroom', chapter: '03', kicker: 'Istanbloom · Bedroom', title: 'Concrete, city, sunset.',
+    { img: 'bedroom', chapter: '03', label: 'Bedroom', kicker: 'Istanbloom · Bedroom', title: 'Concrete, city, sunset.',
       text: 'A bedroom above the city, kept quiet on purpose. Raw concrete, one round mirror, and the sunset doing the decorating every evening.',
       project: 'p14', cta: 'View Istanbloom project' },
-    { img: 'villaFront', chapter: '04', kicker: 'Ogut Tarabya · Villa', title: 'Then the house turns.',
+    { img: 'villaFront', chapter: '04', label: 'Front', kicker: 'Ogut Tarabya · Villa', title: 'Then the house turns.',
       text: 'Four facades, one language: travertine, black steel, arches. Keep scrolling and walk around it with me.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaStained', chapter: '04', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
+    { img: 'villaStained', chapter: '04', label: 'Pool', kicker: 'Ogut Tarabya · Pool Facade', title: 'Stained glass, kept quiet.',
       text: 'The arches glow from inside at dusk, but the glass stays muted — earth tones, not a fairground. The pool doubles everything.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaSide', chapter: '04', kicker: 'Ogut Tarabya · Side Facade', title: 'The calm side.',
+    { img: 'villaSide', chapter: '04', label: 'Side', kicker: 'Ogut Tarabya · Side Facade', title: 'The calm side.',
       text: 'Fewer openings, longer shadows. A house needs a quiet face too, where the garden does the talking.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaRear', chapter: '04', kicker: 'Ogut Tarabya · Rear Facade', title: 'Stairs to the terrace.',
+    { img: 'villaRear', chapter: '04', label: 'Rear', kicker: 'Ogut Tarabya · Rear Facade', title: 'Stairs to the terrace.',
       text: 'The outside stair is the social spine of the house: kitchen below, terrace above, dinner in between.',
       project: 'p06', cta: 'View villa project' },
-    { img: 'villaPool', chapter: '04', kicker: 'Ogut Tarabya · Evening', title: 'Last light, still water.',
+    { img: 'villaPool', chapter: '04', label: 'Evening', kicker: 'Ogut Tarabya · Evening', title: 'Last light, still water.',
       text: 'This is the moment I design for — when the interior light takes over and the house starts glowing from within. The projects below tell the rest.',
-      project: 'p06', cta: 'View villa project' }
+      project: 'p06', cta: 'View villa project' },
+    { img: 'villaPool', chapter: '04', label: 'Projects', kicker: 'Ogut Tarabya · Villa', title: 'The rest is below.',
+      text: 'Every facade, room and detail lives in the projects underneath. Keep scrolling, or jump straight into the villa.',
+      project: 'p06', cta: 'Browse interior projects', ctaAction: 'storyScrollToGrid' }
   ];
 
   var loading = null;
@@ -33,7 +36,7 @@
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226a';
+      s.src = 'js/interior-story-images.js?v=20261226b';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -58,10 +61,15 @@
       var d = pos - i;
       var img = imgs[i];
       if (img) {
-        var op = clamp(1 - Math.abs(d), 0, 1);
+        // Hold each image fully opaque, crossfade only near the boundary,
+        // so every facade gets its own clear moment while scrolling.
+        var op = clamp(1 - Math.max(0, Math.abs(d) - 0.32) / 0.36, 0, 1);
         img.style.opacity = op.toFixed(3);
-        var scale = 1.06 + 0.1 * clamp(1 - Math.abs(d), 0, 1) + 0.04 * clamp(d + 0.5, 0, 1);
-        var tx = d * -2.2;
+        var mobile = window.matchMedia('(max-width: 768px)').matches;
+        var scale = mobile
+          ? 1.01 + 0.025 * clamp(1 - Math.abs(d), 0, 1)
+          : 1.04 + 0.05 * clamp(1 - Math.abs(d), 0, 1) + 0.02 * clamp(d + 0.5, 0, 1);
+        var tx = d * (mobile ? -0.6 : -1.6);
         img.style.transform = 'scale(' + scale.toFixed(3) + ') translateX(' + tx.toFixed(2) + '%)';
         img.style.zIndex = i === active ? 2 : 1;
       }
@@ -74,7 +82,7 @@
       }
       if (dots[i]) dots[i].classList.toggle('active', i === active);
     }
-    if (counterEl) counterEl.textContent = STEPS[active].chapter + ' / 04';
+    if (counterEl) counterEl.textContent = STEPS[active].chapter + ' · ' + STEPS[active].label + ' / 04';
     if (barEl) barEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
   }
 
@@ -93,7 +101,7 @@
       return '<div class="story-step" data-i="' + i + '"><article class="story-card' + (i % 2 ? ' right' : '') + '">' +
         '<div class="story-kicker"><span>' + s.chapter + '</span>' + s.kicker + '</div>' +
         '<h3>' + s.title + '</h3><p>' + s.text + '</p>' +
-        '<button type="button" class="story-cta" onclick="openProject(\'' + s.project + '\')">' + s.cta + ' <span aria-hidden="true">→</span></button>' +
+        '<button type="button" class="story-cta" onclick="' + (s.ctaAction ? s.ctaAction + '()' : 'openProject(\'' + s.project + '\')') + '">' + s.cta + ' <span aria-hidden="true">→</span></button>' +
         '</article></div>';
     }).join('');
     var dotsHtml = STEPS.map(function (s, i) {
@@ -131,6 +139,11 @@
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  window.storyScrollToGrid = function () {
+    var grid = document.querySelector('.project-grid');
+    if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   window.mountInteriorStory = function () {
     var area = document.getElementById('responseArea');
