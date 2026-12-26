@@ -36,7 +36,8 @@ const SITE_I18N = {
     service5Text: 'Fast concept variants explored early, plus ComfyUI pipelines for consistent concept and character generation.',
     service6Title: 'AI Workflow Automation, Quantity Takeoff & Cost Estimation',
     service6Text: 'AI workflows that extract order data from technical drawings, as built at NSI, and turn quantities into clear quotes and cost estimates.',
-    servicesContact: 'Have a space in mind?',
+    servicesContact: 'Have a space in mind?', trustLine: 'NSI \u00b7 Huawei R&D \u00b7 BSH \u00b7 Frankfurt am Main',
+    closingSub: 'Tell me about the room, the building, or the idea. I will reply with a first direction.',
     initialState: 'Select a category or type a query to explore projects. Press <span class="keystroke">Enter</span> to search.',
     aiChecking: 'Checking AI...', aiOnline: 'AI ready', aiOffline: 'AI currently unavailable',
     aiOnlineTitle: 'The live AI assistant is available.', aiOfflineTitle: 'The live AI assistant is currently unavailable; local answers still work.',
@@ -91,7 +92,8 @@ const SITE_I18N = {
     service5Text: 'Schnelle Konzeptvarianten in der Frühphase und ComfyUI-Pipelines für konsistente Konzept- und Charaktergenerierung.',
     service6Title: 'KI-Workflow-Automatisierung, Mengenermittlung & Kostenschätzung',
     service6Text: 'KI-Workflows, die Bestelldaten aus technischen Zeichnungen auslesen, wie bei NSI aufgebaut, und Mengen in klare Angebote und Kostenschätzungen überführen.',
-    servicesContact: 'Haben Sie einen Raum im Kopf?',
+    servicesContact: 'Haben Sie einen Raum im Kopf?', trustLine: 'NSI \u00b7 Huawei R&D \u00b7 BSH \u00b7 Frankfurt am Main',
+    closingSub: 'Erzählen Sie mir vom Raum, vom Gebäude oder von der Idee. Ich antworte mit einer ersten Richtung.',
     initialState: 'Wählen Sie eine Kategorie oder geben Sie eine Frage ein. Drücken Sie <span class="keystroke">Enter</span> zum Suchen.',
     aiChecking: 'KI wird geprüft...', aiOnline: 'KI bereit', aiOffline: 'KI derzeit nicht verfügbar',
     aiOnlineTitle: 'Der Live-KI-Assistent ist verfügbar.', aiOfflineTitle: 'Der Live-KI-Assistent ist derzeit nicht verfügbar; lokale Antworten funktionieren weiterhin.',
@@ -2088,7 +2090,7 @@ function buildHomeSeoMeta() {
     description: isGerman()
       ? 'Fatih Gulen ist Innenarchitekt in Frankfurt am Main und gestaltet Wohn- und Gewerbeinnenräume mit KI-Tools und VR/AR-Visualisierung.'
       : SEO_DEFAULTS.description,
-    url: toAbsoluteSiteUrl(SEO_DEFAULTS.path),
+    url: toAbsoluteSiteUrl(isGerman() ? '/de/' : SEO_DEFAULTS.path),
     image: toAbsoluteSiteUrl(SEO_DEFAULTS.image),
     imageAlt: isGerman() ? 'Innenarchitektur von Fatih Gulen' : SEO_DEFAULTS.imageAlt
   };
@@ -2129,6 +2131,8 @@ function applySeoMeta(meta) {
   document.title = nextMeta.title;
   setMetaTagContent('meta[name="description"]', nextMeta.description);
   setLinkHref('link[rel="canonical"]', nextMeta.url);
+  setMetaTagContent('meta[property="og:locale"]', isGerman() ? 'de_DE' : 'en_US');
+  setMetaTagContent('meta[property="og:locale:alternate"]', isGerman() ? 'en_US' : 'de_DE');
   setMetaTagContent('meta[property="og:title"]', nextMeta.title);
   setMetaTagContent('meta[property="og:description"]', nextMeta.description);
   setMetaTagContent('meta[property="og:url"]', nextMeta.url);
@@ -3562,7 +3566,7 @@ const FEATURED_PROJECTS = [
 function renderFeaturedProjects(force) {
   const grid = document.getElementById('featuredGrid');
   if (!grid || (grid.children.length && !force)) return;
-  grid.innerHTML = FEATURED_PROJECTS.map((item) => {
+  grid.innerHTML = FEATURED_PROJECTS.map((item, itemIndex) => {
     const project = getProjectById(item.id);
     if (!project) return '';
     const cardImage = getProjectCardImage(project);
@@ -3570,6 +3574,7 @@ function renderFeaturedProjects(force) {
     return '<button type="button" class="featured-card" onclick="openProject(\'' + project.id + '\')" aria-label="' + escapeHtml(t('viewProject')) + ': ' + item.name + '">' +
       '<span class="featured-media">' +
         (cardImage ? '<img src="' + getImmediatePreferredImage(cardImage) + '"' + storyKeyAttr(cardImage) + ' alt="' + item.name + ' — ' + kind + '" loading="lazy" decoding="async" fetchpriority="low">' : '') +
+        '<span class="featured-index" aria-hidden="true">' + String(itemIndex + 1).padStart(2, '0') + '</span>' +
         '<span class="featured-year">' + (project.year || '') + '</span>' +
       '</span>' +
       '<span class="featured-body">' +
@@ -4658,26 +4663,7 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
     ctx.arc(x, y, g, 0, Math.PI * 2);
     ctx.fill();
 
-    // Bright core - 4-point star shape for feature stars
-    if (isBright) {
-      ctx.save();
-      ctx.globalAlpha = a * 0.8;
-      ctx.strokeStyle = `rgba(${color.r},${color.g},${color.b},${a * 0.6})`;
-      ctx.lineWidth = 0.5;
-      // Horizontal line
-      ctx.beginPath();
-      ctx.moveTo(x - s * 3, y);
-      ctx.lineTo(x + s * 3, y);
-      ctx.stroke();
-      // Vertical line
-      ctx.beginPath();
-      ctx.moveTo(x, y - s * 3);
-      ctx.lineTo(x, y + s * 3);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Core dot
+    // Soft amber dust core (no star cross; earth-tone light motes)
     ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},${a})`;
     ctx.beginPath();
     ctx.arc(x, y, s, 0, Math.PI * 2);

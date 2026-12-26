@@ -7,11 +7,15 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="Fatih Gulen">
 <link rel="canonical" href="https://fatihgulen.com/">
+<link rel="alternate" hreflang="en" href="https://fatihgulen.com/">
+<link rel="alternate" hreflang="de" href="https://fatihgulen.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://fatihgulen.com/">
 <meta name="theme-color" content="#1c1713">
 <link rel="icon" href="/images/Fatih_Gulen/BE850BFB-C48D-4FF7-91A2-4BFC9C0CB79C.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/images/Fatih_Gulen/1767480367261.webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:site_name" content="Fatih Gulen">
 <meta property="og:title" content="Fatih Gulen | Interior Designer in Frankfurt am Main">
 <meta property="og:description" content="Fatih Gulen is an interior designer based in Frankfurt am Main, working on residential and commercial interiors with AI tools and VR/AR visualization.">
@@ -90,6 +94,7 @@
     document.documentElement.dataset.theme = theme;
     var lang = null;
     try { lang = window.localStorage.getItem('fatih-lang'); } catch (e) {}
+    if (window.location.pathname.indexOf('/de') === 0) lang = 'de';
     if (lang !== 'de' && lang !== 'en') {
       lang = (navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
     }
@@ -97,7 +102,7 @@
     document.documentElement.dataset.lang = lang;
   })();
 </script>
-<link rel="stylesheet" href="css/site.css?v=20261226ao" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261226ap" fetchpriority="high">
 </head>
 <body>
 <div class="ambient-glow"></div>
@@ -307,6 +312,7 @@
     <button class="logo" type="button" onclick="resetView()" aria-label="Fatih Gulen, back to start" data-i18n-aria="logoHome"><span aria-hidden="true">*</span> Fatih Gulen</button>
     <div class="header-meta">
       <button class="header-link" id="aboutTrigger" type="button" onclick="openAbout()" aria-haspopup="dialog" data-i18n="about">About</button>
+      <button class="header-link header-services" type="button" onclick="openServices()" aria-haspopup="dialog" aria-controls="servicesPanel" data-i18n="services">Services</button>
       <a class="header-contact" href="mailto:faatihgulen@gmail.com" data-i18n="contact">Contact</a>
       <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch to light mode" title="Switch to light mode" data-theme="dark">
         <span class="theme-toggle-icon" aria-hidden="true">
@@ -343,7 +349,21 @@
     <div class="hero-copy" id="heroCopy">
       <h1><span class="hero-line hero-line-primary" data-i18n="heroLine1">Ask me anything.</span><span class="hero-line" data-i18n-html="heroLine2">I'll show you <em>the work.</em></span></h1>
       <p class="hero-sub" data-i18n="heroSub">Interior environments designed to be experienced, not just seen.</p>
+      <div class="trust-line" data-i18n="trustLine">NSI &middot; Huawei R&amp;D &middot; BSH &middot; Frankfurt am Main</div>
     </div>
+  </section>
+
+<section class="featured-projects" id="featuredProjects" aria-label="Featured projects" data-i18n-aria="featuredProjects">
+    <div class="featured-head">
+      <span class="featured-eyebrow" data-i18n="selectedWork">Selected work</span>
+      <span class="featured-note featured-hint" id="featuredHint" data-i18n-html="swipeExplore">Swipe to explore <span aria-hidden="true">→</span></span>
+      <span class="featured-controls">
+        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects" data-i18n-aria="previousProjects">←</button>
+        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects" data-i18n-aria="nextProjects">→</button>
+      </span>
+    </div>
+    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways" data-i18n-aria="selectedProjectsScroll"></div>
+    <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
   </section>
 
   <!-- =========== TOUR BOT (below hero) =========== -->
@@ -383,20 +403,6 @@
     <button class="suggest-chip" onclick="usePrompt(this)">Contact details</button>
   </div>
 
-  <section class="featured-projects" id="featuredProjects" aria-label="Featured projects" data-i18n-aria="featuredProjects">
-    <div class="featured-head">
-      <span class="featured-eyebrow" data-i18n="selectedWork">Selected work</span>
-      <span class="featured-note featured-hint" id="featuredHint" data-i18n-html="swipeExplore">Swipe to explore <span aria-hidden="true">→</span></span>
-      <span class="featured-controls">
-        <span class="featured-counter" id="featuredCounter" aria-live="polite">01 / 10</span>
-        <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Previous projects" data-i18n-aria="previousProjects">←</button>
-        <button type="button" class="featured-arrow" id="featuredNext" aria-label="Next projects" data-i18n-aria="nextProjects">→</button>
-      </span>
-    </div>
-    <div class="featured-grid" id="featuredGrid" tabindex="0" aria-label="Selected projects, scroll sideways" data-i18n-aria="selectedProjectsScroll"></div>
-    <div class="featured-progress" aria-hidden="true"><span id="featuredProgressBar"></span></div>
-    <div class="featured-dots" id="featuredDots" aria-hidden="true"></div>
-  </section>
 
   <section class="ai-answer-container" id="aiAnswerContainer" aria-live="polite" hidden>
     <div class="ai-answer-label" data-i18n="aiAnswer">AI Answer</div>
@@ -436,8 +442,12 @@
   </div>
 
   <section class="bottom-contact" aria-label="Contact" data-i18n-aria="contact">
+    <div class="closing-eyebrow" data-i18n="contact">Contact</div>
+    <h2 class="closing-title" data-i18n="servicesContact">Have a space in mind?</h2>
+    <p class="closing-sub" data-i18n="closingSub">Tell me about the room, the building, or the idea. I will reply with a first direction.</p>
     <div class="hero-contact">
       <a class="hero-contact-main" href="mailto:faatihgulen@gmail.com">faatihgulen@gmail.com</a>
+      <a class="hero-contact-link" href="tel:+4917637160838">+49 176 37160838</a>
       <a class="hero-contact-link" href="https://www.linkedin.com/in/faatihgulen/" target="_blank" rel="noreferrer">LinkedIn</a>
     </div>
   </section>
@@ -452,8 +462,8 @@
   </footer>
 </div>
 
-<script src="js/site.js?v=20261226ao" defer fetchpriority="high"></script>
-<script src="js/hero-motion.js?v=20261226ao" defer></script>
-<script src="js/interior-story.js?v=20261226ao" defer></script>
+<script src="js/site.js?v=20261226ap" defer fetchpriority="high"></script>
+<script src="js/hero-motion.js?v=20261226ap" defer></script>
+<script src="js/interior-story.js?v=20261226ap" defer></script>
 </body>
 </html>
