@@ -1,4 +1,4 @@
-/* Interior Design catalog strip — a horizontal, swipeable catalog that
+/* Category catalog strips — a horizontal, swipeable catalog that
    sits inside the normal vertical page flow. No scroll lock, no snap
    hijack: the page scrolls naturally everywhere, the strip scrolls
    sideways on its own. Images lazy-load only when the catalog opens. */
@@ -21,13 +21,54 @@
       project: 'p14' }
   ];
 
+  var CATALOGS = {
+    'architecture': {
+      eyebrow: 'Interior Design', listTitle: 'All interior projects',
+      aria: 'Interior design catalog', trackAria: 'Interior projects, scroll sideways',
+      items: ITEMS
+    },
+    'ai': {
+      eyebrow: 'AI', listTitle: 'All AI projects',
+      aria: 'AI catalog', trackAria: 'AI projects, scroll sideways',
+      items: [
+        { img: 'images/_card/p01.webp', index: '01', name: 'AERONIX', kind: 'EV Dashboard', year: '2026',
+          line: 'Electric vehicle dashboard concept — drive modes, charging screens and the in-car display.',
+          project: 'p01' },
+        { img: 'images/_card/p08.webp', index: '02', name: 'AI Character', kind: 'ComfyUI Pipeline', year: '2026',
+          line: 'A character generation pipeline that keeps one character consistent across images and animation.',
+          project: 'p08' },
+        { img: 'images/_card/p15.webp', index: '03', name: 'AI Thesis', kind: 'Research Project', year: '2024',
+          line: 'Players describe changes in text prompts and the game generates parts of its world from them.',
+          project: 'p15' }
+      ]
+    },
+    'vr-ar': {
+      eyebrow: 'VR / AR', listTitle: 'All VR / AR projects',
+      aria: 'VR and AR catalog', trackAria: 'VR and AR projects, scroll sideways',
+      items: [
+        { img: 'images/_card/p15.webp', index: '01', name: 'AI Thesis', kind: 'Research Project', year: '2024',
+          line: 'Players describe changes in text prompts and the game generates parts of its world from them.',
+          project: 'p15' },
+        { img: 'images/_card/p17.webp', index: '02', name: 'Gaze Garden', kind: 'AR Effect', year: '2024',
+          line: 'An augmented reality effect built in TikTok Effect House, live via QR code.',
+          project: 'p17' },
+        { img: 'images/_card/p12.webp', index: '03', name: 'Huawei VR', kind: 'VR Game Projects', year: '2023',
+          line: 'VR game prototypes at Huawei R&D — concept, 3D environments, lighting and engine integration.',
+          project: 'p12' },
+        { img: 'meeting', index: '04', name: 'Dollvet', kind: 'Villa-Office', year: '2022',
+          line: 'Walk the building before construction and test colours, objects and lighting in real time.',
+          project: 'p13' }
+      ]
+    }
+  };
+
   var loading = null;
   function loadImages() {
     if (window.INTERIOR_STORY_IMAGES) return Promise.resolve();
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'js/interior-story-images.js?v=20261226ag';
+      s.src = 'js/interior-story-images.js?v=20261226ah';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -40,13 +81,15 @@
     return (window.INTERIOR_STORY_IMAGES || {})[item.img] || '';
   }
 
-  function build(area) {
+  function build(area, catalog) {
     if (!area || area.querySelector('.interior-catalog')) return;
+    var items = catalog.items;
+    var total = ('0' + items.length).slice(-2);
     var section = document.createElement('section');
     section.className = 'interior-catalog';
-    section.setAttribute('aria-label', 'Interior design catalog');
+    section.setAttribute('aria-label', catalog.aria);
 
-    var cardsHtml = ITEMS.map(function (item) {
+    var cardsHtml = items.map(function (item) {
       return '<article class="catalog-card" data-project="' + item.project + '">' +
         '<div class="catalog-media">' +
           '<img src="' + imgSrc(item) + '" alt="' + item.name + ' — ' + item.kind + '" decoding="async" draggable="false">' +
@@ -62,7 +105,7 @@
       '</article>';
     }).join('');
 
-    var dotsHtml = ITEMS.map(function (item, i) {
+    var dotsHtml = items.map(function (item, i) {
       return '<button type="button" class="catalog-dot' + (i === 0 ? ' active' : '') +
         '" data-i="' + i + '" aria-label="Go to ' + item.name + '"></button>';
     }).join('');
@@ -70,31 +113,31 @@
     section.innerHTML =
       '<div class="catalog-head">' +
         '<div class="catalog-title-wrap">' +
-          '<div class="catalog-eyebrow">Interior Design</div>' +
+          '<div class="catalog-eyebrow">' + catalog.eyebrow + '</div>' +
           '<h2 class="catalog-title">The catalog</h2>' +
         '</div>' +
         '<div class="catalog-tools">' +
           '<span class="catalog-hint">Swipe to explore <span class="catalog-hint-arrow" aria-hidden="true">→</span></span>' +
-          '<span class="catalog-counter">01 / 05</span>' +
+          '<span class="catalog-counter">01 / ' + total + '</span>' +
           '<button type="button" class="catalog-arrow catalog-prev" aria-label="Previous project">←</button>' +
           '<button type="button" class="catalog-arrow catalog-next" aria-label="Next project">→</button>' +
         '</div>' +
       '</div>' +
-      '<div class="catalog-track" tabindex="0" aria-label="Interior projects, scroll sideways">' + cardsHtml + '</div>' +
+      '<div class="catalog-track" tabindex="0" aria-label="' + catalog.trackAria + '">' + cardsHtml + '</div>' +
       '<div class="catalog-foot">' +
         '<div class="catalog-progress"><div class="catalog-progress-bar"></div></div>' +
         '<div class="catalog-dots">' + dotsHtml + '</div>' +
       '</div>';
 
     // Catalog first; below it a short index instead of repeating the
-    // same five projects as a full grid with long descriptions.
+    // same projects as a full grid with long descriptions.
     area.insertBefore(section, area.firstChild);
     var grid = area.querySelector('.project-grid');
     if (grid) {
       var indexNav = document.createElement('nav');
       indexNav.className = 'catalog-index';
-      indexNav.setAttribute('aria-label', 'All interior design projects');
-      indexNav.innerHTML = '<div class="catalog-index-title">All interior projects</div>' + ITEMS.map(function (item) {
+      indexNav.setAttribute('aria-label', catalog.listTitle);
+      indexNav.innerHTML = '<div class="catalog-index-title">' + catalog.listTitle + '</div>' + items.map(function (item) {
         return '<button type="button" class="catalog-index-row" data-project="' + item.project + '">' +
           '<span class="catalog-index-num">' + item.index + '</span>' +
           '<span class="catalog-index-name">' + item.name + '</span>' +
@@ -150,7 +193,7 @@
         bar.style.transform = 'scaleX(' + Math.max(0.04, progress).toFixed(4) + ')';
         var active = activeIndex();
         dots.forEach(function (dot, i) { dot.classList.toggle('active', i === active); });
-        counter.textContent = ITEMS[active].index + ' / 05';
+        counter.textContent = items[active].index + ' / ' + total;
         prevBtn.disabled = track.scrollLeft <= 4;
         nextBtn.disabled = track.scrollLeft >= max - 4;
         section.classList.toggle('catalog-scrolled', track.scrollLeft > 24);
@@ -204,7 +247,7 @@
         var expandBtn = e.target.closest ? e.target.closest('[data-expand]') : null;
         if (expandBtn) {
           e.stopPropagation();
-          var item = ITEMS.filter(function (it) { return it.project === expandBtn.dataset.expand; })[0];
+          var item = items.filter(function (it) { return it.project === expandBtn.dataset.expand; })[0];
           var src = item ? (item.img.indexOf('/') !== -1 ? item.img : 'story:' + item.img) : '';
           if (typeof window.openProjectLightbox === 'function') window.openProjectLightbox(expandBtn.dataset.expand, src);
           return;
@@ -220,16 +263,23 @@
     });
   }
 
-  window.mountInteriorCatalog = function () {
+  var mountSeq = 0;
+  window.mountCategoryCatalog = function (catId) {
+    var seq = ++mountSeq;
+    var catalog = CATALOGS[catId];
     var area = document.getElementById('responseArea');
-    if (!area) return;
+    if (!catalog || !area) return;
     loadImages().then(function () {
       // renderProjects replaces responseArea in a rAF; wait for the grid.
       var tries = 0;
       (function wait() {
-        if (area.querySelector('.project-grid') || tries++ > 40) { build(area); return; }
+        if (seq !== mountSeq) return;
+        var activePill = document.querySelector('.cat-pill.active');
+        if (!activePill || activePill.dataset.cat !== catId) return;
+        if (area.querySelector('.project-grid') || tries++ > 40) { build(area, catalog); return; }
         requestAnimationFrame(wait);
       })();
     }).catch(function () { /* catalog is an enhancement; grid still works */ });
   };
+  window.mountInteriorCatalog = function () { window.mountCategoryCatalog('architecture'); };
 })();

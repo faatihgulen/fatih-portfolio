@@ -479,7 +479,7 @@ function ensureStoryImages() {
   if (storyImagesLoading) return storyImagesLoading;
   storyImagesLoading = new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = 'js/interior-story-images.js?v=20261226ag';
+    s.src = 'js/interior-story-images.js?v=20261226ah';
     s.onload = () => { hydrateStoryImages(); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -3158,8 +3158,8 @@ function applyCategoryFilter(catId, options = {}) {
     });
   }
   applySeoMeta(buildCategorySeoMeta(normalizedCatId));
-  if (normalizedCatId === 'architecture' && typeof window.mountInteriorCatalog === 'function') {
-    window.mountInteriorCatalog();
+  if (typeof window.mountCategoryCatalog === 'function') {
+    window.mountCategoryCatalog(normalizedCatId);
   }
 }
 
@@ -3577,8 +3577,8 @@ window.addEventListener('popstate', () => syncViewWithLocation({ replaceUrl: tru
   const TOUR_KEY = 'portfolio_tour_seen';
   const BOT_RIGHT = 24;
   const BOT_BOTTOM = 96;
-  const BOT_RIGHT_MOBILE = 14;
-  const BOT_BOTTOM_MOBILE = 76;
+  const BOT_RIGHT_MOBILE = 12;
+  const BOT_BOTTOM_MOBILE = 18;
   const DIALOG_MOBILE_BOTTOM = 100;
   const TOUR_EDGE = 14;
   let refreshFrame = 0;

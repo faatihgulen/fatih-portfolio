@@ -2714,3 +2714,21 @@ html[data-theme="light"] .image-lightbox{background:rgba(24,18,13,.97)}
   .hero-contact-main{font-size:.76rem;padding:11px 18px}
   footer{flex-wrap:wrap;gap:12px}
 }
+
+/* --- Mobile header fix + bottom contact --- */
+.bottom-contact{padding:8px 20px 40px;text-align:center}
+.bottom-contact .hero-contact{margin-top:0}
+@media (max-width:768px){
+  header{flex-wrap:nowrap;gap:10px;padding:12px 16px}
+  .logo{white-space:nowrap;flex-shrink:0;font-size:.72rem;letter-spacing:.06em}
+  .header-meta{flex-wrap:nowrap;gap:10px;flex-shrink:0}
+  #aiStatusLink{display:none}
+  .header-link{font-size:.65rem}
+  .header-contact{padding:6px 12px;font-size:.65rem;white-space:nowrap}
+  .theme-toggle{padding:5px}
+  .theme-toggle-icon{width:22px;height:22px}
+  .tour-bot{bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+  .tour-bot-avatar{width:46px;height:46px;border-radius:14px}
+  .tour-bot-avatar svg{width:23px;height:23px}
+  .bottom-contact{padding:4px 16px 84px}
+}
