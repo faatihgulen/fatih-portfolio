@@ -252,9 +252,9 @@ const PROFILE_FACTS = {
   interiorProjects:
     "Interior Design projects: Ogut Tarabya - Villa Design, BSH - Office Interior Design, Dollvet - Villa-Office Design, Istanbloom - Interior Design, Gym - Fitness Center Design.",
   aiProjects:
-    "AI projects: AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI), AI Character - ComfyUI Pipeline, AI Thesis - Research Project.",
+    "AI projects: AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI), AI Character - ComfyUI Pipeline, Adaptive Environment - Thesis Project.",
   vrProjects:
-    "VR/AR projects: Huawei VR - VR Game Projects (Unity prototypes at Huawei R&D), Dollvet - Villa-Office Design (Unreal Engine walkthrough with changeable colors, objects, and lighting), AI Thesis - Research Project (AI-driven game in Unity with the OpenAI API), Gaze Garden - AR Tiktok Project.",
+    "VR/AR projects: Huawei VR - VR Game Projects (Unity prototypes at Huawei R&D), Dollvet - Villa-Office Design (Unreal Engine walkthrough with changeable colors, objects, and lighting), Adaptive Environment - Thesis Project (AI-driven game in Unity with the OpenAI API), Gaze Garden - AR Tiktok Project.",
   languages:
     "Languages: German B2, English C1."
 };
@@ -262,12 +262,12 @@ const FALLBACK_PATTERNS = [
   {
     keywords: ["ai", "workflow", "comfyui", "midjourney", "flux", "wan ai", "generative"],
     answer:
-      "Fatih uses AI tools such as ComfyUI, Flux, Midjourney, and Wan AI in his design process. AI projects include AI Character - ComfyUI Pipeline and his AI thesis."
+      "Fatih uses AI tools such as ComfyUI, Flux, Midjourney, and Wan AI in his design process. AI projects include AI Character - ComfyUI Pipeline and his Adaptive Environment."
   },
   {
     keywords: ["vr", "ar", "virtual", "augmented", "unreal", "unity", "immersive", "walkthrough"],
     answer:
-      "Fatih's VR/AR work includes VR prototypes at Huawei R&D, an Unreal Engine walkthrough for the Dollvet villa-office, his AI thesis game in Unity, and the Gaze Garden AR effect."
+      "Fatih's VR/AR work includes VR prototypes at Huawei R&D, an Unreal Engine walkthrough for the Dollvet villa-office, his Adaptive Environment game in Unity, and the Gaze Garden AR effect."
   },
   {
     keywords: ["interior", "villa", "office", "residential", "commercial", "space", "architecture", "design"],
@@ -511,7 +511,7 @@ function buildFallbackAnswer(query) {
     q.includes("augmented reality") ||
     q.includes("immersive")
   ) {
-    return "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine with changeable colors, objects, and lighting, his AI thesis game in Unity, and the Gaze Garden AR effect for TikTok.";
+    return "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine with changeable colors, objects, and lighting, his Adaptive Environment game in Unity, and the Gaze Garden AR effect for TikTok.";
   }
 
   if (
@@ -520,7 +520,7 @@ function buildFallbackAnswer(query) {
     q.includes("use ai") ||
     q.includes("ai projects")
   ) {
-    return "Fatih uses ComfyUI (with Flux, ControlNet, and LoRA), Midjourney, and Wan AI. AI helps him explore concepts and visual options early in the design process. AI projects include AI Character - ComfyUI Pipeline, AERONIX, and his AI thesis.";
+    return "Fatih uses ComfyUI (with Flux, ControlNet, and LoRA), Midjourney, and Wan AI. AI helps him explore concepts and visual options early in the design process. AI projects include AI Character - ComfyUI Pipeline, AERONIX, and his Adaptive Environment.";
   }
 
   if (

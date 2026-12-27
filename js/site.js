@@ -122,7 +122,7 @@ const PROJECT_I18N_DE = {
   p12: { title: 'Huawei VR - VR-Spielprojekte', kind: 'VR-Spielprojekte', description: 'VR-Spielprototypen, 2023 bei Huawei R&D mit Unity, C# und Blender gebaut. Ich arbeitete entlang der gesamten Pipeline, von Konzept und 3D-Umgebungen bis zur Engine-Integration, einschließlich Modellierung, Licht und Rendering.' },
   p13: { title: 'Dollvet - Villa-Büro-Design', kind: 'Villa-Büro', description: 'Villa-Büro für Dollvet in Levent, Istanbul, 2022 in 3ds Max entworfen und in der Unreal Engine als VR-Begehung nachgebaut. Der Kunde konnte das Gebäude vor dem Bau begehen und Änderungen an Farben, Objekten und Licht in Echtzeit testen.' },
   p14: { title: 'Istanbloom - Innenarchitektur', kind: 'Wohninnenraum', description: 'Wohninnenraum für Istanbloom, 2021 mit 3ds Max, V-Ray und Photoshop entworfen und visualisiert. Die Präsentation umfasst Schlafzimmer, Wohnräume und Bäder.' },
-  p15: { title: 'AI Thesis - Forschungsprojekt', kind: 'Forschungsprojekt', description: 'Master-Forschungsprojekt von 2024, gebaut in Unity mit der OpenAI API und Hunyuan3D. Spieler beschreiben Änderungen in Text-Prompts, und das Spiel generiert und verändert Teile seiner Welt daraus.' },
+  p15: { title: 'Adaptive Environment - Thesis Project', kind: 'Thesis Project', description: 'Master-Forschungsprojekt von 2024, gebaut in Unity mit der OpenAI API und Hunyuan3D. Spieler beschreiben Änderungen in Text-Prompts, und das Spiel generiert und verändert Teile seiner Welt daraus.' },
   p17: { title: 'Gaze Garden - AR-TikTok-Projekt', kind: 'AR-Effekt', description: 'Augmented-Reality-Effekt, 2024 in TikTok Effect House mit Image Tracking gebaut. Der Effekt ist auf TikTok live und öffnet sich über den QR-Code in der Galerie.' },
   p20: { title: 'Gym - Fitnesscenter-Design', kind: 'Fitnesscenter', description: 'Innenraum eines Fitnesscenters, 2022 mit 3ds Max, V-Ray und Photoshop entworfen und visualisiert. Die Arbeit umfasst Geräteanordnung, Wegeführung durch die Trainingsfläche und die Präsentationsrenderings.' }
 };
@@ -134,7 +134,7 @@ const PROMPT_I18N_DE = {
   'Who is Fatih?': 'Wer ist Fatih?',
   'Contact details': 'Kontaktdaten',
   'Show AI-assisted character creation projects': 'KI-gestützte Charakterprojekte zeigen',
-  'Show the AI thesis research project': 'Das KI-Thesis-Forschungsprojekt zeigen',
+  'Show the Adaptive Environment thesis project': 'Das Adaptive-Environment-Thesis-Project zeigen',
   'How does he use AI in interior design?': 'Wie nutzt er KI in der Innenarchitektur?',
   'Show ComfyUI workflows': 'ComfyUI-Workflows zeigen',
   'What was done at Huawei R&D?': 'Was wurde bei Huawei R&D gemacht?',
@@ -1155,7 +1155,7 @@ const allProjects = [
   { id:"p12", title:"Huawei VR - VR Game Projects", description:"VR game prototypes built at Huawei R&D in 2023 with Unity, C# and Blender. I worked across the pipeline from concept and 3D environments to engine integration, including modelling, lighting and rendering.", categories:["vr-ar","3d","ui-ux"], tags:["vr","training","unity","immersive","spatial-ui","hand-tracking","huawei"], tools:["Unity","C#","VR","Blender"], thumbnail:"VR", image:"images/VR/Huawei/757b462a-61b6-452c-ae8d-ae7df9baddd0.webp", year:2023 },
   { id:"p13", title:"Dollvet  - Villa-Office Design", description:"Villa-office for Dollvet in Levent, Istanbul, designed in 3ds Max in 2022 and rebuilt in Unreal Engine for a VR walkthrough. The client could walk the building before construction and test changes to colours, objects and lighting in real time.", categories:["architecture","vr-ar"], tags:["interior","villa-office","unreal","vr","walkthrough","archviz"], tools:["V-Ray","VR","3DsMax","Unreal Engine"], thumbnail:"ARCH", image:"story:meeting", cardImage:"story:meeting", year:2022 },
   { id:"p14", title:"Istanbloom - Interior Design", description:"Residential interior for Istanbloom, designed and visualised in 2021 with 3ds Max, V-Ray and Photoshop. The presentation set covers the bedroom, living spaces and bathrooms.", categories:["architecture"], tags:["interior","residential","visualization","rendering","archviz","istanbul"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"ARCH", image:"story:bedroom", cardImage:"story:bedroom", year:2021 },
-  { id:"p15", title:"AI Thesis - Research Project", description:"Master's research project from 2024, built in Unity with the OpenAI API and Hunyuan3D. Players describe changes in text prompts and the game generates and customises parts of its world from those prompts.", categories:["ai","vr-ar"], tags:["ai","research","thesis","generative","automation","academic","design"], tools:["OpenAI - API","Unity","Hunyuan3D","C#"], thumbnail:"AI", image:"images/AI/Thesis/1 (1).webp", year:2024 },
+  { id:"p15", title:"Adaptive Environment - Thesis Project", description:"Master's research project from 2024, built in Unity with the OpenAI API and Hunyuan3D. Players describe changes in text prompts and the game generates and customises parts of its world from those prompts.", categories:["ai","vr-ar"], tags:["ai","research","thesis","generative","automation","academic","design"], tools:["OpenAI - API","Unity","Hunyuan3D","C#"], thumbnail:"AI", image:"images/AI/Thesis/1 (1).webp", year:2024 },
   { id:"p16", hidden:true, title:"3D Badge Design - Token", description:"3D badge asset represents intelligence, focus, and mastery. The glowing brain icon symbolizes sharp thinking and deep knowledge. Players earn this badge by correctly answering a high number of questions, proving their expertise and consistent performance. It highlights achievement, accuracy, and cognitive excellence within the game. ", categories:["3d"], tags:["3D","Game","visualization","asset","stylized"], tools:["3ds Max","V-Ray","Photoshop"], thumbnail:"Game", image:"images/3D/3D Badge Design/512x512_Frontside.png", year:2025 },
   { id:"p17", title:"Gaze Garden - AR Tiktok Project", description:"Augmented reality effect built in TikTok Effect House in 2024, using image tracking. The effect is live on TikTok and opens by scanning the QR code in the gallery.", categories:["vr-ar"], tags:["immersive","media design","tiktok","berlin"], tools:["Tiktok Studio","AR","image tracking"], thumbnail:"AR", image:"images/VR/GazeGarden/PHOTO-2024-06-18-17-28-53.jpg", year:2024 },
   { id:"p18", hidden:true, title:"3D Concept - 3D Bathroom Stylized", description:"Digital sculpture and concept art. High-poly modeling with detailed surface work and cinematic composition.", categories:["3d"], tags:["concept","sculpture","3d","digital","modeling","zbrush","art"], tools:["ZBrush","Blender","Photoshop"], thumbnail:"3D", image:"images/3D/Concept/8089a030-25ee-409e-8036-c16b8cc426f4_rw_1920.webp", year:2020 },
@@ -2183,7 +2183,7 @@ const categorySuggestedPrompts = {
   "ai": [
     "What AI tools does he use?",
     "Show AI-assisted character creation projects",
-    "Show the AI thesis research project",
+    "Show the Adaptive Environment thesis project",
     "How does he use AI in interior design?",
     "Show ComfyUI workflows"
   ],
@@ -2933,7 +2933,7 @@ function buildCategoryBrowseAnswer(catId) {
   if (catId === "vr-ar") {
     answer = `VR/AR projects include ${joinReadableList(titles)}. This covers VR prototyping at Huawei R&D, an Unreal Engine walkthrough for a villa-office, and a TikTok AR effect.`;
   } else if (catId === "ai") {
-    answer = `AI projects include ${joinReadableList(titles)}. They cover ComfyUI workflows, AI-assisted concept work, and his thesis research.`;
+    answer = `AI projects include ${joinReadableList(titles)}. They cover ComfyUI workflows, AI-assisted concept work, and the Adaptive Environment research.`;
   } else if (catId === "architecture") {
     answer = `Interior design projects include ${joinReadableList(titles)}. They cover villas, offices, residential, and commercial spaces.`;
   } else {
@@ -2994,7 +2994,7 @@ function getGermanLocalAnswer(query) {
     return { answer: "Fatih nutzt ComfyUI-Workflows (mit Flux, ControlNet und LoRA), Midjourney und Wan AI für Image-to-Video. In seiner Designarbeit hilft KI, Konzepte und visuelle Optionen schnell zu erkunden, bevor sie von Hand verfeinert werden.", followups: ["KI-Projekte zeigen", "Innenarchitektur-Projekte zeigen", "VR/AR-Erfahrung?", "Kontaktdaten"] };
   }
   if (q.includes("vr") || q.includes("huawei") || q.includes("begehung")) {
-    return { answer: "Fatihs VR/AR-Arbeit umfasst VR-Spielprototypen bei Huawei R&D (Unity), das Villa-Büro Dollvet in der Unreal Engine, wo der Kunde Farben, Objekte und Licht erkunden und ändern konnte, sein KI-Thesis-Spiel in Unity und den Gaze-Garden-AR-Effekt für TikTok.", followups };
+    return { answer: "Fatihs VR/AR-Arbeit umfasst VR-Spielprototypen bei Huawei R&D (Unity), das Villa-Büro Dollvet in der Unreal Engine, wo der Kunde Farben, Objekte und Licht erkunden und ändern konnte, sein Adaptive-Environment-Spiel in Unity und den Gaze-Garden-AR-Effekt für TikTok.", followups };
   }
   if (q.includes("projects") || q.includes("projekte") || q.includes("categories") || q.includes("kategorien")) {
     return { answer: `Es gibt ${totalProjects} Projekte: Innenarchitektur (${counts.architecture}), KI (${counts.ai}) und VR/AR (${counts["vr-ar"]}). Einige Projekte gehören zu mehreren Kategorien.`, followups };
@@ -3556,15 +3556,9 @@ function generateResponse(query, count) {
    a category or a query takes over the page. */
 const FEATURED_PROJECTS = [
   { id: 'p06', name: 'Ogut Tarabya', kind: 'Villa Design' },
-  { id: 'p01', name: 'AERONIX', kind: 'EV Dashboard' },
-  { id: 'p08', name: 'AI Character', kind: 'ComfyUI Pipeline' },
-  { id: 'p07', name: 'BSH', kind: 'Office Interior' },
-  { id: 'p15', name: 'AI Thesis', kind: 'Research Project' },
-  { id: 'p17', name: 'Gaze Garden', kind: 'AR Effect' },
-  { id: 'p12', name: 'Huawei VR', kind: 'VR Game Projects' },
   { id: 'p13', name: 'Dollvet', kind: 'Villa-Office' },
-  { id: 'p20', name: 'Gym', kind: 'Fitness Center' },
-  { id: 'p14', name: 'Istanbloom', kind: 'Interior Design' }
+  { id: 'p01', name: 'AERONIX', kind: 'EV Dashboard' },
+  { id: 'p15', name: 'Adaptive Environment', kind: 'Thesis Project' }
 ].map((item) => ({ ...item, kindDe: (PROJECT_I18N_DE[item.id] || {}).kind || item.kind }));
 
 function renderFeaturedProjects(force) {

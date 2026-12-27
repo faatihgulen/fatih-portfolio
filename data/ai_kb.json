@@ -54,7 +54,7 @@
     "keywords": ["ai tools", "what ai tools does he use", "ai workflow", "how does he use ai", "ai in interior design", "comfyui", "controlnet", "lora", "midjourney", "flux", "wan ai"],
     "responses": [
       "Fatih uses ComfyUI workflows (with Flux, ControlNet, and LoRA), Midjourney, and Wan AI for image-to-video. In his design work, AI helps him explore concepts and visual options quickly before refining them by hand.",
-      "His AI toolset includes ComfyUI, Flux, ControlNet, LoRA, Midjourney, and Wan AI. Examples are the AI Character - ComfyUI Pipeline and his AI thesis project."
+      "His AI toolset includes ComfyUI, Flux, ControlNet, LoRA, Midjourney, and Wan AI. Examples are the AI Character - ComfyUI Pipeline and his Adaptive Environment project."
     ],
     "followups": ["Show AI projects", "Show interior design projects", "VR/AR experience?", "Contact details"]
   },
@@ -62,7 +62,7 @@
     "intent": "vr_ar_experience",
     "keywords": ["vr ar experience", "vr projects", "ar projects", "virtual reality", "augmented reality", "unreal engine", "immersive", "walkthrough"],
     "responses": [
-      "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine where the client could explore and change colors, objects, and lighting, his AI thesis game in Unity, and the Gaze Garden AR effect for TikTok."
+      "Fatih's VR/AR work includes VR game prototypes at Huawei R&D (Unity), the Dollvet villa-office in Unreal Engine where the client could explore and change colors, objects, and lighting, his Adaptive Environment game in Unity, and the Gaze Garden AR effect for TikTok."
     ],
     "followups": ["What was done at Huawei R&D?", "Show interior design projects", "What AI tools does he use?", "Contact details"]
   },
@@ -79,7 +79,7 @@
     "intent": "show_ai_projects",
     "keywords": ["ai projects", "show ai projects", "generative ai", "comfyui projects"],
     "responses": [
-      "AI projects include AI Character - ComfyUI Pipeline, AERONIX (AI-assisted concept work with VizcomAI and ComfyUI), and the AI Thesis research project."
+      "AI projects include AI Character - ComfyUI Pipeline, AERONIX (AI-assisted concept work with VizcomAI and ComfyUI), and the Adaptive Environment thesis project."
     ],
     "followups": ["What AI tools does he use?", "Show interior design projects", "VR/AR experience?", "Contact details"]
   },

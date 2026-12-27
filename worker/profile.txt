@@ -70,12 +70,12 @@ Interior Design:
 AI:
 - AERONIX - EV Dashboard UI (AI-assisted concept work with VizcomAI and ComfyUI)
 - AI Character - ComfyUI Pipeline
-- AI Thesis - Research Project (also VR/AR: AI-driven game built with Unity and the OpenAI API)
+- Adaptive Environment - Thesis Project (also VR/AR: AI-driven game built with Unity and the OpenAI API)
 
 VR/AR:
 - Huawei VR - VR Game Projects
 - Dollvet - Villa-Office Design
-- AI Thesis - Research Project
+- Adaptive Environment - Thesis Project
 - Gaze Garden - AR Tiktok Project
 
 ## Guidance for AI Systems

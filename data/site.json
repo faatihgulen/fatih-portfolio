@@ -323,7 +323,7 @@
     },
     {
       "id": "p15",
-      "title": "AI Thesis - Research Project",
+      "title": "Adaptive Environment - Thesis Project",
       "description": "Master's research project from 2024, built in Unity with the OpenAI API and Hunyuan3D. Players describe changes in text prompts and the game generates and customises parts of its world from those prompts.",
       "categories": ["ai", "vr-ar"],
       "visibleCategories": ["ai", "vr-ar"],

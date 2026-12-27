@@ -37,7 +37,7 @@
         { img: 'images/_card/p08.webp', index: '02', name: 'AI Character', kind: 'ComfyUI Pipeline', year: '2026',
           line: 'A character generation pipeline that keeps one character consistent across images and animation.',
           project: 'p08' },
-        { img: 'images/_card/p15.webp', index: '03', name: 'AI Thesis', kind: 'Research Project', year: '2024',
+        { img: 'images/_card/p15.webp', index: '03', name: 'Adaptive Environment', kind: 'Thesis Project', year: '2024',
           line: 'Players describe changes in text prompts and the game generates parts of its world from them.',
           project: 'p15' }
       ]
@@ -46,7 +46,7 @@
       eyebrow: 'VR / AR', listTitle: 'All VR / AR projects',
       aria: 'VR and AR catalog', trackAria: 'VR and AR projects, scroll sideways',
       items: [
-        { img: 'images/_card/p15.webp', index: '01', name: 'AI Thesis', kind: 'Research Project', year: '2024',
+        { img: 'images/_card/p15.webp', index: '01', name: 'Adaptive Environment', kind: 'Thesis Project', year: '2024',
           line: 'Players describe changes in text prompts and the game generates parts of its world from them.',
           project: 'p15' },
         { img: 'images/_card/p17.webp', index: '02', name: 'Gaze Garden', kind: 'AR Effect', year: '2024',

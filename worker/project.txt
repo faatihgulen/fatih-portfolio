@@ -134,7 +134,7 @@ result:
 impact:
 notes:
 
-## p15 | AI Thesis - Research Project
+## p15 | Adaptive Environment - Thesis Project
 current_portfolio_summary: Research project exploring AI-driven game and design workflows, where users become part of the design process by generating and customizing content through prompts inside an interactive experience.
 goal:
 problem:
