@@ -994,12 +994,16 @@
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(100deg, transparent 30%, var(--accent-dim) 50%, transparent 70%);
     background-size: 200% 100%;
-    animation: imgSkeleton 1.6s ease-in-out infinite;
+    /* Two passes while the image loads, then gone for good: an endless
+       shimmer band behind the hero reads as a stray line once the
+       project is open. */
+    animation: imgSkeleton 1.6s ease-in-out 2 both;
     pointer-events: none;
   }
   @keyframes imgSkeleton {
-    0% { background-position: 120% 0; }
-    100% { background-position: -80% 0; }
+    0% { background-position: 120% 0; opacity: 1; }
+    70% { background-position: -80% 0; opacity: 1; }
+    100% { background-position: -80% 0; opacity: 0; }
   }
   @keyframes imgFadeIn { from { opacity: 0; } to { opacity: 1; } }
   .card-thumbnail-img, .pm-hero-img, .pm-story-media, .pm-gallery-thumb img {
@@ -3192,21 +3196,45 @@ body.cursor-enabled:not(.cursor-visible) *{cursor:revert !important}
 }
 body:not(.cursor-visible) .neon-cursor-trail{opacity:0}
 
-/* ---- Depth opening: broad warm light crosses the material as the
-   dialog comes forward out of the room's depth (JS-driven). ---- */
-.depth-light-wash{
-  position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;border-radius:inherit;contain:strict;
+/* ---- Room-entry opening (JS-driven): the project arrives like
+   stepping into a sunlit room. A warm glow blooms in the backdrop,
+   the dialog rises forward in perspective, the hero image opens
+   inside a soft rounded aperture, and one broad wash of sunlight
+   crosses the material. Every layer lives in the overlay (never
+   inside the scrollable dialog, where an absolute layer can
+   collapse to a seam on iOS), uses no blend mode and no filter,
+   rests at opacity 0 and is removed by JS when it finishes. ---- */
+.depth-backdrop-glow{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;contain:strict;
   background:
-    radial-gradient(circle at 22% 10%,rgba(255,243,214,.5),rgba(var(--sun-rgb),.24) 36%,transparent 70%),
-    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.2),transparent 58%);
-  mix-blend-mode:screen;
+    radial-gradient(circle at var(--depth-x,50%) var(--depth-y,38%),rgba(var(--sun-soft-rgb),.5) 0%,rgba(var(--sun-rgb),.26) 34%,rgba(var(--sun-rgb),0) 68%),
+    radial-gradient(circle at 82% 8%,rgba(var(--sun-rgb),.3) 0%,rgba(var(--sun-rgb),0) 46%);
+}
+/* In the lightbox the photo is an unpositioned flex item; a z-index:0
+   glow would paint over it. -1 keeps it above the lightbox background
+   (the lightbox is its own stacking context) but behind the photo. */
+.image-lightbox > .depth-backdrop-glow{z-index:-1}
+.depth-light-wash{
+  position:absolute;inset:-12% -18%;z-index:9;pointer-events:none;opacity:0;contain:strict;
+  background:
+    radial-gradient(ellipse 62% 46% at 30% 16%,rgba(255,243,214,.55),rgba(var(--sun-rgb),.26) 46%,transparent 74%),
+    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.34) 0%,rgba(var(--sun-soft-rgb),.1) 42%,transparent 68%);
 }
 html[data-theme="light"] .depth-light-wash{
   background:
-    radial-gradient(circle at 22% 10%,rgba(255,250,238,.72),rgba(var(--sun-rgb),.2) 38%,transparent 72%),
-    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.24),transparent 58%);
-  mix-blend-mode:normal;
+    radial-gradient(ellipse 62% 46% at 30% 16%,rgba(255,250,238,.8),rgba(var(--sun-rgb),.24) 48%,transparent 76%),
+    linear-gradient(155deg,rgba(var(--sun-soft-rgb),.3) 0%,rgba(var(--sun-soft-rgb),.1) 42%,transparent 68%);
 }
+/* While the opening runs, the dialog's own CSS transform transition
+   must not fight the Web Animation driving the same property; the
+   size transitions (expand/collapse) keep running. */
+.project-modal.depth-opening{transition:max-width .52s cubic-bezier(.16,1,.3,1),max-height .52s cubic-bezier(.16,1,.3,1),box-shadow .52s cubic-bezier(.16,1,.3,1)}
+.modal.depth-opening{transition:none}
+/* The hero aperture opens over the hero box; its loading shimmer
+   would show as a band in the exposed frame. Hidden only during the
+   opening, never animated. */
+.project-modal.depth-opening .pm-hero::before{visibility:hidden}
+.project-overlay .project-modal,.modal-overlay .modal{position:relative;z-index:1}
 
 /* ---- Touch: a pool of sunlight (3 reusable layers, JS-driven) ---- */
 .touch-light-pool{

@@ -4988,22 +4988,56 @@ const siteFrame = (function() {
     queue(false);
   }
 
-  /* ---- Depth opening: a project arrives like entering a room.
-     The surface comes forward from dimmer, cooler depth; the hero
-     settles with parallax and a broad warm wash crosses the material.
-     No slit, no line: light, scale and perspective do the work. ---- */
+  /* ---- Room-entry opening: a project arrives like stepping into a
+     sunlit room. A warm glow blooms behind the dialog, the surface
+     rises forward in perspective, the hero image opens inside a
+     soft rounded aperture while settling from a gentle parallax,
+     one broad wash of sunlight crosses the material, and the text
+     follows in a short stagger. No slit, no line, no filter and no
+     blend mode (those can seam on iOS); transient layers live in
+     the overlay, rest at opacity 0 and are removed on finish. ---- */
   let depthAnims = [];
-  let depthWash = null;
+  let depthLayers = [];
+  let depthDialog = null;
+  let depthTimer = 0;
+  // Last tap/click, so the room opens from where the visitor touched.
+  let depthTap = null;
+  document.addEventListener('pointerdown', (event) => {
+    depthTap = { x: event.clientX, y: event.clientY, t: Date.now() };
+  }, { passive: true, capture: true });
+  function depthClamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+  function freshDepthTap() {
+    return depthTap && Date.now() - depthTap.t < 1500 ? depthTap : null;
+  }
   function stopDepthOpening() {
     depthAnims.forEach((anim) => stop(anim));
     depthAnims = [];
-    if (depthWash) { depthWash.remove(); depthWash = null; }
+    depthLayers.forEach((node) => node.remove());
+    depthLayers = [];
+    if (depthDialog) { depthDialog.classList.remove('depth-opening'); depthDialog = null; }
+    if (depthTimer) { window.clearTimeout(depthTimer); depthTimer = 0; }
   }
   function addDepthAnim(el, frames, options) {
     if (!el) return null;
     const anim = play(el, frames, options);
     if (anim) depthAnims.push(anim);
     return anim;
+  }
+  function addDepthLayer(className, parent, frames, options) {
+    const node = layer(className, parent);
+    depthLayers.push(node);
+    const anim = addDepthAnim(node, frames, options);
+    if (anim) {
+      anim.onfinish = () => {
+        anim.cancel();
+        node.remove();
+        depthLayers = depthLayers.filter((item) => item !== node);
+      };
+    } else {
+      node.remove();
+      depthLayers = depthLayers.filter((item) => item !== node);
+    }
+    return node;
   }
   function playDepthOpening(el) {
     stopDepthOpening();
@@ -5014,67 +5048,106 @@ const siteFrame = (function() {
       ? Array.from(el.querySelectorAll('img,video')).find((node) => node.style.display !== 'none')
       : dialog.querySelector('.pm-hero-img,.pm-hero-video,.modal-avatar img');
     const surface = isLightbox && media ? media : dialog;
+    const tap = freshDepthTap();
+    let origin = '50% 42%';
+    if (tap && !isLightbox) {
+      const box = dialog.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        const ox = depthClamp((tap.x - box.left) / box.width * 100, 20, 80);
+        const oy = depthClamp((tap.y - box.top) / box.height * 100, 15, 70);
+        origin = ox.toFixed(1) + '% ' + oy.toFixed(1) + '%';
+      }
+    }
 
     if (reduced) {
       addDepthAnim(surface, [{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
       return;
     }
 
-    depthWash = layer('depth-light-wash', dialog);
-    const wash = depthWash;
-    const washAnim = addDepthAnim(wash, [
-      { opacity: 0, transform: 'translate3d(-16%,-10%,0) scale(1.18)' },
-      { opacity: 0.95, transform: 'translate3d(0,0,0) scale(1.04)', offset: 0.42 },
-      { opacity: 0, transform: 'translate3d(13%,9%,0) scale(1)' }
-    ], { duration: 920 });
-    if (washAnim) {
-      washAnim.onfinish = () => {
-        washAnim.cancel();
-        if (depthWash === wash) { wash.remove(); depthWash = null; }
-      };
-    } else if (depthWash === wash) {
-      wash.remove();
-      depthWash = null;
+    if (!isLightbox) {
+      depthDialog = dialog;
+      dialog.classList.add('depth-opening');
+      depthTimer = window.setTimeout(stopDepthOpening, 1250);
     }
 
-    addDepthAnim(surface, [
-      {
-        opacity: 0.16,
-        transformOrigin: '50% 42%',
-        transform: 'perspective(1300px) translate3d(0,36px,-130px) rotateX(4.5deg) scale(.94)',
-        filter: 'brightness(.66) saturate(.76)'
-      },
-      {
-        opacity: 1,
-        transformOrigin: '50% 42%',
-        transform: 'perspective(1300px) translate3d(0,-4px,20px) rotateX(-.6deg) scale(1.008)',
-        filter: 'brightness(1.07) saturate(1.05)',
-        offset: 0.68
-      },
-      {
-        opacity: 1,
-        transformOrigin: '50% 42%',
-        transform: 'perspective(1300px) translate3d(0,0,0) rotateX(0deg) scale(1)',
-        filter: 'brightness(1) saturate(1)'
-      }
-    ], { duration: 800 });
-
-    if (!isLightbox && media) {
-      addDepthAnim(media, [
-        { transform: 'scale(1.13) translate3d(0,-14px,0)', filter: 'brightness(.8) saturate(.86)' },
-        { transform: 'scale(1.015) translate3d(0,2px,0)', filter: 'brightness(1.05) saturate(1.03)', offset: 0.72 },
-        { transform: 'scale(1) translate3d(0,0,0)', filter: 'brightness(1) saturate(1)' }
-      ], { duration: 980, delay: 40, fill: 'backwards' });
+    // Sunlight blooms in the room behind the dialog, then settles away.
+    const glow = addDepthLayer('depth-backdrop-glow', el, [
+      { opacity: 0, transform: 'scale(.86)' },
+      { opacity: 1, transform: 'scale(1.02)', offset: 0.38 },
+      { opacity: 0, transform: 'scale(1.1)' }
+    ], { duration: 1050 });
+    if (tap && glow.isConnected) {
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      glow.style.setProperty('--depth-x', depthClamp(tap.x / vw * 100, 12, 88).toFixed(1) + '%');
+      glow.style.setProperty('--depth-y', depthClamp(tap.y / vh * 100, 10, 80).toFixed(1) + '%');
     }
+
+    // The surface comes forward out of the room's depth and settles.
+    // In the lightbox the photo is the surface and already has its own
+    // entrance below; animating it twice would fight over transform.
+    if (surface !== media) {
+      addDepthAnim(surface, [
+        {
+          opacity: 0,
+          transformOrigin: origin,
+          transform: 'perspective(1400px) translate3d(0,44px,-150px) rotateX(5deg) scale(.935)'
+        },
+        {
+          opacity: 1,
+          transformOrigin: origin,
+          transform: 'perspective(1400px) translate3d(0,-5px,24px) rotateX(-.7deg) scale(1.009)',
+          offset: 0.66
+        },
+        {
+          opacity: 1,
+          transformOrigin: origin,
+          transform: 'perspective(1400px) translate3d(0,0,0) rotateX(0deg) scale(1)'
+        }
+      ], { duration: 860 });
+    }
+
+    // The hero opens inside a rounded aperture, easing out of parallax.
+    if (media) {
+      const frames = isLightbox
+        ? [
+            { opacity: 0, transform: 'scale(.94) translate3d(0,18px,0)' },
+            { opacity: 1, transform: 'scale(1.006) translate3d(0,-2px,0)', offset: 0.7 },
+            { opacity: 1, transform: 'scale(1) translate3d(0,0,0)' }
+          ]
+        : [
+            {
+              clipPath: 'inset(7% 5% 12% 5% round 28px)',
+              transform: 'scale(1.14) translate3d(0,-16px,0)'
+            },
+            {
+              clipPath: 'inset(1.5% 1% 3% 1% round 18px)',
+              transform: 'scale(1.02) translate3d(0,2px,0)',
+              offset: 0.68
+            },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              transform: 'scale(1) translate3d(0,0,0)'
+            }
+          ];
+      addDepthAnim(media, frames, { duration: 1020, delay: 30, fill: 'backwards' });
+    }
+
+    // One broad wash of sunlight crosses the material and leaves.
+    addDepthLayer('depth-light-wash', el, [
+      { opacity: 0, transform: 'translate3d(-14%,-9%,0) scale(1.16)' },
+      { opacity: 0.95, transform: 'translate3d(0,0,0) scale(1.03)', offset: 0.42 },
+      { opacity: 0, transform: 'translate3d(12%,8%,0) scale(1)' }
+    ], { duration: 980, delay: 60, fill: 'backwards' });
 
     const reveals = isLightbox
       ? el.querySelectorAll('.image-lightbox-nav,.image-lightbox-close,.image-lightbox-counter,.image-lightbox-hint')
-      : dialog.querySelectorAll('.pm-body,.modal-header,.modal-body');
+      : dialog.querySelectorAll('.pm-gallery,.pm-body,.modal-header,.modal-body');
     reveals.forEach((node, index) => {
       addDepthAnim(node, [
-        { opacity: 0, transform: 'translate3d(0,18px,0)' },
+        { opacity: 0, transform: 'translate3d(0,22px,0)' },
         { opacity: 1, transform: 'translate3d(0,0,0)' }
-      ], { duration: 620, delay: 150 + index * 80, fill: 'backwards' });
+      ], { duration: 640, delay: 170 + index * 85, fill: 'backwards' });
     });
   }
   ['aboutModal', 'projectModal', 'imageLightbox'].forEach((id) => {
